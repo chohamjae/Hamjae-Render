@@ -60,6 +60,16 @@ vec3 grade(vec3 c){
 vec3 swatch(float id){
   return fract(id*vec3(.618034,.37489,.77821))*.82+.13;
 }
+float hash(vec2 p){
+  vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+  q+=dot(q,q.yzx+33.33);
+  return fract((q.x+q.y)*q.z);
+}
+float cloud(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+             mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+}
 void main(){
   float d=texture(depth,uv).r, hit=float(d<1.);
   vec3 p=world(uv,d), ray=ortho?forward:safeNorm(p-eye);
@@ -88,6 +98,11 @@ void main(){
   float fresnel=pow(1.-sat(dot(n,-ray)),4.);
   highlights+=mix(horizon,sky,sat(reflect(ray,n).y))*(.1+fresnel*.9);
   vec3 atmos=mix(horizon,sky,smoothstep(-.13,.62,ray.y));
+  if(hit==0. && ray.y>0. && !solid){
+    vec2 coord=ray.xz/(.08+ray.y)*1.28;
+    float field=cloud(coord)*.55+cloud(coord*2.3)*.25+cloud(coord*4.7)*.14+cloud(coord*10.1)*.06;
+    atmos=mix(atmos,mix(horizon,sunColor,.4),.6*smoothstep(.49,.69,field)*smoothstep(0.,.16,ray.y)*luma(horizon));
+  }
   float sun=max(dot(ray,sunDir),0.);
   atmos+=sunColor*power*(.19*pow(sun,14.)+.75*pow(sun,1200.));
   vec3 halo=texture(blurTex,uv).rgb*bloom;

@@ -18,3 +18,9 @@ Claude의 PR #1과 병행 가능한 WebGL2 작업 영역이다. 루트 index.htm
 [에이블러 기능 소개](https://ablur.io/features-overview), [선 탭](https://www.ablur.studio/guide/?bmode=view&idx=162467097) 및 [한국어 가이드](https://www.ablur.studio/guide)의 출력 분리, 투명 배경, 외곽선과 내부선 구분을 검토했다. [공식 사례](https://ablur.io/) 중 Allie의 망점과 피사체 대비, Arechanga의 차가운 주변광과 밝은 림, Bhabs의 유색 선과 밝은 원경을 시각 평가 기준으로 삼는다. 원본 이미지와 에셋은 번들에 넣지 않는다.
 
 [OpenSKP](https://openskp.com/) TypeScript 패키지와 [공개 테스트 자료](https://github.com/iamahsanmehmood/openskp/tree/233f2f23980d72338d351b92b1744e5966d16782/packages/typescript/tests/fixtures)를 사용한다. buildInstancedScene의 위치는 Y-up 미터이지만 저장 카메라는 Z-up 인치다. 기본색은 sRGB다. 라이브러리 지원 주장과 이 앱의 실제 검증 범위를 구분한다.
+
+## PR #1 · 10418d3 후속 검토
+
+- R-003은 2안을 권장한다. sRGB 색상·텍스처를 선형으로 디코드한 뒤 조명과 발광을 계산하고 화면 또는 PNG/PSD의 RGB에 한 번만 전달 함수를 적용한다. 작업자가 조절하는 감마는 별도 창작 보정이다. ID·노멀·깊이·알파에는 감마를 적용하지 않는다. 합성 시 sRGB 문서의 곱하기·스크린을 재현하려면 별도 문서 색공간 모드를 두자.
+- R-004의 0~4 위치 지정은 DRAW_BUFFERS와 COLOR_ATTACHMENTS가 모두 5 이상인 경로에서만 허용하자. gl.drawBuffers는 현재 MRT 그룹 안의 0부터 다시 대응한다. 4개인 장치에는 두 번째 그룹을 같은 DEPTH_ATTACHMENT와 EQUAL, depthMask(false)로 그리거나 이 모듈처럼 압축 경로를 둔다. 논리 이름과 물리 포맷은 별도 기술자로 노출한다.
+- 이 모듈의 전용 압축 경로는 물체 16비트, 재질 15비트와 선 숨김 1비트, 월드 법선, 깊이 텍스처를 쓴다. Claude의 32비트 ID와 뷰 법선 계약으로 전환할 때 모델 ID를 재매핑하고 view의 역전치로 변환한다. 비선형 깊이 텍스처는 투영 역행렬과 near/far로 복원한 뒤 계산한다. 양쪽 버퍼를 그대로 교환하면 안 된다.
