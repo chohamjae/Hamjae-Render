@@ -2,6 +2,8 @@ import { Vector3, Vector4, Matrix4, PerspectiveCamera, OrthographicCamera, MathU
 import { rgb, identity } from './model.js'
 import meshVS from './shaders/mesh.vert.glsl'
 import meshFS from './shaders/mesh.frag.glsl'
+import lensShader from './shaders/lens.glsl'
+import reproject from './shaders/reproject.glsl'
 import screen from './shaders/screen.vert.glsl'
 import common from './shaders/common.glsl'
 import masks from './shaders/masks.glsl'
@@ -313,8 +315,12 @@ export class Renderer {
     if (!g) throw Error('WebGL2를 사용할 수 없습니다. 현재 브라우저의 그래픽 지원 상태를 확인하세요.')
     this.mesh = shader(g, meshVS, meshFS)
     this.edge = shader(g, edgeVS, edgeFS)
+    const header =
+      '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n'
+    this.warp = shader(g, screen, header + lensShader + reproject)
+    const lib = common.replace('in vec2 uv;', lensShader + '\nin vec2 uv;')
     for (const [name, text] of Object.entries({ masks, blur, composite, finish }))
-      this[name] = shader(g, screen, common + text)
+      this[name] = shader(g, screen, lib + text)
     g.clearColor(0, 0, 0, 0)
     g.disable(g.DITHER)
   }
@@ -357,9 +363,10 @@ export class Renderer {
       this.lightKey = null
     }
   }
-  drawGeometry(dst, vp, shadowPass) {
+  drawGeometry(dst, vp, shadowPass, tile) {
     const gl = this.gl
     dst.bind()
+    if (tile) gl.viewport(...tile)
     gl.enable(gl.DEPTH_TEST)
     gl.depthMask(true)
     gl.depthFunc(gl.LESS)
@@ -386,6 +393,85 @@ export class Renderer {
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     this.calls++
   }
+  drawView(g, edgeTarget, matrix, rawEdges, tile) {
+    const gl = this.gl
+    this.drawGeometry(g, matrix, false, tile)
+    edgeTarget.bind()
+    if (tile) gl.viewport(...tile)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    if (rawEdges) {
+      gl.enable(gl.DEPTH_TEST)
+      gl.depthFunc(gl.LEQUAL)
+      gl.depthMask(false)
+      for (const l of this.batch.lines) {
+        if (!l.o.visible || !l.o.ink) continue
+        this.edge({ vp: new Matrix4().multiplyMatrices(matrix, l.model) })
+        gl.bindVertexArray(l.vao)
+        gl.drawArrays(gl.LINES, 0, l.o.edges.length / 3)
+        this.calls++
+      }
+      gl.bindVertexArray(null)
+      gl.depthMask(true)
+      gl.disable(gl.DEPTH_TEST)
+    }
+  }
+  freeAtlas() {
+    this.atlas?.dispose()
+    this.atlasInk?.dispose()
+    this.atlas = this.atlasInk = null
+  }
+  drawLens(camera, c, w, h, lens, arc, rawEdges) {
+    const gl = this.gl
+    const size = Math.min(
+      1280,
+      Math.max(128, Math.ceil(2.4 * (lens === 1 ? w / arc : Math.min(w, h) / Math.PI))),
+    )
+    if (this.atlas?.w !== size * 3) {
+      this.freeAtlas()
+      this.atlas = target(gl, size * 3, size * 2, 4, true)
+      this.atlasInk = target(gl, size * 3, size * 2, 1, this.atlas.depth)
+    }
+    const face = new PerspectiveCamera(90, 1, c.near * 0.56, c.far)
+    face.position.copy(camera.position)
+    gl.enable(gl.SCISSOR_TEST)
+    for (let i = 0; i < 6; i++) {
+      const tile = [(i % 3) * size, Math.floor(i / 3) * size, size, size]
+      face.quaternion.copy(camera.quaternion)
+      if (i < 4) face.rotateY((-i * Math.PI) / 2)
+      else face.rotateX(i === 4 ? Math.PI / 2 : -Math.PI / 2)
+      face.updateMatrixWorld()
+      gl.scissor(...tile)
+      this.drawView(this.atlas, this.atlasInk, vp(face), rawEdges, tile)
+    }
+    gl.disable(gl.SCISSOR_TEST)
+    const [albedo, normals, ids, emit] = this.atlas.tex
+    const u = {
+      cameraWorld: camera.matrixWorld,
+      albedo,
+      normals,
+      ids,
+      emit,
+      depth: this.atlas.depth,
+      sourceInk: this.atlasInk.tex[0],
+      inkOnly: false,
+      nearZ: c.near,
+      farZ: c.far,
+      px: [1 / w, 1 / h],
+      lens,
+      arc,
+    }
+    this.g.bind()
+    gl.enable(gl.DEPTH_TEST)
+    gl.depthMask(true)
+    gl.depthFunc(gl.ALWAYS)
+    gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT)
+    this.drawScreen(this.g, this.warp, u)
+    gl.disable(gl.DEPTH_TEST)
+    this.edgeMap.bind()
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    if (rawEdges && this.batch.lines.length) this.drawScreen(this.edgeMap, this.warp, { ...u, inkOnly: true })
+    gl.depthFunc(gl.LESS)
+  }
   prepare({ cam: c, style: s, layers, lights }, w, h) {
     this.calls = 0
     const gl = this.gl,
@@ -393,6 +479,8 @@ export class Renderer {
       radius = scene.radius
     this.resize(w, h, s.shadowSize)
     const camera = (this.camera = makeCamera(c, w / h))
+    const lens = { cylinder: 1, five: 2, fish: 3 }[c.proj] || 0
+    const arc = rad(lens === 1 ? (c.panorama ?? 360) : (c.fishAngle ?? 187))
     const matrix = vp(camera),
       sun = direction(rad(s.azimuth), rad(s.elevation))
     const sunCam = new OrthographicCamera(-radius, radius, radius, -radius, 0.01, 4 * radius + 0.1)
@@ -414,23 +502,10 @@ export class Renderer {
       this.maskKey = null
     }
     if (moved) {
-      this.drawGeometry(this.g, matrix, false)
-      this.edgeMap.bind()
-      gl.clear(gl.COLOR_BUFFER_BIT)
-      if (s.rawEdges) {
-        gl.enable(gl.DEPTH_TEST)
-        gl.depthFunc(gl.LEQUAL)
-        gl.depthMask(false)
-        for (const l of this.batch.lines) {
-          if (!l.o.visible || !l.o.ink) continue
-          this.edge({ vp: new Matrix4().multiplyMatrices(matrix, l.model) })
-          gl.bindVertexArray(l.vao)
-          gl.drawArrays(gl.LINES, 0, l.o.edges.length / 3)
-          this.calls++
-        }
-        gl.bindVertexArray(null)
-        gl.depthMask(true)
-        gl.disable(gl.DEPTH_TEST)
+      if (lens) this.drawLens(camera, c, w, h, lens, arc, s.rawEdges)
+      else {
+        this.freeAtlas()
+        this.drawView(this.g, this.edgeMap, matrix, s.rawEdges)
       }
       this.geometryKey = key
       this.maskKey = null
@@ -441,6 +516,9 @@ export class Renderer {
     const u = (this.u = {
       ...s,
       shadowsOn: s.cast,
+      lens,
+      arc,
+      cameraWorld: camera.matrixWorld,
       albedo,
       normals,
       ids,
@@ -457,7 +535,7 @@ export class Renderer {
       forward: camera.getWorldDirection(new Vector3()).toArray(),
       sunDir: sun.toArray(),
       sunUV: [(p.x / p.w) * 0.5 + 0.5, (p.y / p.w) * 0.5 + 0.5],
-      sunVisible: p.w > 0 && Math.max(Math.abs(p.x), Math.abs(p.y)) < p.w ? 1 : 0,
+      sunVisible: !lens && p.w > 0 && Math.max(Math.abs(p.x), Math.abs(p.y)) < p.w ? 1 : 0,
       shadowPixel: [1 / s.shadowSize, 1 / s.shadowSize],
       px: [1 / w, 1 / h],
       radius,

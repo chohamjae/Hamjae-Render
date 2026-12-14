@@ -466,6 +466,8 @@ export function frame(scene) {
     yaw: 0.57,
     pitch: 0.44,
     proj: 'persp',
+    panorama: 360,
+    fishAngle: 187,
     height: 2 * r,
     roll: 0,
     fov: 49,

@@ -160,20 +160,26 @@ export function inspector(app) {
           ['1점 투시', 'one'],
           ['2점 투시', 'two'],
           ['직교 투영', 'ortho'],
+          ['4점 · 원통 파노라마', 'cylinder'],
+          ['5점 · 반구 투시', 'five'],
+          ['어안 · 등입체각', 'fish'],
         ],
         null,
         null,
         refresh,
       )
-      if (c.proj === 'ortho') a('시야 높이', 'height', 0.001, scene.radius * 6, 0.01)
+      if (c.proj === 'cylinder') a('수평 화각 °', 'panorama', 120, 360, 1)
+      else if (c.proj === 'five') note('반구 180° · 중심에서 가장자리까지 각도에 비례해 투영합니다.')
+      else if (c.proj === 'fish') a('대각 화각 °', 'fishAngle', 90, 240, 1)
+      else if (c.proj === 'ortho') a('시야 높이', 'height', 0.001, scene.radius * 6, 0.01)
       else {
-        const lens = { mm: 12 / Math.tan((c.fov * Math.PI) / 360) }
+        c.mm = 12 / Math.tan((c.fov * Math.PI) / 360)
         a('수직 시야각 °', 'fov', 10, 130, 0.1, () => {
           sync('mm', 12 / Math.tan((c.fov * Math.PI) / 360))
           update()
         })
         a('초점거리 mm', 'mm', 5.6, 137, 0.1, () => {
-          c.fov = (Math.atan(12 / lens.mm) * 360) / Math.PI
+          c.fov = (Math.atan(12 / c.mm) * 360) / Math.PI
           sync('fov', c.fov)
           update()
         })

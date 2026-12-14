@@ -71,6 +71,7 @@ float cloud(vec2 p){
              mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
 }
 void main(){
+  if(lens==2 && length(lensXY(uv))>1.){result=vec4(0.);return;}
   float d=texture(depth,uv).r, hit=float(d<1.);
   vec3 p=world(uv,d), ray=ortho?forward:safeNorm(p-eye);
   vec4 nm=texture(normals,uv),id=round(texture(ids,uv)*255.);
