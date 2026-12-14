@@ -2,12 +2,21 @@
 
 ## [Unreleased]
 
-### 추가 (claude/phase1-webgl2-skeleton)
-- `index.html`: 외부 의존성 없는 단일 HTML WebGL2 골격. 도시 블록 테스트 장면, 오비트 카메라, FPS/상태 표시, 미지원 파일 형식 안내.
-- `tests/verify_offline.py`: Playwright 기반 오프라인 실행 및 기본 동작 검증 스크립트.
-- `docs/screenshots/phase1-skeleton.png`: 골격 렌더링 스크린샷.
-- `TEST_RESULTS.md`, `HANDOFF.md`, `REVIEW.md`(R-002) 갱신.
+### 변경 (claude/phase1-webgl2-skeleton)
+- 단일 파일 `index.html`을 `src/` 모듈 구조로 분리하고, `tools/build.mjs`로 `dist/index.html` 단일 HTML을 생성.
+- 셰이더를 `src/shaders/basic.js`로 분리 (R-002).
+- 법선 행렬: 역배율(uNS) 방식 폐기, CPU 역전치 계산·캐싱, `uniform mat3 uNormalMatrix`, 특이 행렬 예외, 거울 반전 앞면 처리 (R-002).
+- 렌더 타깃: 채널 계획(`planRenderTargets`), MRT/float 폴백, FBO 할당 및 수명 관리 (R-002).
+- 장면: 중첩 구성 요소, 회전, 거울 반전을 노드 단위로 지원.
+- 테스트 보완: 단위 테스트 17개 추가 (`node --test`), 브라우저 검증을 캔버스 영역 픽셀과 카메라 상태 직접 검증으로 교체, 실패 시 종료 코드 1, 두 프로필 실행.
+- CI 워크플로 추가 (`.github/workflows/ci.yml`: 단위 테스트, 빌드, 아티팩트 업로드).
+- ARCHITECTURE.md, README.md, TEST_RESULTS.md, HANDOFF.md, REVIEW.md(R-003, R-004), TASKS.md, CLAUDE_TASKS.md 갱신.
+
+### 제거
+- 루트 `index.html` (src/index.html 템플릿으로 대체).
+
+### 추가 (claude/phase1-webgl2-skeleton, 이전 단계)
+- 단일 HTML WebGL2 골격, 오프라인 검증 스크립트, 스크린샷.
 
 ### 추가 (main)
-- 저장소 문서 골격 (README, ARCHITECTURE, TASKS, CLAUDE_TASKS, CHATGPT_TASKS, HANDOFF, REVIEW, CHANGELOG, TEST_RESULTS, COMPATIBILITY)
-- 프로젝트 명세 원문 `docs/SPEC.md`
+- 저장소 문서 골격과 프로젝트 명세 원문 `docs/SPEC.md`.
