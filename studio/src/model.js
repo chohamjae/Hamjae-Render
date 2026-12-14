@@ -224,6 +224,12 @@ async function fromThree(files, primary, ext, data) {
       root = obj.parse(new TextDecoder().decode(data))
     } else if (ext === 'fbx') root = new FBXLoader(manager).parse(data, '')
     else root = (await new GLTFLoader(manager).parseAsync(data, '')).scene
+    // FBX UnitScaleFactor is centimetres per file unit. Shading uses metres.
+    if (ext === 'fbx') {
+      const metres = (root.userData.unitScaleFactor || 1) * 0.01
+      root.scale.multiplyScalar(metres)
+      root.position.multiplyScalar(metres)
+    }
     if (pending) await images
     root.updateMatrixWorld()
     const materials = new Map()
