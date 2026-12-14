@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src blob: data:; object-src 'none'; base-uri 'none'"
+    />
+    <title>햄재렌더 · Hamjae Render</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <path fill="#75dfcb" d="M2 8 13 2v6l-6 3.5v6L2 20zm24 0v12l-11 6v-6l6-3.5v-6z" />
+          <path fill="#c6fff3" d="m9 13 10-5.5V14L9 19.5z" /></svg
+        >Hamjae<span>Render</span>
+      </div>
+      <div class="menu">
+        <button id="files">파일</button>
+        <div class="popup">
+          <button id="open">모델 열기 <kbd>Ctrl O</kbd></button><button id="loadProject">프로젝트 열기</button
+          ><button id="saveProject">프로젝트 저장 <kbd>Ctrl S</kbd></button>
+          <hr />
+          <button id="loadLook">프리셋 열기</button><button id="saveLook">프리셋 저장</button
+          ><button id="loadOverlay">원고 이미지 열기</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button id="viewMenu">보기</button>
+        <div class="popup">
+          <button id="hide">UI 숨기기 <kbd>Tab</kbd></button><button id="full">전체 화면 <kbd>F</kbd></button
+          ><button id="resetCam">구도 초기화 <kbd>Home</kbd></button>
+          <button id="shortcuts">조작 방법 <kbd>?</kbd></button><button id="license">오픈소스 고지</button>
+        </div>
+      </div>
+      <button id="renderMenu">렌더링</button>
+      <span class="spacer"></span><span class="filetitle" id="filename"></span><span class="spacer"></span>
+      <button id="undo" data-icon="undo" title="실행 취소 · Ctrl Z"></button
+      ><button id="redo" data-icon="redo" title="다시 실행 · Ctrl Shift Z"></button> <i></i
+      ><button data-icon="folder" id="quickOpen" title="3D 모델 열기 · Ctrl O">열기</button>
+      <button class="primary" data-icon="export" id="export">내보내기</button>
+    </header>
+    <main>
+      <aside id="left">
+        <section class="outliner">
+          <h2>
+            <span data-icon="cube">장면</span><small id="count"></small><span class="spacer"></span
+            ><button id="add" data-icon="folder" title="외부 모델 열기"></button>
+          </h2>
+          <div class="pad"><select id="scenes" aria-label="예제 장면 선택"></select></div>
+          <div class="search">
+            <span data-icon="search"></span
+            ><input id="find" placeholder="물체 또는 태그 검색" aria-label="물체 검색" />
+          </div>
+          <div id="objects" class="list"></div>
+        </section>
+        <section class="stack">
+          <h2>
+            <span data-icon="layers">렌더 레이어</span><span class="spacer"></span>
+            <button data-icon="up" id="up" title="위로"></button
+            ><button data-icon="down" id="down" title="아래로"></button>
+            <button data-icon="reset" id="resetLayers" title="레이어 초기화"></button>
+          </h2>
+          <div class="pad line">
+            <select id="mode" aria-label="합성 모드"></select
+            ><input type="number" id="alpha" aria-label="레이어 불투명도" min="0" max="100" step="1" />%
+          </div>
+          <div id="stack" class="list"></div>
+        </section>
+      </aside>
+      <div class="resize" id="resizeL"></div>
+      <article>
+        <nav>
+          <button id="toggleL" data-icon="left" title="왼쪽 패널 접기"></button><i></i>
+          <select id="pass" aria-label="패스 미리보기"></select>
+          <button id="compare" data-icon="split" title="왼쪽 기본색 · 오른쪽 보정 결과 (B)">비교</button>
+          <button id="guide" data-icon="grid" title="구도 가이드 전환 (G)"></button>
+          <span class="spacer"></span>
+          <select id="quality" aria-label="미리보기 배율" title="미리보기 해상도"></select>
+          <button data-icon="focus" id="home" title="구도 초기화 · Home"></button>
+          <button data-icon="expand" id="expand" title="전체 화면 · F"></button>
+          <i></i><button id="toggleR" data-icon="right" title="오른쪽 패널 접기"></button>
+        </nav>
+        <div id="stage">
+          <div id="frame">
+            <canvas id="gl" tabindex="0" aria-label="3D 뷰포트"></canvas>
+            <img id="overlay" hidden alt="참조 원고" draggable="false" />
+            <canvas id="guides"></canvas>
+          </div>
+          <div id="badge"></div>
+          <button id="restore" data-icon="left">UI 표시 · Tab</button>
+          <div id="notice" role="status" hidden><span></span><button id="cancel" hidden>취소</button></div>
+        </div>
+        <div id="hint">
+          <span data-icon="mouse">회전</span><i></i>우클릭 이동<i></i>휠 확대<span class="spacer"></span
+          ><span id="size"></span>
+        </div>
+      </article>
+      <div class="resize" id="resizeR"></div>
+      <aside id="right">
+        <h2>
+          <span data-icon="sliders">그래픽 속성</span><span class="spacer"></span
+          ><button id="reset" data-icon="reset" title="현재 프리셋으로 복원"></button>
+        </h2>
+        <div class="pad line">
+          <select id="look" aria-label="그래픽 프리셋"></select
+          ><button id="savePreset" data-icon="save" title="프리셋 파일 저장"></button>
+        </div>
+        <div class="search">
+          <span data-icon="search"></span><input id="search" placeholder="설정 검색" aria-label="설정 검색" />
+        </div>
+        <div id="tabs"></div>
+        <div id="props"></div>
+      </aside>
+    </main>
+    <footer>
+      <b><em></em> WebGL 2</b><i></i><span id="stat"></span><span class="spacer"></span
+      ><span id="status">준비 중</span>
+    </footer>
+    <input
+      id="modelInput"
+      type="file"
+      hidden
+      multiple
+      accept=".skp,.obj,.mtl,.glb,.gltf,.bin,.fbx,.png,.jpg,.webp,.jpeg"
+    />
+    <input id="projectInput" type="file" hidden accept=".hjr" /><input
+      id="lookInput"
+      type="file"
+      hidden
+      accept=".json"
+    />
+    <input id="imageInput" type="file" hidden accept="image/png,image/jpeg,image/webp" />
+    <dialog id="output">
+      <h3>렌더링 내보내기<button data-icon="close" id="closeExport" title="닫기"></button></h3>
+      <label
+        >출력 형식<select id="format">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="psd">레이어 PSD</option>
+          <option value="zip">17개 패스 PNG · ZIP</option>
+        </select></label
+      >
+      <label>렌더 패스<select id="exportPass"></select></label>
+      <label
+        >크기 선택<select id="sizes">
+          <option value="">사용자 지정</option>
+          <option value="1080x1920">웹툰 세로 · 1080 × 1920</option>
+          <option value="800x2400">긴 컷 · 800 × 2400</option>
+          <option value="1920x1080">FHD · 1920 × 1080</option>
+          <option value="2560x1440">QHD · 2560 × 1440</option>
+          <option value="3840x2160">4K · 3840 × 2160</option>
+        </select></label
+      >
+      <div class="line dims">
+        <span>해상도</span><input id="w" type="number" min="16" max="8192" aria-label="가로" />×<input
+          id="h"
+          type="number"
+          min="16"
+          max="8192"
+          aria-label="세로"
+        />px
+      </div>
+      <label>투명 배경<input id="alphaOutput" type="checkbox" /></label>
+      <p id="exportNote">원고와 가이드는 출력에 포함되지 않습니다.</p>
+      <div class="line">
+        <button id="preview">화면에 비율 적용</button><span class="spacer"></span
+        ><button id="render" class="primary" data-icon="export">저장</button>
+      </div>
+    </dialog>
+    <dialog id="info">
+      <h3><span id="infoTitle"></span><button id="closeInfo" data-icon="close" title="닫기"></button></h3>
+      <pre id="infoText"></pre>
+    </dialog>
+    <!--LICENSES-->
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

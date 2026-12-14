@@ -67,6 +67,7 @@ export function defaultLayers() {
   }))
 }
 export const base = {
+  paper: false,
   azimuth: -53,
   elevation: 37,
   sunColor: '#ffe6bd',

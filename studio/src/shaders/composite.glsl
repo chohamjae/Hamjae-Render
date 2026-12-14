@@ -2,7 +2,7 @@ uniform vec3 sunColor, sky, horizon, fogColor, tint, ink, fineInk, ambientColor;
 uniform float power, ambient, bounce, darkness, haze, mist, fogStart, glowPower, bloom, flare, steps;
 uniform float outerWidth, innerWidth, outerAlpha, innerAlpha;
 uniform float ev, contrast, saturation, brightness, gamma, temperature, tone, dotSpacing;
-uniform bool transparent, solid, compare, monochrome;
+uniform bool paper, transparent, solid, compare, monochrome;
 uniform int view, lampCount;
 uniform vec4 layer[16],lampPos[8],lampRgb[8],lampAxis[8];
 uniform vec2 sunUV;
@@ -128,7 +128,7 @@ void main(){
   pass[13]=vec4(nm.rgb,hit);
   pass[14]=vec4(swatch(id.x+256.*id.y),hit);
   pass[15]=vec4(swatch(id.z+256.*mod(id.w,128.)),hit);
-  pass[16]=vec4(solid?horizon:atmos,1.-hit);
+  pass[16]=paper?vec4(1.):vec4(solid?horizon:atmos,1.-hit);
   if(view>0){result=pass[view];return;}
   vec4 c=vec4(0.);
   for(int i=0;i<16;i++){
