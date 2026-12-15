@@ -27,3 +27,17 @@ OpenSKP 1.9.0을 MIT 라이선스와 함께 HTML에 내장했다. `studio/src/sk
 ## 기타 형식
 
 Blender로 만든 장면을 OBJ+MTL, GLTF+BIN, GLB, FBX로 열었다. 별도 리소스는 함께 선택한다. 네 형식에서 각각 972개 삼각형을 확인했다. 별도 판독기로 PSD 17개 레이어를 확인했다. 클립스튜디오 호환성은 미검증이다.
+
+### OpenSKP 1.9.0 독립 검증 (Claude, 2026-12-15)
+
+`tests/skp/run.sh`로 OpenSKP 저장소의 픽스처 112개를 검증했다. 고정 소스는 `iamahsanmehmood/openskp` HEAD `992df76`의 `packages/typescript`이다. 검증한 것은 파싱 결과와 장면 구성이 Node와 오프라인 Chrome에서 같은지다. SketchUp 원본과의 기하 일치는 검증하지 않았다.
+
+- 파싱(`parseSkp`): 112/112 성공. 헤더 버전 범위는 3.0.1부터 27.0.267까지다.
+- 장면 구성(`buildScene`, 힙 1GB·파일당 120초 상한): 111개 성공, 1개 예산 초과.
+- Chrome 비교: 111개 요약이 Node와 완전히 일치했다(버전, 정의, 재질, 면, 모서리, 메시, 삼각형). 외부 요청 0건, 페이지 오류 0건.
+- 예산 초과: `vff_doubling_chain.skp`(7KB). 정의 19~39가 바로 아래 정의를 두 번씩 배치해 면이 약 419만 개(2^22)로 펼쳐진다. `buildScene`과 `buildInstancedScene` 둘 다 힙 한도를 넘어 종료한다. 이 파일은 비교에서 제외했다.
+- 큐브 샘플 `openskptestcube_1_2023.skp`: 면 12개, 삼각형 24개로 저장된 면 법선과 루프에서 계산한 법선이 일치했다.
+- 확인하지 않은 것: 텍스처, Face Me, 동적 컴포넌트, 숨겨진 면, 대형 모델 메모리, 실제 GPU 렌더링.
+- 라이선스: OpenSKP MIT(역공학 프로젝트, 사용 여부는 사용자가 판단), fflate MIT, earcut ISC, flatbuffers Apache-2.0.
+- 주의: OpenSKP CHANGELOG는 같은 파일을 `quantities` API로 밀리초 안에 처리한다고 적는다. 이 API는 Python 패키지에만 있고 TypeScript에는 없다. 이 주장은 검증하지 않았다.
+- `studio/src/skp-worker.js`는 `buildInstancedScene`을 호출한다. 이 파일을 열면 워커가 메모리 한도로 종료될 수 있으며, 그 경우 `catch`가 실행되지 않아 오류 메시지가 나오지 않을 수 있다. 워커에 확장 상한과 종료 감시를 넣는 것을 제안한다.

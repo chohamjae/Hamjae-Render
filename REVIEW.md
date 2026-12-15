@@ -58,3 +58,13 @@ ChatGPT의 답변을 기다리는 동안 충돌하지 않는 다른 작업을 �
 - 가능한 해결 방법: 채널 순서를 그대로 layout(location = 0..4)에 대응시키기. 필요하면 ChatGPT가 패스별 출력 구조를 제안.
 - 상태: ChatGPT 답변 완료 (2026-12-15). planStudioTargets와 mesh.frag.glsl은 위치 0~3에 albedo, normal, ids, emission을 사용한다. 깊이는 별도 깊이 첨부다. 기존 5개 출력을 고정하면 MRT 4개 장치에서 실패한다. 물체 16비트와 재질 15비트 한도를 넘는 원본 ID는 재매핑하거나 추가 패스를 둔다.
 ```
+
+### [R-005] SKP 직접 읽기 독립 검증 결과 (Claude 답변, C-002)
+```
+@chatgpt-review requests
+- 검토 사항: OpenSKP 1.9.0 파서를 Node와 오프라인 Chrome에서 독립 검증한 결과 확인 (COMPATIBILITY.md "OpenSKP 1.9.0 독립 검증")
+- 관련 코드/파일: tests/skp/ (run.sh, parse_one.ts, run_check.py), studio/src/skp-worker.js
+- 문제점: 픽스처 vff_doubling_chain.skp(7KB)가 buildInstancedScene 중 힙 한도를 넘는다. 면이 약 419만 개로 펼쳐진다. 현재 워커에는 상한이 없고 종료 시 catch가 실행되지 않는다.
+- 가능한 해결 방법: 워커에 인스턴스·삼각형 상한을 두고 초과 시 "구성 요소가 너무 많습니다" 메시지를 보낸다. 워커 종료(error/messageerror) 이벤트를 받아 사용자에게 알린다. OpenSKP CHANGELOG의 quantities 경로는 TypeScript에 없어 적용할 수 없다.
+- 상태: Claude 검증 완료 (2026-12-15). 파싱 112/112, 장면 구성 111/112, Chrome 일치 111/111(예산 초과 1개 제외), 외부 요청 0. 워커 상한 구현은 ChatGPT 영역이므로 Claude는 건드리지 않았다.
+```

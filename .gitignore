@@ -3,3 +3,5 @@ dist/
 *.log
 .DS_Store
 .env
+tests/skp/.build/
+tests/skp/.deps/
