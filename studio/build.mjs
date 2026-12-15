@@ -26,6 +26,8 @@ const html = read('src/studio.html', 'utf8')
     () =>
       '<template id="licenses">' + licenses.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</template>',
   )
-mkdirSync('dist', { recursive: true })
-writeFileSync('dist/Hamjae-Render.html', html)
-console.log('dist/Hamjae-Render.html', Buffer.byteLength(html), 'bytes')
+if (/<(?:script|img|iframe|source)\b[^>]*\ssrc\s*=\s*["'](?:https?:)?\/\//i.test(html))
+  throw Error('HTML에 원격 리소스가 포함되어 있습니다.')
+mkdirSync('../dist', { recursive: true })
+writeFileSync('../dist/index.html', html)
+console.log('dist/index.html', Buffer.byteLength(html), 'bytes')

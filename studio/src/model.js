@@ -1,3 +1,4 @@
+import { detectFormat } from '../../src/loaders/formats.js'
 import { Matrix4, Box3, Vector3, BufferGeometry, BufferAttribute, Color, LoadingManager } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
@@ -5,7 +6,7 @@ import { MTLLoader } from 'three/addons/loaders/MTLLoader.js'
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
 export const identity = new Matrix4()
 export const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-const hex = (arr) =>
+export const hex = (arr) =>
   '#' +
   arr
     .slice(0, 3)
@@ -282,10 +283,10 @@ async function fromThree(files, primary, ext, data) {
   }
 }
 export async function loadModel(files, status, signal) {
-  const primary = files.find((f) => /\.(skp|glb|gltf|obj|fbx)$/i.test(f.name))
+  const primary = files.find((f) => detectFormat(f.name).status !== 'unknown')
   if (!primary) throw Error('SKP, GLB, GLTF, OBJ, FBX 파일을 선택하세요.')
   const data = await primary.arrayBuffer(),
-    ext = primary.name.split('.').pop().toLowerCase()
+    ext = detectFormat(primary.name).ext
   signal.throwIfAborted()
   const scene =
     ext === 'skp'

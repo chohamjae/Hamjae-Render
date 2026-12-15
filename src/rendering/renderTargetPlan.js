@@ -36,3 +36,12 @@ export function planRenderTargets({ maxDrawBuffers, floatTargets }) {
     fullPrecision: floatTargets
   };
 }
+
+// 편집기의 GLSL 출력 순서와 동일하다. 깊이는 색상 첨부 개수에 포함되지 않는다.
+export function planStudioTargets({ maxDrawBuffers, maxColorAttachments }) {
+  const colors = ["albedo", "normal", "ids", "emission"];
+  if (![maxDrawBuffers, maxColorAttachments].every(n => Number.isInteger(n) && n >= colors.length)) {
+    throw new RangeError("WebGL2 색상 렌더 타깃 4개를 동시에 사용할 수 없습니다.");
+  }
+  return { groups: [colors], colorFormat: "RGBA8", depthFormat: "DEPTH_COMPONENT24" };
+}

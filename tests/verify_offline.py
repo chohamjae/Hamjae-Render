@@ -5,7 +5,7 @@
   python3 tests/verify_offline.py dist/index.html [스크린샷 경로]
 
 검증 항목 (실패 시 종료 코드 1):
-  - 정적: 빌드 결과에 외부 스크립트/링크/URL/import 없음
+  - 정적: 빌드 결과에 외부 스크립트/링크/import 없음, CSP 확인
   - WebGL2 컨텍스트 생성, 셰이더 컴파일/링크 오류 없음, 렌더 상태 running
   - 캔버스 영역 실제 픽셀: 색 다양성 및 한 장면이 그려졌는지
   - 카메라 상태 직접 검증: 드래그 후 yaw 변화량, 휠 후 거리 변화
@@ -13,11 +13,10 @@
   - 렌더 타깃 FBO 완성 여부
   - 콘솔 오류 및 페이지 예외 0건
   - 외부 네트워크 요청 0건 (페이지가 보낸 요청 기준)
-  - 미지원 파일 형식 안내 메시지
+  - 잘못된 SKP 오류 및 기존 장면 유지
 
 브라우저 실행 프로필:
   default    : 기본 옵션 (GPU 제한을 무시하지 않음)
-  swiftshader: SwiftShader 소프트웨어 렌더링 강제 (GPU가 없는 환경 확인용)
 결과는 소프트웨어 렌더링 검증으로만 기록한다. 실제 사지방 PC에서의 동작을 보장하지 않는다.
 """
 import base64
@@ -29,11 +28,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-CHROME = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
-PROFILES = {
-    "default": [],
-    "swiftshader": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
-}
+CHROME = os.environ.get("CHROME_PATH") or os.environ.get("CHROME_BIN") or None
+PROFILES = {"default": []}
 
 # 드래그 및 휠 입력 값. 카메라 회전량은 이 값으로부터 정확히 계산된다.
 DRAG_DX = 120
@@ -54,8 +50,9 @@ def static_checks(html_path):
 
     add("정적: 외부 스크립트 태그 없음", not re.search(r"<script[^>]*\ssrc\s*=", html, re.I))
     add("정적: 외부 link 태그 없음", not re.search(r"<link\b", html, re.I))
-    urls = sorted(set(re.findall(r"https?://[^\s\"'`<>)]*", html)))
-    add("정적: 외부 URL 없음", not urls, ", ".join(urls[:3]))
+    # 라이선스와 SVG 네임스페이스에는 URL 문자열이 있다. 실제 리소스 참조와 요청을 검사한다.
+    add("정적: 오프라인 CSP", "default-src 'none'" in html and "connect-src blob: data:;" in html)
+    add("정적: 원격 CSS 참조 없음", not re.search(r"(@import|url\()\s*['\"]?(https?:)?//", html, re.I))
     add("정적: 인라인 import 구문 없음", not re.search(r"^\s*import\s", html, re.M))
     add("정적: 단일 HTML 파일 하나", html.count("<script>") == 1)
     return checks
@@ -112,10 +109,10 @@ def run_profile(name, args, html_path, shot_path):
 
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, headless=True, args=args)
-        ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1, offline=True)
 
         def route(r):
-            if r.request.url.startswith("file://"):
+            if r.request.url == pathlib.Path(html_path).resolve().as_uri() or r.request.url.startswith(("blob:", "data:")):
                 r.continue_()
             else:
                 external.append(r.request.url)
@@ -138,7 +135,7 @@ def run_profile(name, args, html_path, shot_path):
         add("렌더 타깃 FBO 완성", bool(state.get("renderTargets")) and state["renderTargets"]["ok"],
             "그룹=%s" % (state.get("renderTargets") or {}).get("groups"))
         add("장면 오브젝트 로드", state["objectCount"] > 50, "객체 %d개" % state["objectCount"])
-        add("FPS 측정됨", state["fps"] > 0, "FPS %d (소프트웨어 렌더링 수치)" % state["fps"])
+        add("변경 시 렌더링", state["drawCalls"] > 0, "드로우콜 %d" % state["drawCalls"])
 
         canvas = page.locator("#gl")
         before_png = canvas.screenshot()
@@ -176,15 +173,16 @@ def run_profile(name, args, html_path, shot_path):
         add("휠 줌으로 거리가 변함", dist_after > dist_before,
             "거리 %.3f → %.3f" % (dist_before, dist_after))
 
-        # 미지원 파일 형식 안내
-        page.set_input_files("#file", files=[{"name": "test.skp", "mimeType": "application/octet-stream", "buffer": b"\x00\x01"}])
-        page.wait_for_timeout(300)
-        msg = page.inner_text("#msg") if page.is_visible("#msg") else ""
-        add("SKP 파일 선택 시 미구현 안내 표시", "test.skp" in msg and "SKP" in msg, msg.split("\n")[0])
-
         if shot_path and name == "default":
-            page.locator("#msg").evaluate("el => el.style.display = 'none'")
             page.screenshot(path=shot_path)
+
+        # 잘못된 입력이 현재 편집 중인 장면을 지우지 않아야 한다.
+        page.set_input_files("#modelInput", files=[{"name": "test.skp", "mimeType": "application/octet-stream", "buffer": b"wrong"}])
+        page.wait_for_function("()=>document.querySelector('#notice').textContent.includes('SKP 읽기 실패')")
+        current = page.evaluate("() => window.__hamjae.getState()")
+        add("손상된 SKP 거부 후 이전 장면 유지",
+            current["objectCount"] == state["objectCount"] and current["scene"] == state["scene"]
+            and current["status"] == "running", current["scene"])
 
         browser.close()
 

@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument("--html", type=Path, default=ROOT / "dist/Hamjae-Render.html")
+parser.add_argument("--html", type=Path, default=ROOT.parent / "dist/index.html")
 parser.add_argument("--out", type=Path, default=ROOT / "dist/checks")
 parser.add_argument("--fixtures", type=Path)
 parser.add_argument("--models", type=Path)
@@ -264,10 +264,16 @@ def test_skp():
 
 def scenes():
     times = []
-    for idx in range(8):
+    count = page.locator("#scenes option").count()
+    assert count == 9
+    for idx in range(count):
         start = monotonic()
         select("scenes", idx)
         times.append(round(monotonic() - start, 3))
+        if idx == 8:
+            stats = page.evaluate("window.__hamjae.getState()")
+            assert stats["scene"] == "도시 블록" and stats["objectCount"] > 150
+            assert stats["renderTargets"]["ok"] and stats["drawCalls"] > 0
         screenshot("scene-" + str(idx))
         if args.screens and idx in [0, 2, 3]:
             screenshot("editor-" + str(idx), True)

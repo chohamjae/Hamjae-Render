@@ -1,3 +1,6 @@
+import { createContext, detectCapabilities, compileProgram } from '../../src/rendering/gl.js'
+import { planStudioTargets } from '../../src/rendering/renderTargetPlan.js'
+import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
 import { Vector3, Vector4, Matrix4, PerspectiveCamera, OrthographicCamera, MathUtils } from 'three'
 import { rgb, identity } from './model.js'
 import meshVS from './shaders/mesh.vert.glsl'
@@ -19,20 +22,7 @@ function direction(az, el) {
 const vp = (c) => new Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)
 
 function shader(gl, vertex, fragment) {
-  const program = gl.createProgram()
-  for (const [type, text] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ]) {
-    const s = gl.createShader(type)
-    gl.shaderSource(s, text)
-    gl.compileShader(s)
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s))
-    gl.attachShader(program, s)
-    gl.deleteShader(s)
-  }
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+  const program = compileProgram(gl, vertex, fragment)
   const uniforms = []
   for (let i = 0; i < gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); i++) {
     const u = gl.getActiveUniform(program, i)
@@ -293,7 +283,7 @@ export function makeCamera(c, aspect) {
     ? new OrthographicCamera(-h * aspect, h * aspect, h, -h, near, far)
     : new PerspectiveCamera(c.fov, aspect, near, far)
   const yaw = proj === 'one' ? Math.round(c.yaw / (Math.PI / 2)) * (Math.PI / 2) : c.yaw
-  const eye = direction(yaw, pitch).multiplyScalar(dist).add(vec(c.target))
+  const eye = vec(createOrbitCamera({ yaw, pitch, distance: dist, target: c.target }).eye())
   camera.position.copy(eye)
   if (proj === 'two' || proj === 'one') {
     camera.lookAt(eye.clone().sub(direction(yaw, 0)))
@@ -306,13 +296,16 @@ export function makeCamera(c, aspect) {
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas
-    const g = (this.gl = canvas.getContext('webgl2', {
+    const g = (this.gl = createContext(canvas, {
+      alpha: true,
       antialias: false,
       preserveDrawingBuffer: true,
       premultipliedAlpha: false,
       depth: false,
     }))
     if (!g) throw Error('WebGL2를 사용할 수 없습니다. 현재 브라우저의 그래픽 지원 상태를 확인하세요.')
+    this.capabilities = detectCapabilities(g)
+    this.plan = planStudioTargets(this.capabilities)
     this.mesh = shader(g, meshVS, meshFS)
     this.edge = shader(g, edgeVS, edgeFS)
     const header =
@@ -339,8 +332,8 @@ export class Renderer {
   resize(w, h, size) {
     const gl = this.gl
     if (
-      w > gl.getParameter(gl.MAX_TEXTURE_SIZE) ||
-      h > gl.getParameter(gl.MAX_TEXTURE_SIZE) ||
+      w > this.capabilities.maxTextureSize ||
+      h > this.capabilities.maxTextureSize ||
       w * h > 9400000
     )
       throw Error('출력 크기가 그래픽 메모리 한도를 넘습니다.')
@@ -348,7 +341,7 @@ export class Renderer {
       for (const key of ['g', 'edgeMap', 'fx', 'color', 'ping', 'pong']) this[key]?.dispose()
       this.canvas.width = w
       this.canvas.height = h
-      this.g = target(gl, w, h, 4, true)
+      this.g = target(gl, w, h, this.plan.groups[0].length, true)
       this.edgeMap = target(gl, w, h, 1, this.g.depth)
       this.fx = target(gl, w, h, 1)
       this.color = target(gl, w, h, 1, false, true)
@@ -428,7 +421,7 @@ export class Renderer {
     )
     if (this.atlas?.w !== size * 3) {
       this.freeAtlas()
-      this.atlas = target(gl, size * 3, size * 2, 4, true)
+      this.atlas = target(gl, size * 3, size * 2, this.plan.groups[0].length, true)
       this.atlasInk = target(gl, size * 3, size * 2, 1, this.atlas.depth)
     }
     const face = new PerspectiveCamera(90, 1, c.near * 0.56, c.far)

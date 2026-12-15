@@ -12,7 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
 const ENTRY = join(SRC, "main.js");
 const TEMPLATE = join(SRC, "index.html");
-const OUT_DIR = join(ROOT, "dist");
+const OUT_DIR = join(ROOT, "dist", "skeleton");
 const OUT_FILE = join(OUT_DIR, "index.html");
 
 const IMPORT_RE = /^import\s*\{([^}]*)\}\s*from\s*["'](\.{1,2}\/[^"']+)["'];?[ \t]*$/gm;

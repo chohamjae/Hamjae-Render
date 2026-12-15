@@ -9,7 +9,9 @@ import {
   IcosahedronGeometry,
   SphereGeometry,
 } from 'three'
-import { SceneData } from './model.js'
+import { SceneData, hex } from './model.js'
+import { buildTestCity } from '../../src/scene/city.js'
+import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
 export const scenes = [
   '연화동 거리',
   '도심 전망대',
@@ -19,6 +21,7 @@ export const scenes = [
   '역 뒤 골목',
   '물안개 호수',
   '성채와 돌다리',
+  '도시 블록',
 ]
 export const looks = [
   '맑은 낮',
@@ -29,6 +32,7 @@ export const looks = [
   '노을',
   '새벽',
   '다크 판타지',
+  '맑은 낮',
 ]
 const V = (...args) => new Vector3(...args)
 const box = new BoxGeometry(),
@@ -143,6 +147,16 @@ export function demo(index = 0) {
       near: 0.06,
       fov,
     }
+  }
+  if (index === 8) {
+    // Reuse the engine's nested transforms, including the mirrored sign.
+    for (const node of buildTestCity()) {
+      const item = scene.object(node.name, new Matrix4().fromArray(node.world))
+      item.parts.push({ geo: box, mat: mat(node.name, hex(node.color)) })
+    }
+    const orbit = createOrbitCamera()
+    camera(orbit.eye(), orbit.state.target, 45)
+    return scene.finish()
   }
   const stone = mat('석재', '#c9bcb2'),
     metal = mat('도장 금속', '#545a67', { reflect: 0.3 }),

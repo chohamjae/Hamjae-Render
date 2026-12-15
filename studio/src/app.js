@@ -1,3 +1,4 @@
+import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
 import { Vector3 } from 'three'
 import { Renderer } from './render.js'
 import { loadModel } from './model.js'
@@ -29,6 +30,7 @@ const app = {
   clearReference,
   lineArt,
 }
+let renderError = null
 let renderer,
   scene,
   state,
@@ -262,8 +264,10 @@ function paint(time) {
     $('badge').hidden = pass === 0 && !compare
     drawOverlay()
     drawGuides(w, h)
+    renderError = null
     canvas.dataset.draw = String(1 + (+canvas.dataset.draw || 0))
   } catch (e) {
+    renderError = e.message
     error(e)
   }
 }
@@ -498,6 +502,12 @@ function drag(e, move, end) {
     end?.(x, y)
   }
 }
+function orbit(c, distance = c.dist) {
+  return createOrbitCamera({
+    target: c.target, yaw: c.yaw, pitch: c.pitch, distance,
+    pitchMin: -1.52, pitchMax: 1.52, distanceMin: 0.01, distanceMax: scene.radius * 10,
+  })
+}
 canvas.oncontextmenu = (e) => e.preventDefault()
 canvas.onpointerdown = (e) => {
   if (busy) return
@@ -519,8 +529,10 @@ canvas.onpointerdown = (e) => {
         const shift = new Vector3(-dx * scale, dy * scale, 0).applyQuaternion(renderer.camera.quaternion)
         c.target = new Vector3(...c.target).add(shift).toArray()
       } else {
-        c.yaw -= dx * 0.005
-        c.pitch = clamp(c.pitch + dy * 0.005, -1.52, 1.52)
+        const control = orbit(c)
+        control.rotate(dx, dy)
+        c.yaw = control.state.yaw
+        c.pitch = control.state.pitch
       }
       update()
     },
@@ -535,7 +547,9 @@ canvas.onwheel = (e) => {
   const c = state.cam,
     k = c.proj === 'ortho' ? 'height' : 'dist'
   remember('zoom')
-  c[k] = clamp(c[k] * Math.exp(e.deltaY * 0.001), 0.01, scene.radius * 10)
+  const control = orbit(c, c[k])
+  control.zoom(e.deltaY)
+  c[k] = control.state.distance
   if (c.proj === 'ortho' && app.tab === 3) drawProps()
   update()
 }
@@ -958,6 +972,25 @@ try {
   renderer = new Renderer(canvas)
   activate(demo(0), 0)
 } catch (e) {
+  renderError = e.message
   error(e)
   toast('렌더러 초기화 실패\n' + e.message, 0)
 }
+
+// Keep the engine's diagnostics API, without exposing writable renderer state.
+window.__hamjae = Object.freeze({
+  getState() {
+    const ready = !!canvas.dataset.draw && !renderer?.gl.isContextLost()
+    return copy({
+      status: renderError ? 'error' : ready ? 'running' : 'starting',
+      error: renderError,
+      scene: scene?.name,
+      objectCount: scene?.objects.length ?? 0,
+      camera: state && orbit(state.cam).snapshot(),
+      capabilities: renderer?.capabilities,
+      renderTargets: { ok: ready && !!renderer?.g && !renderError, groups: renderer?.plan.groups },
+      drawCalls: renderer?.calls ?? 0,
+      fps,
+    })
+  },
+})
