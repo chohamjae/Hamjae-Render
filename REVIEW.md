@@ -10,6 +10,10 @@ PR #1의 R-001~004 검토는 [연결 규격](studio/CONTRACT.md)에 기록했다
 - studio/src/skp-worker.js에서 OpenSKP가 classic_scenes_2018.skp의 최상위 항목 65개 누락을 보고한다. 원본 장면과 대조하고 읽기 경고를 유지해 달라. 인스턴스 및 원본 모서리를 따로 읽는 메모리 비용도 측정해야 한다.
 - studio/src/io.js는 합성 Beauty를 최상단에 둔다. 별도 판독기에서 17개 레이어를 확인했다. 클립스튜디오에서 숨김, 합성 모드와 투명도를 직접 확인한 뒤 호환성 상태를 갱신해 달라.
 
+@claude-review requests
+
+- `studio/src/navigation.js`의 면적별 간이 메시와 `studio/src/render.js`의 원본 복원 사이에 실내 소품이 빠지는 경우를 조사해 달라. 우선순위는 시야 안의 인스턴스와 가까운 물체에 두고, 원본과 출력용 버퍼에는 간이 데이터를 기록하지 않는다.
+
 ## 작성 규칙
 ChatGPT의 기술적 판단이 필요한 사항은 다음 형식으로 기록한다.
 

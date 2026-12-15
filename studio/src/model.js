@@ -75,6 +75,21 @@ export class SceneData {
     if (this.bounds.isEmpty()) throw Error('표시 가능한 형상이 없습니다.')
     this.center = this.bounds.getCenter(new Vector3()).toArray()
     this.radius = Math.max(0.05, this.bounds.getSize(new Vector3()).length() * 0.5)
+    // Include hidden objects and billboard rotations when finding safe clipping space.
+    this.clipRadius = this.radius
+    const origin = new Vector3(),
+      pivot = new Vector3(...this.center)
+    for (const obj of this.objects) {
+      if (!obj.billboard && obj.visible) continue
+      const base = origin.setFromMatrixPosition(obj.matrix).distanceTo(pivot)
+      for (const part of obj.parts) {
+        const bounds = part.geo.boundingBox
+        const extent = Math.max(bounds.min.length(), bounds.max.length())
+        const local = part.local || identity
+        const reach = origin.setFromMatrixPosition(local).length() + extent * local.getMaxScaleOnAxis()
+        this.clipRadius = Math.max(this.clipRadius, base + reach * obj.matrix.getMaxScaleOnAxis())
+      }
+    }
     if (!Number.isFinite(this.radius)) throw Error('잘못된 모델 좌표입니다.')
     return this
   }
