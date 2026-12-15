@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hamjae-Render</title>
+<style>
+:root{--bg:#1b1d21;--panel:#23262c;--line:#33373f;--text:#d8dce3;--dim:#8a909c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,"Malgun Gothic",sans-serif;font-size:13px}
+#app{display:grid;grid-template-rows:34px 1fr 26px;height:100vh}
+header,footer{display:flex;align-items:center;gap:12px;padding:0 10px;background:var(--panel)}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+header b{font-weight:600}
+.dim{color:var(--dim)}
+main{position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 20px;background:var(--panel);border:1px solid var(--line);display:none;max-width:460px;line-height:1.5;white-space:pre-line}
+label.btn{padding:3px 10px;background:#2c3038;border:1px solid var(--line);border-radius:3px;cursor:pointer;margin-left:auto}
+label.btn:hover{border-color:#4a505c}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <b>Hamjae-Render</b>
+    <span class="dim">1단계 골격 · 파일 파싱 미구현</span>
+    <label class="btn">파일 열기<input id="file" type="file" accept=".skp,.glb,.gltf,.obj,.fbx"></label>
+  </header>
+  <main>
+    <canvas id="gl"></canvas>
+    <div id="msg"></div>
+  </main>
+  <footer>
+    <span id="fps">FPS -</span>
+    <span id="stat" class="dim"></span>
+    <span id="status" class="dim" style="margin-left:auto">준비 중</span>
+  </footer>
+</div>
+<!--BUNDLE-->
+</body>
+</html>

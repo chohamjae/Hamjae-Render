@@ -3,40 +3,114 @@
 [그래픽 모듈 규격 및 R-001~004 답변](studio/CONTRACT.md) · PR #2는 studio/src 전용 압축 MRT 경로를 사용한다.
 
 ## 개요
-단일 HTML로 번들되는 WebGL2 기반 렌더러. WebGPU는 지원 환경에서만 선택적으로 사용하며 강제하지 않는다.
+WebGL2 기반 웹툰 3D 배경 렌더러. 개발은 `src/`의 여러 ES 모듈로 하고, `tools/build.mjs`가 모든 모듈과 CSS를 **단일 HTML**(`dist/index.html`)로 묶는다. 최종 HTML은 `file://`에서 외부 요청 없이 실행된다.
 
-## 모듈 구성 (SPEC 15장)
+WebGL2가 기본 환경이다. WebGPU는 지원 환경에서 선택적으로 쓰며 강제하지 않는다.
+
+## 디렉터리 구조
+```
+src/
+  core/        앱 조립부 (컨텍스트, 루프, 입력 연결)           Claude
+  math/        행렬, 난수                                     Claude
+  scene/       장면 노드, 박스 지오메트리, 테스트 도시        Claude
+  camera/      오비트 카메라                                  Claude
+  materials/   재질 정의 (예정)                               Claude
+  shaders/     GLSL 소스 (JS 문자열 모듈)                     ChatGPT 독립 수정 가능
+  rendering/   GL 유틸, 기본 렌더러, 렌더 타깃 계획/FBO        Claude (기반), ChatGPT (패스 추가)
+  postprocessing/  후처리 패스 (예정)                         ChatGPT
+  compositing/     레이어 합성 (예정)                         ChatGPT
+  presets/         그래픽 프리셋 데이터 (예정)                ChatGPT
+  loaders/     파일 형식 감지, 로더 (예정)                    Claude
+  export/      PNG/PSD 출력 (예정)                            Claude
+  ui/          오버레이 (UI 로직 분리)                        ChatGPT 개선 담당
+  index.html   번들 템플릿 (<!--BUNDLE--> 자리표시자)
+  main.js      엔트리
+tools/build.mjs    단일 HTML 빌드 (외부 의존성 없음)
+tests/unit/        Node 내장 테스트 러너 기반 단위 테스트
+tests/verify_offline.py  Playwright 기반 실행/렌더링 검증
+```
+
+## 빌드 규칙
+- 지원 문법: 이름 있는 `import { a as b } from "./x.js"`, `export function|const|let|var|class`, `export { a as b }`.
+- 미지원: 기본 export, 네임스페이스 import, 순환 의존성. 감지되면 빌드 실패.
+- 결과물 검사: 외부 `<script src>`, `<link>`, `@import`, `http(s)://` URL, 번들 내부 `</script` 문자열이 있으면 빌드 실패.
+- 실행: `npm run build` → `dist/index.html`. 단위 테스트는 `npm run test:unit`.
+
+## 모듈 담당과 상태
 | 모듈 | 담당 | 상태 |
 |---|---|---|
-| 모델 로더 (GLB/GLTF/OBJ/FBX) | Claude | 예정 |
-| SKP 파서 | Claude | 검증 예정 (1단계) |
-| 장면 관리자 | Claude | 예정 |
-| 재질 관리자 | Claude | 예정 |
-| 카메라 관리자 | Claude | 예정 |
-| 조명 관리자 | Claude / ChatGPT | 예정 |
-| 렌더링 코어 | Claude | 예정 |
-| 셰이더 시스템 | ChatGPT | 예정 |
-| 선화 렌더러 | ChatGPT | 예정 |
-| 후처리 시스템 | ChatGPT | 예정 |
-| 멀티패스 렌더러 | ChatGPT | 예정 |
-| 컴포지팅 시스템 | ChatGPT | 예정 |
-| 이미지 및 PSD 내보내기 | Claude | 예정 |
-| 프로젝트 저장 시스템 | Claude | 예정 |
-| 사용자 인터페이스 | ChatGPT (렌더링/UI 로직 분리) | 예정 |
-| 성능 관리자 | Claude | 예정 |
+| 앱 조립 (core/app.js) | Claude | 골격 완료 |
+| 행렬/법선 행렬 (math/mat4.js) | Claude | 완료, 단위 테스트 있음 |
+| 장면 노드 (scene/node.js) | Claude | 완료 (중첩, 회전, 거울 반전, 캐싱) |
+| 오비트 카메라 (camera/orbitCamera.js) | Claude | 드래그/휠 완료, WASD 미구현 |
+| 기본 셰이더 (shaders/basic.js) | Claude 초안 → ChatGPT 개선 | 램버트 + 안개 |
+| 기본 렌더러 (rendering/renderer.js) | Claude | Beauty 패스 한 장 |
+| 렌더 타깃 (rendering/renderTargets*.js) | Claude 설계, ChatGPT 패스 추가 | 할당/검증 완료, 패스에 아직 미사용 |
+| 파일 형식 감지 (loaders/formats.js) | Claude | 감지와 안내만. 파싱 없음 |
+| 선화, 조명 고급, 멀티패스, 컴포지팅, 프리셋, UI | ChatGPT | 미착수 |
+| SKP 파서, GLB/GLTF/OBJ/FBX 로더 | Claude | 미착수 (SKP 조사 진행 예정) |
 
-## 모듈 인터페이스
-구현 시작 시 각 모듈의 입력/출력 타입, 이벤트, 렌더 패스 데이터 구조를 여기에 확정한다.
+## 법선 행렬 (R-002 결정)
+- 법선 변환은 **모델 행렬 상단 3×3의 역전치**다. 회전, 비균등 스케일, 중첩 변환, 거울 반전에서 모두 맞다.
+- CPU에서 노드 생성 시 한 번 계산해 `node.normalMatrix`에 캐싱한다 (매 프레임 계산하지 않음).
+- 셰이더에는 `uniform mat3 uNormalMatrix`로 전달한다 (열 우선 9개 값).
+- 계산 방식: 여인자 행렬 / det. 식은 `src/math/mat4.js`의 `normalMatrixFromModel`.
+- 특이 행렬(|det| < 1e-12)은 `RangeError`를 던진다. 노드 생성이 실패하므로 잘못된 장면이 그려지지 않는다.
+- 거울 반전(det < 0)이면 `node.mirrored = true`가 되고, 드로우 시 `gl.frontFace(CW)`로 앞면 기준을 뒤집는다.
+- 검증: 기준 역행렬 (가우스-조던)과 200개 난수 변환 비교 (`tests/unit/mat4.test.mjs`).
 
-### 렌더 패스 인터페이스 (초안)
-- 입력: 장면 상태, 카메라, 조명, 재질 ID 버퍼
-- 출력: 패스별 렌더 타깃 (Beauty, Albedo, Outline, ..., Background)
-- 셰이더/후처리는 패스 단위 플러그인으로 등록 가능해야 함
+## 셰이더 인터페이스 규약
+모든 셰이더 파일(`src/shaders/*.js`)은 다음을 따른다. 고급 셰이더도 같은 이름을 쓴다.
+- 버전: `#version 300 es`, `precision highp float;`
+- 정점 입력: `aPos` (vec3), `aNor` (vec3). 추가 입력은 `aUV`, `aMatId`처럼 `a` 접두사 사용.
+- 공통 uniform: `uVP` (mat4, 뷰-투영), `uM` (mat4, 모델), `uNormalMatrix` (mat3, 역전치), `uCamPos` (vec3).
+- 출력 변수: 프래그먼트 출력은 `outColor` (단일 타깃). MRT 패스는 `layout(location = N) out ...`을 사용하고 채널 순서는 아래 렌더 타깃 규칙을 따른다.
+- 공통 varying: `vN` (월드 법선, 정규화됨), `vW` (월드 위치).
 
-### 프리셋 데이터 구조 (초안)
-- 조명, 그림자, 안개, 발광, 색온도, 톤, 선화 설정을 묶은 단일 JSON 객체
-- ChatGPT가 독립적으로 프리셋을 제작할 수 있도록 스키마를 공개
+## 렌더 타깃 규칙 (R-002 결정)
+### 채널과 기본 포맷
+| 채널 | float 지원 시 | float 미지원 시 | 인코딩 |
+|---|---|---|---|
+| albedo | RGBA8 | RGBA8 | 선형 색, 8비트 |
+| normal | RGBA16F | RGBA8 | float: 뷰 공간 법선 (xyz), w 미사용. 8비트: 옥타헤드럴 인코딩 |
+| depth | R32F | RGBA8 | float: 뷰 공간 선형 깊이 (양수, 카메라 near~far). 8비트: 24비트 패킹 |
+| objectId | RGBA8 | RGBA8 | uint32 리틀 엔디언 (r = 하위 바이트). 0은 배경 |
+| materialId | RGBA8 | RGBA8 | uint32 리틀 엔디언. 0은 재질 없음 |
 
-## 빌드
-- 개발 소스는 여러 파일로 구성 가능
-- 최종 산출물은 단일 HTML (GitHub Actions에서 생성, dist/ 및 GitHub Releases 배포)
+### 색상 공간
+- Albedo와 최종 Beauty 출력은 선형 공간으로 계산하고, 화면 출력 직전에 감마를 적용한다. 현재 `basic.js`는 감마를 적용하지 않은 채 출력한다 (**미해결, REVIEW R-003에서 결정 요청**).
+- Emission, Bloom 등 HDR 중간값은 float 지원 시 RGBA16F에서 처리한다.
+
+### 노멀 좌표계
+- 뷰 공간, 오른손 좌표계. 카메라는 -Z를 바라본다 (`lookAt` 규약과 일치).
+- 옥타헤드럴 인코딩 사용 시 `[-1,1]` 범위를 `[0,1]`로 매핑해 저장한다.
+
+### 깊이 표현
+- float 지원 시 뷰 공간 선형 깊이를 저장한다 (양수, 카메라로부터의 거리).
+- 비선형 깊이 버퍼는 사용하지 않는다. 외곽선과 안개 계산이 선형 깊이에 의존하기 때문이다.
+
+### ID 인코딩
+- objectId와 materialId는 정수로 저장한다. 0은 예약값이다.
+- 셰이더에서는 `id / 255` 형태로 8비트씩 나누어 기록하고, 읽는 쪽에서 비트 연산으로 복원한다.
+- 한 객체 ID가 2^32를 넘으면 안 된다.
+
+### 렌더 타깃 계획과 폴백
+- `planRenderTargets({maxDrawBuffers, floatTargets})`가 채널을 MRT 그룹으로 나눈다.
+- MRT가 충분하면 한 번의 패스로 5채널을 모두 쓴다. 부족하면 그룹 단위로 패스를 나눈다.
+- float 미지원이면 인코딩만 바꾸고, 패스 구조는 그대로 둔다.
+- 이 계획은 GPU에서 값을 읽어 결정하며 코드에 고정하지 않는다.
+
+### 수명 관리
+- 렌더 타깃은 `createRenderTargets`가 소유한다. 생성한 쪽이 `dispose()`를 호출해야 한다.
+- 캔버스 크기가 바뀔 때만 `resize()`로 재할당한다. 같은 크기면 아무 일도 하지 않는다.
+- 재할당 시 이전 텍스처와 FBO는 즉시 삭제한다.
+- 컨텍스트 손실 시 모든 렌더 타깃은 무효다. 현재는 복구를 구현하지 않았고 안내만 표시한다 (미구현 기록).
+
+## 장면과 카메라
+- `createNode`는 위치, Y축 회전, 스케일을 받아 로컬 행렬을 만들고, 부모가 있으면 `world = parent.world × local`로 계산한다.
+- 카메라 투영: 원근, 시야각 0.6 rad, near 0.5, far 400. 4점/5점 투시와 카메라 앞 자르기는 아직 없다.
+
+## 미구현 및 주의
+- 실제 SKP 파싱은 아직 없다. 지원한다고 표기하지 않는다.
+- 로더 연결 전까지는 테스트 도시만 그린다.
+- 사용자 설정 기반 선화 두께는 구현 시 원근에 따른 자동 변화를 넣지 않는다 (SPEC 7장).
