@@ -31,6 +31,8 @@ const app = {
   lineArt,
 }
 let renderError = null
+let moving = false,
+  settleTimer
 let renderer,
   scene,
   state,
@@ -79,6 +81,7 @@ function newOverlay() {
   return { visible: true, x: 0, y: 0, scale: 1, alpha: 0.54, angle: 0, locked: false }
 }
 function activate(world, index = -1, projectData) {
+  settle(false)
   renderer.setScene(world)
   scene = app.scene = world
   world.demo = index
@@ -114,6 +117,16 @@ function activate(world, index = -1, projectData) {
   if (scene.notes.length) toast(scene.notes.join('\n'), 8500)
   option($('scenes'), [...scenes.map((n, i) => [n, i]), ...(index < 0 ? [[scene.name, -1]] : [])], index)
   refresh()
+  // Build the proxy after the first full frame, before the first gesture if possible.
+  if (world.objects.length > 800)
+    requestAnimationFrame(() => {
+      const prepare = () => {
+        if (scene === world && $('motion').value !== 'full' && !renderer.gl.isContextLost())
+          renderer.warmPreview()
+      }
+      if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout: 750 })
+      else setTimeout(prepare, 50)
+    })
   $('objects').scrollTop = 0
   $('stack').scrollTop = 0
 }
@@ -226,6 +239,25 @@ function refresh() {
   drawProps()
   update()
 }
+function settle(repaint = true) {
+  clearTimeout(settleTimer)
+  const redraw = moving
+  moving = false
+  if (redraw && repaint) update()
+}
+function navigate(held = false) {
+  const mode = $('motion').value
+  const heavy = renderer.triangles > 300000 || scene.objects.length > 800 || renderer.batch.groups.size > 500
+  if (
+    (mode === 'fast' || (mode === 'auto' && heavy)) &&
+    !['cylinder', 'five', 'fish'].includes(state.cam.proj)
+  ) {
+    moving = true
+    clearTimeout(settleTimer)
+    if (!held) settleTimer = setTimeout(settle, 240)
+  }
+  update()
+}
 function update() {
   if (!queued && !busy) {
     queued = true
@@ -245,14 +277,18 @@ function paint(time) {
     const q = Math.min(+$('quality').value, Math.sqrt(8400000 / (w * h)))
     const width = Math.max(1, Math.round(w * q)),
       height = Math.max(1, Math.round(h * q))
-    renderer.prepare(state, width, height)
-    renderer.show(pass, compare)
+    const preview = moving && renderer.navigate(state, width, height)
+    if (!preview) {
+      renderer.prepare(state, width, height)
+      renderer.show(pass, compare)
+    }
+    canvas.dataset.motion = preview ? 'fast' : 'full'
     const dt = time - lastFrame
     lastFrame = time
     fps = dt < 700 && dt > 0 ? Math.round(1000 / dt) : 0
     $('stat').textContent =
       (fps ? fps + ' fps  ·  ' : '') +
-      renderer.triangles.toLocaleString() +
+      (preview ? renderer.previewCount / 3 : renderer.triangles).toLocaleString() +
       ' 삼각형  ·  ' +
       renderer.calls +
       ' 드로우콜'
@@ -261,7 +297,8 @@ function paint(time) {
       (compare ? '기본색  /  보정' : names[pass]) +
       '   ·   ' +
       ({ ortho: '직교', one: '1점', two: '2점', persp: '원근' }[state.cam.proj] || '곡선')
-    $('badge').hidden = pass === 0 && !compare
+    if (preview) $('badge').textContent = '이동 중 · 경량 미리보기'
+    $('badge').hidden = !preview && pass === 0 && !compare
     drawOverlay()
     drawGuides(w, h)
     renderError = null
@@ -471,6 +508,11 @@ function setTab(i) {
   refresh()
 }
 function selectItem(x, y) {
+  if (moving || canvas.dataset.motion === 'fast') {
+    settle(false)
+    renderer.prepare(state, canvas.width, canvas.height)
+    update()
+  }
   const rect = canvas.getBoundingClientRect()
   const [obj, mat] = renderer.pick(
     Math.floor(((x - rect.left) * canvas.width) / rect.width),
@@ -504,8 +546,14 @@ function drag(e, move, end) {
 }
 function orbit(c, distance = c.dist) {
   return createOrbitCamera({
-    target: c.target, yaw: c.yaw, pitch: c.pitch, distance,
-    pitchMin: -1.52, pitchMax: 1.52, distanceMin: 0.01, distanceMax: scene.radius * 10,
+    target: c.target,
+    yaw: c.yaw,
+    pitch: c.pitch,
+    distance,
+    pitchMin: -1.52,
+    pitchMax: 1.52,
+    distanceMin: 0.01,
+    distanceMax: scene.radius * 10,
   })
 }
 canvas.oncontextmenu = (e) => e.preventDefault()
@@ -534,9 +582,13 @@ canvas.onpointerdown = (e) => {
         c.yaw = control.state.yaw
         c.pitch = control.state.pitch
       }
-      update()
+      navigate(true)
     },
     (x, y) => {
+      if (moved && moving) {
+        clearTimeout(settleTimer)
+        settleTimer = setTimeout(settle, 120)
+      }
       if (!moved && !pan) selectItem(x, y)
     },
   )
@@ -551,7 +603,7 @@ canvas.onwheel = (e) => {
   control.zoom(e.deltaY)
   c[k] = control.state.distance
   if (c.proj === 'ortho' && app.tab === 3) drawProps()
-  update()
+  navigate()
 }
 overlay.onpointerdown = (e) => {
   if (state.overlay.locked) return
@@ -719,6 +771,7 @@ function showExport() {
   $('output').showModal()
 }
 async function output() {
+  settle(false)
   const args = {
     width: +$('w').value,
     height: +$('h').value,
@@ -874,6 +927,7 @@ SKP, GLB, GLTF, OBJ, FBX를 화면에 놓아 열 수 있습니다.
     ],
     1,
   )
+  $('motion').onchange = () => settle()
   $('quality').onchange = update
   option($('pass'), names)
   option($('exportPass'), names)
@@ -949,7 +1003,7 @@ SKP, GLB, GLTF, OBJ, FBX를 화면에 놓아 열 수 있습니다.
       const delta = new Vector3(...v).multiplyScalar(state.cam.dist * (e.shiftKey ? 0.16 : 0.033))
       if (v[1] === 0) delta.applyQuaternion(renderer.camera.quaternion)
       state.cam.target = new Vector3(...state.cam.target).add(delta).toArray()
-      update()
+      navigate()
     }
   })
   new ResizeObserver(update).observe(stage)
@@ -990,6 +1044,8 @@ window.__hamjae = Object.freeze({
       capabilities: renderer?.capabilities,
       renderTargets: { ok: ready && !!renderer?.g && !renderError, groups: renderer?.plan.groups },
       drawCalls: renderer?.calls ?? 0,
+      preview: canvas.dataset.motion === 'fast',
+      triangles: canvas.dataset.motion === 'fast' ? renderer.previewCount / 3 : renderer?.triangles,
       fps,
     })
   },

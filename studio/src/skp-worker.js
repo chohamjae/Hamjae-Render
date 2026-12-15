@@ -4,7 +4,7 @@ self.onmessage = ({ data }) => {
   try {
     const skp = SkpFile.fromBuffer(data)
     postMessage({ stage: '구성 요소와 재질 읽는 중' })
-    const scene = skp.buildInstancedScene({ respectEdgeVisibility: true })
+    const scene = skp.buildInstancedScene({ respectEdgeVisibility: true, includeCurveSets: false })
     if (!scene.bounds) throw Error('표시 가능한 면이 없습니다.')
     postMessage({ stage: '원본 선과 저장 구도 읽는 중' })
     // OpenSKP does not expose source edge flags on the triangulated scene.

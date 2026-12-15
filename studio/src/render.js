@@ -3,6 +3,7 @@ import { planStudioTargets } from '../../src/rendering/renderTargetPlan.js'
 import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
 import { Vector3, Vector4, Matrix4, PerspectiveCamera, OrthographicCamera, MathUtils } from 'three'
 import { rgb, identity } from './model.js'
+import { navigationMesh, previewVS, previewFS, previewBlit } from './navigation.js'
 import meshVS from './shaders/mesh.vert.glsl'
 import meshFS from './shaders/mesh.frag.glsl'
 import lensShader from './shaders/lens.glsl'
@@ -67,8 +68,9 @@ function shader(gl, vertex, fragment) {
 }
 const edgeVS = `#version 300 es
 layout(location=0) in vec3 pos;
+layout(location=1) in mat4 model;
 uniform mat4 vp;
-void main(){gl_Position=vp*vec4(pos,1.);gl_Position.z-=0.000004*gl_Position.w;}`
+void main(){gl_Position=vp*model*vec4(pos,1.);gl_Position.z-=0.000004*gl_Position.w;}`
 const edgeFS = `#version 300 es
 precision highp float;
 out vec4 outMask;
@@ -171,9 +173,19 @@ function batches(gl, scene) {
         buffer(gl.ARRAY_BUFFER, o.edges)
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0)
         gl.enableVertexAttribArray(0)
-        edges.set(o.edges, v)
+        const instance = buffer(gl.ARRAY_BUFFER, 64)
+        for (let i = 0; i < 4; i++) {
+          gl.vertexAttribPointer(i + 1, 4, gl.FLOAT, false, 64, i * 16)
+          gl.enableVertexAttribArray(i + 1)
+          gl.vertexAttribDivisor(i + 1, 1)
+        }
+        const group = { vao: v, instance, count: o.edges.length / 3, items: [], dynamic: false }
+        edges.set(o.edges, group)
+        lines.push(group)
       }
-      lines.push({ o, vao: edges.get(o.edges) })
+      const group = edges.get(o.edges)
+      group.items.push(o)
+      if (o.billboard) group.dynamic = true
     }
     for (const p of o.parts) {
       const { geo, mat } = p
@@ -193,7 +205,12 @@ function batches(gl, scene) {
                   )
             return buffer(gl.ARRAY_BUFFER, arr)
           })
-          const idx = geo.index ? buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(geo.index.array)) : null
+          const idx = geo.index
+            ? buffer(
+                gl.ELEMENT_ARRAY_BUFFER,
+                geo.index.array instanceof Uint32Array ? geo.index.array : new Uint32Array(geo.index.array),
+              )
+            : null
           geometry.set(geo, { attrs, idx })
         }
         const { attrs, idx } = geometry.get(geo)
@@ -220,28 +237,36 @@ function batches(gl, scene) {
           count: p.count ?? geo.index?.count ?? geo.attributes.position.count,
         })
       }
-      groups.get(key).items.push({ o, p })
+      const group = groups.get(key)
+      group.items.push({ o, p })
+      if (o.billboard) group.dynamic = true
     }
   }
   gl.bindVertexArray(null)
   const temp = new Matrix4()
-  function matrix(o, camera) {
-    if (!o.billboard) return o.matrix
-    const pos = new Vector3().setFromMatrixPosition(o.matrix)
-    const scale = new Vector3().setFromMatrixScale(o.matrix)
-    return new Matrix4()
-      .makeRotationY(Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z))
-      .scale(scale)
-      .setPosition(pos)
-  }
-  function update(cam) {
+  const facing = scene.objects
+    .filter((o) => o.billboard)
+    .map((o) => ({
+      o,
+      pos: new Vector3().setFromMatrixPosition(o.matrix),
+      scale: new Vector3().setFromMatrixScale(o.matrix),
+    }))
+  function update(cam, dynamicOnly = false, shadowOnly = false) {
     let triangles = 0
+    for (const { o, pos, scale } of facing) {
+      const matrix = (o.facingMatrix ??= new Matrix4())
+      matrix
+        .makeRotationY(Math.atan2(cam.position.x - pos.x, cam.position.z - pos.z))
+        .scale(scale)
+        .setPosition(pos)
+    }
     for (const group of groups.values()) {
+      if (dynamicOnly && !group.dynamic) continue
       const data = (group.data ??= new Float32Array(group.items.length * 32))
       let k = 0
       for (const { o, p } of group.items) {
         if (!o.visible || p.mat.opacity <= 0) continue
-        temp.multiplyMatrices(matrix(o, cam), p.local || identity)
+        temp.multiplyMatrices(o.facingMatrix || o.matrix, p.local || identity)
         const det = temp.determinant()
         if (!det) continue
         const m = p.mat
@@ -260,14 +285,25 @@ function batches(gl, scene) {
       gl.bindBuffer(gl.ARRAY_BUFFER, group.instance)
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
     }
-    for (const l of lines) l.model = matrix(l.o, cam)
+    if (!shadowOnly)
+      for (const group of lines) {
+        if (dynamicOnly && !group.dynamic) continue
+        const data = (group.data ??= new Float32Array(group.items.length * 16))
+        group.n = 0
+        for (const o of group.items) {
+          if (!o.visible || !o.ink) continue
+          data.set((o.facingMatrix || o.matrix).elements, 16 * group.n++)
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, group.instance)
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
+      }
     return triangles
   }
   return {
     groups,
     lines,
     update,
-    billboards: scene.objects.some((o) => o.billboard),
+    billboards: facing.length > 0,
     dispose() {
       buffers.forEach((b) => gl.deleteBuffer(b))
       vaos.forEach((v) => gl.deleteVertexArray(v))
@@ -307,6 +343,17 @@ export class Renderer {
     this.capabilities = detectCapabilities(g)
     this.plan = planStudioTargets(this.capabilities)
     this.mesh = shader(g, meshVS, meshFS)
+    this.previewProgram = shader(g, previewVS, previewFS)
+    this.blit = shader(g, screen, previewBlit)
+    this.previewVao = g.createVertexArray()
+    this.previewBuffer = g.createBuffer()
+    g.bindVertexArray(this.previewVao)
+    g.bindBuffer(g.ARRAY_BUFFER, this.previewBuffer)
+    for (let i = 0; i < 3; i++) {
+      g.enableVertexAttribArray(i)
+      g.vertexAttribPointer(i, 3, g.FLOAT, false, 36, i * 12)
+    }
+    g.bindVertexArray(null)
     this.edge = shader(g, edgeVS, edgeFS)
     const header =
       '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n'
@@ -325,17 +372,62 @@ export class Renderer {
     this.invalidate()
   }
   invalidate() {
+    this.previewDirty = true
     this.changed = true
     this.geometryKey = null
     this.lightKey = null
   }
+  warmPreview() {
+    if (!this.previewDirty || !this.scene) return
+    const data = navigationMesh(this.scene)
+    const g = this.gl
+    g.bindBuffer(g.ARRAY_BUFFER, this.previewBuffer)
+    g.bufferData(g.ARRAY_BUFFER, data, g.STATIC_DRAW)
+    this.previewCount = data.length / 9
+    this.previewDirty = false
+  }
+  // Separate target keeps the full-resolution G-buffer and sun map alive while navigating.
+  navigate({ cam: c, style: s }, w, h) {
+    const g = this.gl
+    this.warmPreview()
+    if (!this.previewCount) return false
+    const ratio = Math.min(1, Math.sqrt(370000 / (w * h)))
+    const x = Math.max(1, Math.round(w * ratio)),
+      y = Math.max(1, Math.round(h * ratio))
+    if (this.preview?.w !== x || this.preview?.h !== y) {
+      this.preview?.dispose()
+      this.preview = target(g, x, y, 1, true, true)
+    }
+    const cam = (this.camera = makeCamera(c, w / h))
+    this.preview.bind()
+    g.enable(g.DEPTH_TEST)
+    g.depthMask(true)
+    g.depthFunc(g.LESS)
+    g.clear(g.DEPTH_BUFFER_BIT | g.COLOR_BUFFER_BIT)
+    this.previewProgram({
+      vp: vp(cam),
+      sunDir: direction(rad(s.azimuth), rad(s.elevation)).toArray(),
+      sunColor: rgb(s.sunColor),
+      ambientColor: rgb(s.ambientColor),
+      ambient: s.ambient,
+      power: s.power,
+    })
+    g.bindVertexArray(this.previewVao)
+    g.drawArrays(g.TRIANGLES, 0, this.previewCount)
+    g.bindVertexArray(null)
+    g.disable(g.DEPTH_TEST)
+    this.calls = 1
+    this.drawScreen(null, this.blit, {
+      photo: this.preview.tex[0],
+      transparent: s.transparent,
+      sky: rgb(s.sky),
+      horizon: rgb(s.horizon),
+    })
+    return true
+  }
   resize(w, h, size) {
     const gl = this.gl
-    if (
-      w > this.capabilities.maxTextureSize ||
-      h > this.capabilities.maxTextureSize ||
-      w * h > 9400000
-    )
+    if (w > this.capabilities.maxTextureSize || h > this.capabilities.maxTextureSize || w * h > 9400000)
       throw Error('출력 크기가 그래픽 메모리 한도를 넘습니다.')
     if (this.g?.w !== w || this.g?.h !== h) {
       for (const key of ['g', 'edgeMap', 'fx', 'color', 'ping', 'pong']) this[key]?.dispose()
@@ -396,11 +488,11 @@ export class Renderer {
       gl.enable(gl.DEPTH_TEST)
       gl.depthFunc(gl.LEQUAL)
       gl.depthMask(false)
+      this.edge({ vp: matrix })
       for (const l of this.batch.lines) {
-        if (!l.o.visible || !l.o.ink) continue
-        this.edge({ vp: new Matrix4().multiplyMatrices(matrix, l.model) })
+        if (!l.n) continue
         gl.bindVertexArray(l.vao)
-        gl.drawArrays(gl.LINES, 0, l.o.edges.length / 3)
+        gl.drawArraysInstanced(gl.LINES, 0, l.count, l.n)
         this.calls++
       }
       gl.bindVertexArray(null)
@@ -484,16 +576,23 @@ export class Renderer {
     const key = JSON.stringify([c, w, h, s.rawEdges]),
       lightKey = JSON.stringify([s.cast, s.azimuth, s.elevation, s.shadowSize])
     const moved = key !== this.geometryKey
-    if (this.changed || (this.batch.billboards && moved)) {
-      this.triangles = this.batch.update(camera)
+    const refreshShadow = this.lightKey !== lightKey,
+      upload = this.changed
+    // Face Me objects cast in the sun basis. Orbiting only changes their visible instances.
+    if (this.changed) {
+      this.triangles = this.batch.update(s.cast && refreshShadow ? sunCam : camera)
       this.changed = false
-      this.lightKey = null
     }
-    if (this.lightKey !== lightKey) {
-      if (s.cast) this.drawGeometry(this.light, sunVP, true)
+    if (refreshShadow) {
+      if (s.cast) {
+        if (this.batch.billboards && !upload) this.batch.update(sunCam, true, true)
+        this.drawGeometry(this.light, sunVP, true)
+      }
       this.lightKey = lightKey
       this.maskKey = null
     }
+    if (((moved && !upload) || (refreshShadow && s.cast)) && this.batch.billboards)
+      this.batch.update(camera, true)
     if (moved) {
       if (lens) this.drawLens(camera, c, w, h, lens, arc, s.rawEdges)
       else {
