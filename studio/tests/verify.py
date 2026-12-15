@@ -254,7 +254,28 @@ def test_skp():
             before = digest()
             changed(lambda: page.uncheck("[data-key=rawEdges] input"))
             assert digest() != before
+    # Reopen an imported model after reload, with only the saved project selected.
     last = page.inner_text("#filename")
+    select("look", "노을")
+    before = Image.open(save("png", 800, 1280, transparent=True)).convert("RGBA")
+    assert before.getbbox() and before.getchannel("A").getextrema() == (0, 255)
+    with page.expect_download() as event:
+        page.click("#files")
+        page.click("#saveProject")
+    path = out / "imported.hjr"
+    event.value.save_as(path)
+    with zipfile.ZipFile(path) as z:
+        assert z.read("assets/0") == (args.fixtures / last).read_bytes()
+    page.reload()
+    page.wait_for_selector("#gl[data-draw]")
+    page.set_input_files("#projectInput", path)
+    page.wait_for_function('name=>document.querySelector("#filename").textContent===name', arg=last)
+    assert page.input_value("#look") == "노을"
+    after = Image.open(save("png", 800, 1280, transparent=True)).convert("RGBA")
+    assert before.tobytes() == after.tobytes()
+    report["skp_project_png"] = [last, *after.size, hashlib.sha256(after.tobytes()).hexdigest()]
+    log("SKP project restored and pixels identical", report["skp_project_png"])
+
     page.set_input_files(
         "#modelInput", {"name": "invalid.skp", "mimeType": "application/octet-stream", "buffer": b"wrong"}
     )

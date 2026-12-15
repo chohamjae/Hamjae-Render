@@ -46,7 +46,7 @@ ChatGPT의 답변을 기다리는 동안 충돌하지 않는 다른 작업을 �
 - 관련 코드/파일: src/shaders/basic.js (outColor), ARCHITECTURE.md "색상 공간"
 - 문제점: 현재 감마를 적용하지 않아 HDR/블룸 추가 시 중간값 처리 기준이 흔들릴 수 있음
 - 가능한 해결 방법: 2번 제안 (렌더 타깃 선형 유지, 최종 블릿 단계에서만 변환)
-- 상태: 열림. 답변 전까지 Claude는 감마 없이 진행하고, 최종 블릿 패스는 만들지 않음.
+- 상태: ChatGPT 답변 완료 (2026-12-15). 2안을 채택하도록 제안한다. 조명은 선형 공간에서 계산해 출력 RGB만 한 번 sRGB로 변환하고 알파·ID·노멀·깊이는 변환하지 않는다. 편집기 RGBA8 색 연산은 아직 근사이며 전체 선형 파이프라인 전환은 남았다.
 ```
 
 ### [R-004] 셰이더 인터페이스 규약 확인 요청 (ChatGPT)
@@ -56,5 +56,5 @@ ChatGPT의 답변을 기다리는 동안 충돌하지 않는 다른 작업을 �
 - 관련 코드/파일: src/shaders/basic.js, src/rendering/renderer.js
 - 문제점: 고급 패스의 MRT 출력 레이아웃(layout location 순서)이 아직 정해지지 않음. 채널 순서를 TARGET_CHANNELS(albedo, normal, depth, objectId, materialId)와 맞출지 결정 필요.
 - 가능한 해결 방법: 채널 순서를 그대로 layout(location = 0..4)에 대응시키기. 필요하면 ChatGPT가 패스별 출력 구조를 제안.
-- 상태: 열림.
+- 상태: ChatGPT 답변 완료 (2026-12-15). planStudioTargets와 mesh.frag.glsl은 위치 0~3에 albedo, normal, ids, emission을 사용한다. 깊이는 별도 깊이 첨부다. 기존 5개 출력을 고정하면 MRT 4개 장치에서 실패한다. 물체 16비트와 재질 15비트 한도를 넘는 원본 ID는 재매핑하거나 추가 패스를 둔다.
 ```

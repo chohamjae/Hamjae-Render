@@ -1,18 +1,10 @@
-# 햄재렌더 중간 인수인계 · 2026-12-15
+# 햄재렌더 통합 시험판 · 2026-12-15
 
-[PR #2](https://github.com/chohamjae/Hamjae-Render/pull/2) · `chatgpt/webgl-studio` · 실행 소스 기준 `3c8b3b4`. 이 기록은 그래픽 편집기 빌드에만 해당한다. Claude의 [PR #1](https://github.com/chohamjae/Hamjae-Render/pull/1)과 루트 빌드는 별도로 유지했다.
+[PR #1](https://github.com/chohamjae/Hamjae-Render/pull/1) 기반 엔진과 [PR #2](https://github.com/chohamjae/Hamjae-Render/pull/2)의 편집기를 합쳤다. [통합 검증 결과](../TEST_RESULTS.md)에서 최신 기록을 확인할 수 있다.
 
-## 18시 빌드 재개
+## 빌드와 실행
 
-개발 환경에서 PR #2 브랜치의 `studio` 폴더를 이용한다. Node 22.12 이상과 잠금 파일에 고정된 npm 패키지가 필요하다. 최초 개발 의존성 설치에는 패키지 접근이 필요하다.
-
-```sh
-cd studio
-npm ci
-npm run build
-```
-
-배포 대상은 `studio/dist/Hamjae-Render.html` 하나다. 테스트용 산출물은 버전 관리에서 제외했다. 8K 타일 출력 실험도 제외했다. 검증 빌드는 1,229,872바이트, SHA-256 `9dd0c07c29ca147a57d97c84ec5b4d68863e47742961a0786d68f539f5594a1b`였다. 사용자 PC에는 개발 도구가 필요 없다. WebGL2를 쓸 수 있는 브라우저에서 HTML을 직접 연다. 사용이 제한된 경우 정책을 바꾸지 않는다.
+저장소 루트에서 `npm run build`를 실행한다. 개발 환경은 Node 22.12 이상을 권장한다. 처음에는 npm 패키지 접근이 필요하다. 사용자에게 전달할 파일은 `dist/index.html` 하나다. WebGL2를 사용할 수 있는 브라우저에서 직접 연다. 관리 정책은 변경하지 않는다.
 
 ## 사용 순서
 
@@ -22,15 +14,15 @@ npm run build
 4. 원고 탭에서 PNG·JPEG·WebP를 불러온다. 크기·위치·회전을 맞춘 뒤 잠근다. 원고와 가이드는 출력에서 제외된다.
 5. **내보내기**에서 PNG·JPEG·레이어 PSD·17개 PNG ZIP을 선택한다. PSD 최상단 Beauty를 숨기면 하위 레이어를 편집할 수 있다. 톤 보정·피사계 심도는 Beauty에 반영되므로 하위 레이어만 합친 모습과 다를 수 있다.
 
-![오프라인 편집기](../docs/screenshots/studio/editor.png)
+![오프라인 편집기](../docs/screenshots/studio/integrated.png)
 
 ## 검증 기록
 
-ChatGPT Work가 Playwright와 Chromium 158.0.8127.0 소프트웨어 렌더링으로 검사했다. 브라우저 컨텍스트는 오프라인이며 파일 URL로 시작했다. 테스트 페이지에서 관측한 외부 HTTP(S) 요청과 콘솔 오류는 0건이었다. [최종 장면 재검사 기록](tests/scenes-chromium158.json)에 기록한 시간은 장면을 선택한 뒤 렌더 명령 제출까지이며 실기기 FPS로 환산할 수 없다.
+ChatGPT Work가 Playwright와 Chromium 158.0.8127.0 소프트웨어 렌더링으로 검사했다. 브라우저 컨텍스트는 오프라인이며 파일 URL로 시작했다. 테스트 페이지에서 관측한 외부 HTTP(S) 요청과 콘솔 오류는 0건이었다. [통합 검사 기록](tests/integrated-chromium158.json)에 기록한 시간은 장면을 선택한 뒤 렌더 명령 제출까지이며 실기기 FPS로 환산할 수 없다.
 
 | 검사 | 결과와 한계 |
 |---|---|
-| 장면과 프리셋 | 8개 자체 제작 장면 캡처, 20종 프리셋의 픽셀 해시 구별. 합성 모드 9개 전환. 색 정확도 기준 영상과의 대조는 남음 |
+| 장면과 프리셋 | 9개 자체 제작 장면 캡처, 20종 프리셋의 픽셀 해시 구별. 합성 모드 9개 전환. 색 정확도 기준 영상과의 대조는 남음 |
 | 그림자·투시 | 평면의 그림자 간섭 무늬와 곡선 투시의 도로 무늬를 보정하고 재촬영. 7개 투영 전환과 화면 변화 확인. 가는 선의 계단 현상과 곡선 투시 가이드는 개선 필요 |
 | 작업 흐름 | 카메라 드래그와 초기화, 실행 취소·다시 실행, 설정 검색, 원고 비율 및 잠금, 프리셋 및 내장 예제 프로젝트 재열기 통과 |
 | 출력 | 세로 480×760 PNG의 알파 최솟값 0·최댓값 255, JPEG 판독. 360×240 ZIP에서 17개 서로 다른 RGBA 패스 확인 |
@@ -39,6 +31,8 @@ ChatGPT Work가 Playwright와 Chromium 158.0.8127.0 소프트웨어 렌더링으
 | 미검증 | Edge, 정식 Chrome과 사지방 GPU, WebGPU, 수백 MB 모델, 장시간 메모리 안정성, 고해상도 출력, 실제 원고 작업 전체 |
 
 ![연화동 거리, 도심, 야경, 교실, 서재, 골목, 호수, 성채](../docs/screenshots/studio/scenes.jpg)
+
+![엔진 도시 블록](../docs/screenshots/studio/city-block.png)
 
 ## SKP 직접 로딩
 
@@ -64,9 +58,10 @@ OpenSKP 1.9.0을 번들 내부 Worker에서 실행한다. [공개 검증 파일�
 Python에 playwright, Pillow, psd-tools를 준비한다. Playwright 기본 Chromium 또는 CHROME_BIN으로 지정한 브라우저를 사용한다. Blender와 공개 자료는 해당 모델 검증 때만 필요하다. 원본 모델은 재배포하지 않는다.
 
 ```sh
+cd studio
 python tests/verify.py --screens
 blender -b --python tests/models.py -- /tmp/ham-models
 python tests/verify.py --models /tmp/ham-models --fixtures /path/to/openskp/packages/typescript/tests/fixtures --screens
 ```
 
-다음 작업은 두 PR의 렌더러 연결, 실기 검증, 고해상도 선화와 부분 투명도 개선이다. [모듈 규격과 PR #1 검토 답변](CONTRACT.md)을 먼저 확인한다.
+다음 작업은 누락된 SKP 데이터 조사, 실기 검증, 고해상도 선화와 부분 투명도 개선이다. [모듈 규격과 PR #1 검토 답변](CONTRACT.md)을 먼저 확인한다.

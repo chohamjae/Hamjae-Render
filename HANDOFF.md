@@ -1,6 +1,16 @@
 # HANDOFF (작업 인수인계)
 
-**2026-12-15 중간 저장** · 18시 작업은 chatgpt/webgl-studio의 [studio 빌드와 검증 기록](studio/STATUS.md)에서 재개한다. Claude PR #1과의 통합은 남아 있다. 아래는 루트 작업 이력이다.
+## 2026-12-15 통합 시험판
+
+[PR #1](https://github.com/chohamjae/Hamjae-Render/pull/1)의 `70f6a37`을 [PR #2](https://github.com/chohamjae/Hamjae-Render/pull/2)에 반영했다. 통합 소스 `29c1719`, 배포 파일 `d4b1032`를 기준으로 검증했다.
+
+- 사용자는 `dist/index.html`만 받으면 된다. 개발자는 루트에서 `npm run build`로 갱신하고 `npm test`를 실행한다. [SKP와 PSD 회귀 검사](studio/STATUS.md) 및 [검증 결과](TEST_RESULTS.md)를 참조한다.
+- `src`의 GL, 카메라, 형식 판별과 도시를 `studio/src`가 사용한다. 편집기 셰이더와 내보내기의 진입점은 `studio/src/render.js`와 `studio/src/io.js`다. `npm run build:skeleton`은 기반 코드 단독 확인용이다.
+- Claude Code가 이어갈 C-002의 우선순위는 `classic_scenes_2018.skp`의 누락 65개 분석, 동적 구성 요소와 Face Me 상태 조사, 파서 중복 메모리 측정이다. OpenSKP는 이미 인라인 Worker로 연결됐다. [R-003·004 답변](REVIEW.md)도 기록했다.
+- ChatGPT는 선화 경계, 반투명, 색 공간 처리와 고해상도 출력을 검증한다. 8K 타일 출력은 포함하지 않았다. 실제 Edge·사지방 GPU·클립스튜디오 확인은 남아 있다.
+
+<details>
+<summary>PR #1의 통합 전 기록</summary>
 
 ## 현재 상태
 - `main`: 문서 골격 (커밋 `fda5c9d`). 이번 작업 병합 후 갱신.
@@ -33,3 +43,5 @@
 ## 충돌 위험
 - `src/rendering/renderer.js`와 `src/shaders/basic.js`는 Claude 기반 코드다. ChatGPT가 셰이더를 고칠 때는 `src/shaders/`의 새 파일을 만들고 PR로 교체하는 방식을 권장한다.
 - `ARCHITECTURE.md`의 인터페이스 변경은 PR로만 한다.
+
+</details>

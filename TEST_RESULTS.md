@@ -1,6 +1,14 @@
-> [PR #2의 Chromium 오프라인 테스트 결과와 스크린샷](studio/STATUS.md) · 아래 루트 테스트와 구분한다.
-
 # TEST_RESULTS
+
+## 2026-12-15 · PR #1 및 #2 통합 빌드
+
+검증은 ChatGPT가 담당했다. `29c1719` 소스로 빌드한 `dist/index.html`과 [GitHub Actions의 d4b1032 빌드](https://github.com/chohamjae/Hamjae-Render/actions/runs/49455846285)에서 추출한 `index.html`을 직접 비교했다. 크기는 1,235,465바이트이며 SHA-256은 `a70f6ee7570e136915ea2d7b9ba5583882878a7737513248a74f5404c8c20851`로 동일했다.
+
+- 루트 `npm test`가 Node 24.24.0에서 단위 테스트 20개와 정적 검사 6개, Chromium 기본 프로필 검사 12개를 통과했다. 카메라 yaw 변화량은 −0.6, 픽셀 차이는 97.4%였다. 손상된 SKP 거부 시 기존 장면을 유지했다.
+- [오프라인 전체 검사](studio/tests/integrated-chromium158.json)에서 Chromium 158.0.8127.0, SwiftShader, 로컬 파일로 실행했다. 외부 요청, 콘솔 오류와 페이지 예외가 없었다. 내장 장면 9개, 20개 프리셋, 투영 7개, 원고 및 프로젝트 편집을 확인했다.
+- [샘플별 결과](studio/STATUS.md)와 같이 실제 SKP 10개와 Blender 모델 4개를 열었다. 2018 샘플의 65개 항목 누락은 남았다. [프로젝트 재검사](studio/tests/roundtrip-chromium158.json)에서는 텍스처가 있는 SKP의 원본 바이트 보존 및 새로고침 후 .hjr만으로 복구한 800×1280 PNG의 RGBA 픽셀 일치를 확인했다.
+- 480×760 투명 PNG, JPEG, 17개 서로 다른 패스 ZIP, 360×240 PSD 17개 레이어를 읽었다. psd-tools에서 외곽선 곱하기, 불투명도 161/255, 최상위 Beauty를 검사했다. 클립스튜디오 실기, 실제 GPU·Edge·사지방 PC는 미검증이다.
+- 실제 화면은 [편집기](docs/screenshots/studio/integrated.png)와 [Claude 도시 블록](docs/screenshots/studio/city-block.png)에 기록했다. [재현 절차](studio/STATUS.md)를 참고한다.
 
 모든 결과는 **소프트웨어 렌더링**(SwiftShader/llvmpipe) 기준입니다. 실제 GPU나 사지방 PC에서 작동한다고 간주하지 않습니다.
 

@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 2026-12-15 통합 시험판 · PR #2
+
+- 기본 단일 HTML 빌드를 편집기로 전환했다. PR #1의 GL 도구, 오비트, 형식 감지와 도시 블록을 연결했다.
+- SKP 직접 읽기, 다섯 모델 형식, 원고 오버레이, 9개 장면, 20종 프리셋, 17개 패스, 프로젝트와 레이어 PSD 출력을 포함했다.
+- 손상된 SKP 처리와 SKP 프로젝트 재열기 후 세로 PNG 비교를 추가했다. 확인한 제약은 COMPATIBILITY.md에 기록했다.
+
 ### 변경 (claude/phase1-webgl2-skeleton)
 - 단일 파일 `index.html`을 `src/` 모듈 구조로 분리하고, `tools/build.mjs`로 `dist/index.html` 단일 HTML을 생성.
 - 셰이더를 `src/shaders/basic.js`로 분리 (R-002).
