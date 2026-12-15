@@ -1,5 +1,7 @@
 # Hamjae-Render
 
+**그래픽 편집기 중간본** · [PR #2의 별도 빌드와 사용법](studio/STATUS.md) · [실제 렌더링 화면](docs/screenshots/studio/editor.png). 아래 루트 빌드와 별도로 관리한다.
+
 웹툰 전문 3D 배경 렌더링 프로그램. 에이블러(ABLUR)를 대체하는 것을 목표로 합니다.
 
 ## 핵심 제약

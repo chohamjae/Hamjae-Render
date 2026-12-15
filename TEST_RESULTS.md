@@ -1,3 +1,5 @@
+> [PR #2의 Chromium 오프라인 테스트 결과와 스크린샷](studio/STATUS.md) · 아래 루트 테스트와 구분한다.
+
 # TEST_RESULTS
 
 아직 실행 가능한 코드가 없어 테스트 결과는 없습니다.

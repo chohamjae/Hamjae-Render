@@ -1,5 +1,7 @@
 # ARCHITECTURE
 
+[그래픽 모듈 규격 및 R-001~004 답변](studio/CONTRACT.md) · PR #2는 studio/src 전용 압축 MRT 경로를 사용한다.
+
 ## 개요
 단일 HTML로 번들되는 WebGL2 기반 렌더러. WebGPU는 지원 환경에서만 선택적으로 사용하며 강제하지 않는다.
 
