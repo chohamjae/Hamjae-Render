@@ -1,3 +1,5 @@
+import edgeVS from './shaders/edge.vert.glsl'
+import edgeFS from './shaders/edge.frag.glsl'
 import { createContext, detectCapabilities, compileProgram } from '../../src/rendering/gl.js'
 import { planStudioTargets } from '../../src/rendering/renderTargetPlan.js'
 import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
@@ -10,6 +12,7 @@ import lensShader from './shaders/lens.glsl'
 import reproject from './shaders/reproject.glsl'
 import screen from './shaders/screen.vert.glsl'
 import common from './shaders/common.glsl'
+import clean from './shaders/clean.glsl'
 import masks from './shaders/masks.glsl'
 import blur from './shaders/blur.glsl'
 import composite from './shaders/composite.glsl'
@@ -66,15 +69,6 @@ function shader(gl, vertex, fragment) {
     }
   }
 }
-const edgeVS = `#version 300 es
-layout(location=0) in vec3 pos;
-layout(location=1) in mat4 model;
-uniform mat4 vp;
-void main(){gl_Position=vp*model*vec4(pos,1.);gl_Position.z-=0.000004*gl_Position.w;}`
-const edgeFS = `#version 300 es
-precision highp float;
-out vec4 outMask;
-void main(){outMask=vec4(1.);}`
 function target(gl, w, h, count, depth = false, linear = false) {
   const fb = gl.createFramebuffer(),
     tex = []
@@ -173,12 +167,15 @@ function batches(gl, scene) {
         buffer(gl.ARRAY_BUFFER, o.edges)
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0)
         gl.enableVertexAttribArray(0)
-        const instance = buffer(gl.ARRAY_BUFFER, 64)
+        const instance = buffer(gl.ARRAY_BUFFER, 68)
         for (let i = 0; i < 4; i++) {
-          gl.vertexAttribPointer(i + 1, 4, gl.FLOAT, false, 64, i * 16)
+          gl.vertexAttribPointer(i + 1, 4, gl.FLOAT, false, 68, i * 16)
           gl.enableVertexAttribArray(i + 1)
           gl.vertexAttribDivisor(i + 1, 1)
         }
+        gl.vertexAttribPointer(5, 1, gl.FLOAT, false, 68, 64)
+        gl.enableVertexAttribArray(5)
+        gl.vertexAttribDivisor(5, 1)
         const group = { vao: v, instance, count: o.edges.length / 3, items: [], dynamic: false }
         edges.set(o.edges, group)
         lines.push(group)
@@ -288,11 +285,12 @@ function batches(gl, scene) {
     if (!shadowOnly)
       for (const group of lines) {
         if (dynamicOnly && !group.dynamic) continue
-        const data = (group.data ??= new Float32Array(group.items.length * 16))
+        const data = (group.data ??= new Float32Array(group.items.length * 17))
         group.n = 0
         for (const o of group.items) {
           if (!o.visible || !o.ink) continue
-          data.set((o.facingMatrix || o.matrix).elements, 16 * group.n++)
+          data.set((o.facingMatrix || o.matrix).elements, 17 * group.n)
+          data[17 * group.n++ + 16] = o.id
         }
         gl.bindBuffer(gl.ARRAY_BUFFER, group.instance)
         gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
@@ -329,6 +327,19 @@ export function makeCamera(c, aspect) {
   camera.updateMatrixWorld()
   return camera
 }
+// Allocate depth precision to the scene, preserving the user clipping plane.
+// Only advance through empty space outside the full bounding sphere.
+function fitDepth(camera, scene) {
+  if (camera.isOrthographicCamera) return
+  const front = vec(scene.center).sub(camera.position).dot(camera.getWorldDirection(new Vector3()))
+  const safe = Math.min(camera.far * 0.9, (front - scene.clipRadius) * 0.95)
+  if (safe > camera.near) {
+    const offset = camera.projectionMatrix.elements[9]
+    camera.near = safe
+    camera.updateProjectionMatrix()
+    camera.projectionMatrix.elements[9] = offset
+  }
+}
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas
@@ -359,7 +370,7 @@ export class Renderer {
       '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n'
     this.warp = shader(g, screen, header + lensShader + reproject)
     const lib = common.replace('in vec2 uv;', lensShader + '\nin vec2 uv;')
-    for (const [name, text] of Object.entries({ masks, blur, composite, finish }))
+    for (const [name, text] of Object.entries({ masks, clean, blur, composite, finish }))
       this[name] = shader(g, screen, lib + text)
     g.clearColor(0, 0, 0, 0)
     g.disable(g.DITHER)
@@ -399,6 +410,7 @@ export class Renderer {
       this.preview = target(g, x, y, 1, true, true)
     }
     const cam = (this.camera = makeCamera(c, w / h))
+    fitDepth(cam, this.scene)
     this.preview.bind()
     g.enable(g.DEPTH_TEST)
     g.depthMask(true)
@@ -429,12 +441,15 @@ export class Renderer {
     const gl = this.gl
     if (w > this.capabilities.maxTextureSize || h > this.capabilities.maxTextureSize || w * h > 9400000)
       throw Error('출력 크기가 그래픽 메모리 한도를 넘습니다.')
+    if (this.canvas.width !== w / this.ss || this.canvas.height !== h / this.ss) {
+      this.canvas.width = w / this.ss
+      this.canvas.height = h / this.ss
+    }
     if (this.g?.w !== w || this.g?.h !== h) {
-      for (const key of ['g', 'edgeMap', 'fx', 'color', 'ping', 'pong']) this[key]?.dispose()
-      this.canvas.width = w
-      this.canvas.height = h
+      for (const key of ['g', 'edgeMap', 'fx', 'color', 'ping', 'pong', 'inkMap']) this[key]?.dispose()
+      this.inkMap = null
       this.g = target(gl, w, h, this.plan.groups[0].length, true)
-      this.edgeMap = target(gl, w, h, 1, this.g.depth)
+      this.edgeMap = target(gl, w, h, 1)
       this.fx = target(gl, w, h, 1)
       this.color = target(gl, w, h, 1, false, true)
       const half = () => target(gl, Math.ceil(w / 3), Math.ceil(h / 3), 1, false, true)
@@ -481,14 +496,24 @@ export class Renderer {
   drawView(g, edgeTarget, matrix, rawEdges, tile) {
     const gl = this.gl
     this.drawGeometry(g, matrix, false, tile)
+    this.drawEdges(g, edgeTarget, matrix, rawEdges, tile)
+  }
+  drawEdges(g, edgeTarget, matrix, rawEdges, tile) {
+    const gl = this.gl
     edgeTarget.bind()
     if (tile) gl.viewport(...tile)
     gl.clear(gl.COLOR_BUFFER_BIT)
     if (rawEdges) {
-      gl.enable(gl.DEPTH_TEST)
-      gl.depthFunc(gl.LEQUAL)
-      gl.depthMask(false)
-      this.edge({ vp: matrix })
+      this.edge({
+        vp: matrix,
+        invVP: matrix.clone().invert(),
+        ids: g.tex[2],
+        normals: g.tex[1],
+        depth: g.depth,
+        checkOwner: this.cleanEdges,
+        viewport: tile || [0, 0, g.w, g.h],
+        pixelScale: tile ? 2 / tile[3] : this.pixelScale,
+      })
       for (const l of this.batch.lines) {
         if (!l.n) continue
         gl.bindVertexArray(l.vao)
@@ -496,8 +521,6 @@ export class Renderer {
         this.calls++
       }
       gl.bindVertexArray(null)
-      gl.depthMask(true)
-      gl.disable(gl.DEPTH_TEST)
     }
   }
   freeAtlas() {
@@ -514,7 +537,7 @@ export class Renderer {
     if (this.atlas?.w !== size * 3) {
       this.freeAtlas()
       this.atlas = target(gl, size * 3, size * 2, this.plan.groups[0].length, true)
-      this.atlasInk = target(gl, size * 3, size * 2, 1, this.atlas.depth)
+      this.atlasInk = target(gl, size * 3, size * 2, 1)
     }
     const face = new PerspectiveCamera(90, 1, c.near * 0.56, c.far)
     face.position.copy(camera.position)
@@ -562,10 +585,19 @@ export class Renderer {
     const gl = this.gl,
       scene = this.scene,
       radius = scene.radius
+    const direct = !['cylinder', 'five', 'fish'].includes(c.proj)
+    this.ss =
+      s.lineStyle === 2 && w * h <= 2350000 && Math.max(w, h) * 2 <= this.capabilities.maxTextureSize ? 2 : 1
+    w *= this.ss
+    h *= this.ss
     this.resize(w, h, s.shadowSize)
     const camera = (this.camera = makeCamera(c, w / h))
     const lens = { cylinder: 1, five: 2, fish: 3 }[c.proj] || 0
     const arc = rad(lens === 1 ? (c.panorama ?? 360) : (c.fishAngle ?? 187))
+    this.cleanEdges = s.lineStyle !== 0
+    const rawEdges = s.lineStyle < 3 && s.rawEdges
+    if (this.cleanEdges && direct) fitDepth(camera, scene)
+    this.pixelScale = (camera.isOrthographicCamera ? c.height : 2 * Math.tan(rad(c.fov * 0.5))) / h
     const matrix = vp(camera),
       sun = direction(rad(s.azimuth), rad(s.elevation))
     const sunCam = new OrthographicCamera(-radius, radius, radius, -radius, 0.01, 4 * radius + 0.1)
@@ -573,7 +605,7 @@ export class Renderer {
     sunCam.lookAt(vec(scene.center))
     sunCam.updateMatrixWorld()
     const sunVP = vp(sunCam)
-    const key = JSON.stringify([c, w, h, s.rawEdges]),
+    const key = JSON.stringify([c, w, h, lens && rawEdges, this.cleanEdges]),
       lightKey = JSON.stringify([s.cast, s.azimuth, s.elevation, s.shadowSize])
     const moved = key !== this.geometryKey
     const refreshShadow = this.lightKey !== lightKey,
@@ -594,19 +626,27 @@ export class Renderer {
     if (((moved && !upload) || (refreshShadow && s.cast)) && this.batch.billboards)
       this.batch.update(camera, true)
     if (moved) {
-      if (lens) this.drawLens(camera, c, w, h, lens, arc, s.rawEdges)
+      if (lens) this.drawLens(camera, c, w, h, lens, arc, rawEdges)
       else {
         this.freeAtlas()
-        this.drawView(this.g, this.edgeMap, matrix, s.rawEdges)
+        this.drawView(this.g, this.edgeMap, matrix, rawEdges)
       }
+      this.haveEdges = rawEdges
       this.geometryKey = key
       this.maskKey = null
       this.bloomKey = null
+    }
+    if (direct && rawEdges && !this.haveEdges) {
+      this.drawEdges(this.g, this.edgeMap, matrix, true)
+      this.haveEdges = true
     }
     const [albedo, normals, ids, emit] = this.g.tex
     const p = new Vector4(sun.x, sun.y, sun.z, 0).applyMatrix4(matrix)
     const u = (this.u = {
       ...s,
+      rawEdges,
+      ss: this.ss,
+      dotSpacing: s.dotSpacing * this.ss,
       shadowsOn: s.cast,
       lens,
       arc,
@@ -631,7 +671,7 @@ export class Renderer {
       shadowPixel: [1 / s.shadowSize, 1 / s.shadowSize],
       px: [1 / w, 1 / h],
       radius,
-      nearZ: c.near,
+      nearZ: camera.near,
       farZ: c.far,
       ortho: c.proj === 'ortho',
       threshold: Math.cos(rad(s.angle)),
@@ -653,20 +693,43 @@ export class Renderer {
         i * 4,
       )
     })
-    const mk = JSON.stringify([s.ao, s.contact, s.angle, s.softness, s.objectLines, s.materialLines])
+    const mk = JSON.stringify([
+      s.ao,
+      s.contact,
+      s.angle,
+      s.softness,
+      s.objectLines,
+      s.materialLines,
+      s.lineStyle,
+      rawEdges,
+    ])
     if (this.maskKey !== mk) {
       this.drawScreen(this.fx, this.masks, u)
       this.maskKey = mk
+      this.inkKey = null
     }
-    const bk = JSON.stringify([s.bloom, s.glowPower, s.spread])
+    if (s.lineStyle > 0 && s.lineStyle < 4 && s.cleanStrength > 0) {
+      const ik = JSON.stringify([s.cleanStrength, s.aa])
+      if (ik !== this.inkKey) {
+        this.inkMap ??= target(gl, w, h, 1)
+        this.drawScreen(this.inkMap, this.clean, u)
+        this.inkKey = ik
+      }
+      u.masks = this.inkMap.tex[0]
+    }
+    const bk = JSON.stringify([s.bloom, s.glowPower, s.spread, this.ss])
     if (this.bloomKey !== bk) {
       if (s.bloom * s.glowPower > 0) {
         this.drawScreen(this.ping, this.blur, {
-          axis: [s.spread / w, 0],
+          axis: [(s.spread * this.ss) / w, 0],
           blurTex: emit,
           gain: s.glowPower * 4,
         })
-        this.drawScreen(this.pong, this.blur, { axis: [0, s.spread / h], blurTex: this.ping.tex[0], gain: 1 })
+        this.drawScreen(this.pong, this.blur, {
+          axis: [0, (s.spread * this.ss) / h],
+          blurTex: this.ping.tex[0],
+          gain: 1,
+        })
       } else {
         this.pong.bind()
         gl.clear(gl.COLOR_BUFFER_BIT)
@@ -686,7 +749,15 @@ export class Renderer {
       v = new Uint8Array(4)
     this.g.bind()
     g.readBuffer(g.COLOR_ATTACHMENT2)
-    g.readPixels(x, this.g.h - 1 - y, 1, 1, g.RGBA, g.UNSIGNED_BYTE, v)
+    g.readPixels(
+      Math.floor((x + 0.5) * this.ss),
+      this.g.h - 1 - Math.floor((y + 0.5) * this.ss),
+      1,
+      1,
+      g.RGBA,
+      g.UNSIGNED_BYTE,
+      v,
+    )
     g.readBuffer(g.COLOR_ATTACHMENT0)
     g.bindFramebuffer(g.FRAMEBUFFER, null)
     return [v[0] + v[1] * 256, v[2] + (v[3] & 127) * 256]

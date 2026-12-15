@@ -127,7 +127,8 @@ export function validStyle(style) {
   const result = {}
   if (!style) throw Error('프리셋 형식 오류')
   for (const [k, value] of Object.entries(base)) {
-    const v = style[k] ?? value
+    // Older .hjr projects and looks keep their original pen.
+    const v = style[k] ?? (k === 'lineStyle' ? 0 : value)
     if (
       typeof v !== typeof value ||
       (typeof v === 'number' && (!Number.isFinite(v) || Math.abs(v) > 1e7)) ||
@@ -136,6 +137,8 @@ export function validStyle(style) {
       throw Error('설정 오류 · ' + k)
     result[k] = v
   }
+  if (![0, 1, 2, 3, 4].includes(result.lineStyle) || result.cleanStrength < 0 || result.cleanStrength > 1)
+    throw Error('선 스타일 정보 오류')
   if (![512, 1024, 2048, 4096].includes(result.shadowSize) || result.gamma <= 0 || result.dotSpacing < 1)
     throw Error('지원하지 않는 프리셋입니다.')
   return result

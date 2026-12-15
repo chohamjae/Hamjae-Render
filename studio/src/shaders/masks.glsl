@@ -1,3 +1,4 @@
+uniform int lineStyle;
 uniform float ao, softness, threshold, contact;
 uniform bool shadowsOn, materialLines, objectLines, rawEdges;
 uniform vec2 shadowPixel;
@@ -46,7 +47,11 @@ void main(){
     vec3 q=world(t,sd), dif=q-p, m=face(t);
     float h=dot(n,dif)/scale, dist=length(dif)/scale;
     bool front=sd>d || (sd==d && (i==0||i==2));
-    bool separate=(objectLines && any(notEqual(id.rg,other.rg)));
+    bool crossObject=any(notEqual(id.rg,other.rg));
+    bool separate=objectLines && crossObject;
+    // Overlapping flat objects can alternate ID at each pixel. Their source
+    // edges still draw, but alternating IDs must not generate new seams.
+    if(lineStyle!=0 && crossObject && abs(h)<.18 && dot(n,m)>.998)continue;
     if(separate || (dist>2.8 && abs(h)>1.15)){
       if(front)outline=1.;
     }else if((dot(n,m)<threshold || (materialLines && any(notEqual(id.ba,other.ba)))) && front)inside=1.;

@@ -3,7 +3,7 @@ import { Vector3 } from 'three'
 import { Renderer } from './render.js'
 import { loadModel } from './model.js'
 import { demo, scenes, looks } from './scenes.js'
-import { presets, frame, defaultLayers, names, modes } from './style.js'
+import { lineStyles, presets, frame, defaultLayers, names, modes } from './style.js'
 import { inspector, tabs, guides } from './properties.js'
 import { $, nodes, el, icon, button, clamp, option } from './ui.js'
 import { download, exportImage, saveProject, project, snapshot, validStyle, validLayers } from './io.js'
@@ -171,6 +171,7 @@ function buttons() {
   $('guide').classList.toggle('active', state.guide !== 0)
   $('pass').value = pass
   $('look').value = state.look
+  $('pen').value = state.style.lineStyle
 }
 function view(id) {
   pass = id
@@ -181,6 +182,7 @@ function view(id) {
 }
 function lineArt() {
   remember()
+  if (state.style.lineStyle === 4) state.style.lineStyle = 1
   state.layers = defaultLayers()
   for (const l of state.layers) l.visible = [2, 3, 16].includes(l.id)
   // White paper under the ink, including on the visible surfaces.
@@ -219,6 +221,10 @@ function camera(p) {
   refresh()
 }
 function changed(key, obj) {
+  if (key === 'lineStyle') {
+    $('pen').value = state.style.lineStyle
+    drawProps()
+  }
   if (
     obj !== state &&
     obj !== state.cam &&
@@ -292,7 +298,8 @@ function paint(time) {
       ' 삼각형  ·  ' +
       renderer.calls +
       ' 드로우콜'
-    $('size').textContent = width + ' × ' + height + ' px'
+    const penInfo = state.style.lineStyle === 2 ? (renderer.ss === 2 ? ' · 4× AA' : ' · 클린 펜') : ''
+    $('size').textContent = width + ' × ' + height + ' px' + (preview ? '' : penInfo)
     $('badge').textContent =
       (compare ? '기본색  /  보정' : names[pass]) +
       '   ·   ' +
@@ -495,7 +502,8 @@ function moveLayer(id, target) {
 function applyLook(name) {
   remember()
   state.look = name
-  state.style = copy(presets[name])
+  const { lineStyle, cleanStrength } = state.style
+  state.style = { ...copy(presets[name]), lineStyle, cleanStrength }
   state.layers = defaultLayers()
   pass = 0
   compare = false
@@ -790,7 +798,11 @@ async function output() {
   try {
     await progress('준비', 0)
     await exportImage(renderer, state, args, progress)
-    toast('저장 파일을 만들었습니다.')
+    toast(
+      state.style.lineStyle === 2 && renderer.ss === 1
+        ? '메모리 한도에 맞춰 클린 펜으로 원본 크기를 저장했습니다.'
+        : '저장 파일을 만들었습니다.',
+    )
   } finally {
     busy = false
     controls.forEach((e) => (e.inert = false))
@@ -927,6 +939,13 @@ SKP, GLB, GLTF, OBJ, FBX를 화면에 놓아 열 수 있습니다.
     ],
     1,
   )
+  option($('pen'), lineStyles)
+  $('pen').onchange = () => {
+    const selectedPen = +$('pen').value
+    remember()
+    state.style.lineStyle = selectedPen
+    changed('lineStyle', state.style)
+  }
   $('motion').onchange = () => settle()
   $('quality').onchange = update
   option($('pass'), names)
@@ -1044,6 +1063,8 @@ window.__hamjae = Object.freeze({
       capabilities: renderer?.capabilities,
       renderTargets: { ok: ready && !!renderer?.g && !renderError, groups: renderer?.plan.groups },
       drawCalls: renderer?.calls ?? 0,
+      lineStyle: state?.style.lineStyle,
+      samples: renderer?.ss ** 2,
       preview: canvas.dataset.motion === 'fast',
       triangles: canvas.dataset.motion === 'fast' ? renderer.previewCount / 3 : renderer?.triangles,
       fps,

@@ -3,7 +3,7 @@ uniform float power, ambient, bounce, darkness, haze, mist, fogStart, glowPower,
 uniform float outerWidth, innerWidth, outerAlpha, innerAlpha;
 uniform float ev, contrast, saturation, brightness, gamma, temperature, tone, dotSpacing;
 uniform bool paper, transparent, solid, compare, monochrome;
-uniform int view, lampCount;
+uniform int view, lampCount, lineStyle, ss;
 uniform vec4 layer[16],lampPos[8],lampRgb[8],lampAxis[8];
 uniform vec2 sunUV;
 uniform float sunVisible;
@@ -27,9 +27,10 @@ vec4 over(vec4 b,vec4 a,int mode){
   return vec4((a.a*col+b.rgb*b.a*(1.-a.a))/max(.00001,alpha),alpha);
 }
 vec2 lines(vec2 seed){
-  vec2 w=vec2(outerWidth,innerWidth);
+  if(lineStyle==4)return vec2(0.);
+  vec2 w=vec2(outerWidth,lineStyle==3?0.:innerWidth)*float(ss);
   vec2 edge=seed*min(w,vec2(1.));
-  for(int i=1;i<=3;i++){
+  for(int i=1;i<=7;i++){
     if(max(w.x,w.y)<=float(2*i-1))break;
     for(int j=-i;j<=i;j++){
       vec2 d=vec2(i,j);
@@ -77,7 +78,10 @@ void main(){
   vec4 nm=texture(normals,uv),id=round(texture(ids,uv)*255.);
   vec3 n=safeNorm(nm.xyz*2.-1.), a=texture(albedo,uv).rgb;
   vec4 info=texture(masks,uv), e=texture(emit,uv);
-  vec2 inkMask=lines(info.rg);
+  vec2 inkMask=vec2(0.);
+  if(view==0||view==2||view==3)inkMask=lines(info.rg);
+  if(view==2){result=vec4(ink,inkMask.x*outerAlpha);return;}
+  if(view==3){result=vec4(fineInk,inkMask.y*innerAlpha);return;}
   float distanceToEye=length(p-eye);
   float diff=max(dot(n,sunDir),0.);
   if(steps>1.)diff=floor(diff*(steps-1.)+.5)/(steps-1.);
