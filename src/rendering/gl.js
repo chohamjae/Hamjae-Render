@@ -1,7 +1,7 @@
 // WebGL2 컨텍스트 생성, 셰이더 컴파일, 기능 감지.
 
-export function createContext(canvas) {
-  return canvas.getContext("webgl2", { antialias: true, alpha: false }) || null;
+export function createContext(canvas, attributes = {}) {
+  return canvas.getContext("webgl2", Object.assign({ antialias: true, alpha: false }, attributes)) || null;
 }
 
 export function detectCapabilities(gl) {

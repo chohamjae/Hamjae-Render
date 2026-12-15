@@ -1,7 +1,18 @@
 # ARCHITECTURE
 
+## 통합 실행 경로 · 2026-12-15
+
+- `npm run build` → `tools/build-editor.mjs` → `studio/build.mjs` → `dist/index.html`. esbuild가 JS, GLSL, CSS, SKP Worker와 라이선스를 한 파일에 넣는다. `studio/src/app.js`가 진입점이다.
+- `src/rendering/gl.js`의 컨텍스트, 컴파일러와 기능 감지, `src/camera/orbitCamera.js`의 위치·드래그·휠, `src/loaders/formats.js`의 형식 판정을 공유한다. `src/scene/city.js`의 중첩 월드 행렬을 아홉 번째 내장 장면에 사용한다.
+- `planStudioTargets`와 `mesh.frag.glsl`이 RGBA8 네 개를 기본색, 월드 법선, 압축 ID, 발광 순으로 연결한다. 깊이는 DEPTH_COMPONENT24다. `studio/src/render.js`가 가시 면과 그림자, 원본 선, 차폐·마스크, 블룸, 레이어와 출력 단계를 수행한다. 골격의 FBO를 중복 생성하지 않는다.
+- `studio/src/model.js`가 파일을 읽고 SKP의 경우 인라인 Worker를 호출한다. `studio/src/io.js`가 프로젝트와 이미지 출력을 담당한다. [그래픽 규격과 R-001~004 답변](studio/CONTRACT.md)을 참고한다.
+
+## PR #1 기반 모듈의 설계 기록
+
+아래는 `npm run build:skeleton`으로 분리한 초기 테스트 경로에 해당한다. 편집기에서 사용하는 렌더 타깃과 색 공간은 위 통합 규격을 따른다.
+
 ## 개요
-WebGL2 기반 웹툰 3D 배경 렌더러. 개발은 `src/`의 여러 ES 모듈로 하고, `tools/build.mjs`가 모든 모듈과 CSS를 **단일 HTML**(`dist/index.html`)로 묶는다. 최종 HTML은 `file://`에서 외부 요청 없이 실행된다.
+WebGL2 기반 웹툰 3D 배경 렌더러. 개발은 `src/`의 여러 ES 모듈로 하고, `tools/build.mjs`가 모든 모듈과 CSS를 **단일 HTML**(`dist/skeleton/index.html`)로 묶는다. 최종 HTML은 `file://`에서 외부 요청 없이 실행된다.
 
 WebGL2가 기본 환경이다. WebGPU는 지원 환경에서 선택적으로 쓰며 강제하지 않는다.
 
@@ -32,7 +43,7 @@ tests/verify_offline.py  Playwright 기반 실행/렌더링 검증
 - 지원 문법: 이름 있는 `import { a as b } from "./x.js"`, `export function|const|let|var|class`, `export { a as b }`.
 - 미지원: 기본 export, 네임스페이스 import, 순환 의존성. 감지되면 빌드 실패.
 - 결과물 검사: 외부 `<script src>`, `<link>`, `@import`, `http(s)://` URL, 번들 내부 `</script` 문자열이 있으면 빌드 실패.
-- 실행: `npm run build` → `dist/index.html`. 단위 테스트는 `npm run test:unit`.
+- 실행: `npm run build:skeleton` → `dist/skeleton/index.html`. 단위 테스트는 `npm run test:unit`.
 
 ## 모듈 담당과 상태
 | 모듈 | 담당 | 상태 |
@@ -76,7 +87,7 @@ tests/verify_offline.py  Playwright 기반 실행/렌더링 검증
 | materialId | RGBA8 | RGBA8 | uint32 리틀 엔디언. 0은 재질 없음 |
 
 ### 색상 공간
-- Albedo와 최종 Beauty 출력은 선형 공간으로 계산하고, 화면 출력 직전에 감마를 적용한다. 현재 `basic.js`는 감마를 적용하지 않은 채 출력한다 (**미해결, REVIEW R-003에서 결정 요청**).
+- Albedo와 최종 Beauty 출력은 선형 공간으로 계산하고, 화면 출력 직전에 감마를 적용한다. 현재 `basic.js`는 감마를 적용하지 않은 채 출력한다 (**REVIEW R-003 답변 참조**).
 - Emission, Bloom 등 HDR 중간값은 float 지원 시 RGBA16F에서 처리한다.
 
 ### 노멀 좌표계

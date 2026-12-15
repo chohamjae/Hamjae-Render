@@ -8,9 +8,15 @@
 - 웹툰 특화 그래픽 기능, 그래픽 프리셋
 - UI/UX 디자인 및 개선, 실제 렌더링 결과 분석, 품질 검수
 
-## 현재 작업
-| ID | 작업 | 관련 파일 | 상태 | 테스트 | 남은 문제 |
-|---|---|---|---|---|---|
-| G-001 | 렌더 패스 인터페이스 설계 검토 | ARCHITECTURE.md | 미착수 | - | - |
-| G-002 | 프리셋 데이터 구조 검토 | ARCHITECTURE.md | 미착수 | - | - |
-| G-003 | 선화 렌더러 설계 (깊이/노멀/ID 기반, 와이어프레임 금지) | - | 미착수 | - | - |
+## 2026-12-15 통합 시험판
+
+| ID | 작업 | 관련 파일 | 검증 | 남은 문제 |
+|---|---|---|---|---|
+| G-001 | 렌더 패스·합성 | studio/src/render.js, shaders | 17패스 ZIP, 9모드 전환 | 선형 조명·정밀도 개선 |
+| G-002 | 프리셋 | studio/src/style.js | 20종 구별, JSON 왕복 | 인쇄 및 실기 비교 |
+| G-003 | 선화 | studio/src/shaders/masks.glsl | SKP 원본 선 전환 | 고해상도 경계 개선 |
+| G-004 | 카메라·원고·편집 | studio/src/app.js, properties.js | 투영 7종 및 원고 비율 | 곡선 가이드 |
+| G-005 | SKP·내보내기 연동 | studio/src/model.js, skp-worker.js, io.js | SKP 10개 표시, PSD 판독 | 일부 항목 누락, 클립스튜디오 실기 검증 |
+| G-006 | 기반 엔진과 통합 | src/, tools/build-editor.mjs, studio/src/ | 단위 20개, 장면 9개, CI 빌드 일치 | 실제 GPU·Edge 검증 |
+
+[테스트 상세와 실행 방법](studio/STATUS.md) · [Claude 검토 요청](REVIEW.md)

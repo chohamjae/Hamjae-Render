@@ -1,14 +1,23 @@
 # Hamjae-Render
 
+**[독립 실행형 HTML 다운로드](https://github.com/chohamjae/Hamjae-Render/raw/refs/heads/main/dist/index.html)** · [사용법](studio/STATUS.md) · [호환성](COMPATIBILITY.md)
+
+다운로드한 HTML 한 개를 WebGL2가 지원되는 Chrome 또는 Edge에서 여세요. **열기**로 SKP를 선택하거나 화면에 놓으면 됩니다. 작업을 마치기 전에 **파일 → 프로젝트 저장**으로 .hjr을 보관하세요. 재부팅으로 초기화되는 PC에서는 보존 가능한 위치에 저장하세요.
+
+![통합 편집기](docs/screenshots/studio/integrated.png)
+
 웹툰 전문 3D 배경 렌더링 프로그램. 에이블러(ABLUR)를 대체하는 것을 목표로 합니다.
 
 ## 핵심 제약
 - 최종 실행 파일은 **독립 실행형 HTML 1개** (`dist/index.html`). 설치, 관리자 권한, 로컬 서버, 인터넷 없이 Chrome/Edge에서 실행.
-- 외부 CDN, 외부 스크립트, 외부 URL 없음. 빌드 단계에서 검사해 실패 처리.
+- 외부 CDN이나 API를 호출하지 않습니다. 라이선스 및 표준 네임스페이스에 포함된 주소는 실행 의존성이 없습니다.
 - 워터마크 삽입 금지. 유료 API/라이브러리 사용 금지.
 - 전체 요구사항은 [docs/SPEC.md](docs/SPEC.md) 참고.
 
 ## 빠른 시작 (개발자용)
+
+Node 22.12 이상을 권장합니다. 첫 빌드는 `studio/package-lock.json`을 기준으로 개발 의존성을 설치하므로 npm 접근이 필요합니다. 배포 HTML은 오프라인에서 실행됩니다.
+
 ```bash
 npm run test:unit   # 단위 테스트 (Node 22 이상, 외부 패키지 없음)
 npm run build       # dist/index.html 생성
@@ -16,13 +25,14 @@ npm run test:e2e    # Playwright + Chrome 실행 검증 (dist/index.html 필요)
 ```
 `test:e2e`는 Python 3와 `playwright` 패키지, 그리고 Chrome이 필요합니다. Chrome 경로는 `CHROME_PATH` 환경변수로 바꿀 수 있습니다.
 
-## 현재 구현 범위
-- WebGL2 렌더링 골격, 오비트 카메라(드래그 회전, 휠 줌)
-- 법선 행렬(역전치), 중첩 구성 요소, 거울 반전 처리
-- 렌더 타깃 계획 및 FBO 할당 (패스에서 아직 미사용)
-- 파일 형식 감지 및 안내 (파싱 없음)
+## 통합 시험판 범위
 
-**아직 구현하지 않은 것**: SKP 파싱, GLB/GLTF/OBJ/FBX 로더, 재질/텍스처, 그림자, 선화, 멀티패스, PSD/PNG 출력, 프로젝트 저장.
+- 실제 SKP, GLB, GLTF, OBJ, FBX 열기와 재질 편집. 형식별 지원 범위는 [검증표](studio/STATUS.md)를 확인하세요.
+- 내장 장면 9개, 프리셋 20종, 외곽선과 내부선, 조명·그림자, 안개와 발광, 7개 투영 방식.
+- 17개 렌더 패스, 9가지 합성 모드, 원고 오버레이, PNG·JPEG·ZIP·레이어 PSD 출력.
+- 일부 SKP 항목 누락 및 반투명 망점이 남아 있습니다. 실제 Edge, 사지방 PC와 클립스튜디오에서의 동작은 미검증입니다.
+
+`npm run build:skeleton`은 PR #1의 기반 코드 점검용입니다. 결과는 `dist/skeleton/index.html`에만 생성합니다.
 
 ## 문서
 | 파일 | 용도 |

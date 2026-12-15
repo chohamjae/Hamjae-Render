@@ -33,10 +33,10 @@ export function createOrbitCamera(initial) {
     eye,
     rotate(dx, dy) {
       state.yaw -= dx * 0.005;
-      state.pitch = clamp(state.pitch + dy * 0.005, PITCH_MIN, PITCH_MAX);
+      state.pitch = clamp(state.pitch + dy * 0.005, init.pitchMin ?? PITCH_MIN, init.pitchMax ?? PITCH_MAX);
     },
     zoom(deltaY) {
-      state.distance = clamp(state.distance * Math.exp(deltaY * 0.001), DIST_MIN, DIST_MAX);
+      state.distance = clamp(state.distance * Math.exp(deltaY * 0.001), init.distanceMin ?? DIST_MIN, init.distanceMax ?? DIST_MAX);
     },
     viewMatrix() {
       return lookAt(eye(), state.target, [0, 1, 0]);
