@@ -1,5 +1,5 @@
 import { $, button, option, el, controls } from './ui.js'
-import { lineStyles } from './style.js'
+import { lineStyles, inkWidth } from './style.js'
 import { lamp } from './scenes.js'
 export const tabs = [
   ['조명', 'sun'],
@@ -124,15 +124,15 @@ export function inspector(app) {
     if (s.lineStyle === 4 && tab === 1 && !$('search').value) return
     group(1, '외곽선', s, (a) => {
       a('선 색상', 'ink')
-      a('두께 px', 'outerWidth', 0, 7, 0.05)
+      a('두께 px', 'outerWidth', inkWidth.min, inkWidth.max, inkWidth.step)
       a('불투명도', 'outerAlpha', 0, 1)
       a('물체 경계', 'objectLines')
-      note('선 굵기는 화면과 출력의 픽셀 기준이며 거리에 따라 변하지 않습니다.')
+      note('외곽선과 내부선은 최소 1px입니다. 거리에 따라 굵기가 변하지 않습니다. 선을 숨기려면 불투명도를 0으로 설정하세요.')
     })
     if (s.lineStyle < 3)
       group(1, '내부선', s, (a) => {
         a('선 색상', 'fineInk')
-        a('두께 px', 'innerWidth', 0, 7, 0.05)
+        a('두께 px', 'innerWidth', inkWidth.min, inkWidth.max, inkWidth.step)
         a('불투명도', 'innerAlpha', 0, 1)
         a('최소 면각 °', 'angle', 1, 150, 1)
         a('재질 경계', 'materialLines')
