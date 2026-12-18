@@ -141,19 +141,48 @@ def run_profile(name, args, html_path, shot_path):
         before_png = canvas.screenshot()
         before_state = state["camera"]
 
-        # 드래그로 카메라 회전
         box = canvas.bounding_box()
         cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        # A plain click should still pick a material. Middle-click must not pick.
+        picked = page.locator("#objects .selected")
+        page.locator("#objects .item > span").nth(2).click()
+        original = picked.inner_text()
+        page.mouse.click(cx, box["y"] + box["height"] * 0.93, button="middle")
+        add("휠 클릭으로 선택 유지", picked.inner_text() == original)
+        page.mouse.click(cx, box["y"] + box["height"] * 0.93)
+        add("왼쪽 클릭으로 면 선택", picked.inner_text() != original
+            and page.evaluate("() => window.__hamjae.getState().camera") == before_state, picked.inner_text())
+
+        # 두 버튼으로 같은 거리만큼 이동해 결과가 같은지 확인한다.
+        for button in ("left", "right"):
+            page.mouse.move(cx, cy)
+            page.mouse.down(button=button)
+            page.mouse.move(cx + 40, cy + 20, steps=4)
+            page.mouse.up(button=button)
+            pan = page.evaluate("() => window.__hamjae.getState().camera")
+            add(button + " 드래그로 평행 이동",
+                all(pan[k] == before_state[k] for k in ("yaw", "pitch", "distance"))
+                and pan["target"] != before_state["target"]
+                and (button == "left" or pan == left_pan), str(pan["target"]))
+            if button == "left":
+                left_pan = pan
+            page.click("#undo")
+            page.wait_for_function("c => JSON.stringify(__hamjae.getState().camera) === JSON.stringify(c)",
+                                   arg=before_state)
+
+        # 휠을 누른 상태로 드래그하면 대상과 거리를 유지한 채 회전한다.
         page.mouse.move(cx, cy)
-        page.mouse.down()
+        page.mouse.down(button="middle")
         page.mouse.move(cx + DRAG_DX, cy + DRAG_DY, steps=12)
-        page.mouse.up()
+        page.mouse.up(button="middle")
         page.wait_for_timeout(400)
 
         after = page.evaluate("() => window.__hamjae.getState()")
         yaw_delta = after["camera"]["yaw"] - before_state["yaw"]
-        add("카메라 yaw가 드래그량대로 변함",
-            abs(yaw_delta - EXPECTED_YAW_DELTA) <= YAW_TOL,
+        add("휠 버튼 드래그로 카메라 회전",
+            abs(yaw_delta - EXPECTED_YAW_DELTA) <= YAW_TOL
+            and abs(after["camera"]["pitch"] - before_state["pitch"] - DRAG_DY * 0.005) <= YAW_TOL
+            and all(after["camera"][k] == before_state[k] for k in ("distance", "target")),
             "변화 %.4f, 기대 %.4f" % (yaw_delta, EXPECTED_YAW_DELTA))
 
         after_png = canvas.screenshot()

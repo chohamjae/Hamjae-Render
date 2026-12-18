@@ -53,6 +53,20 @@ with sync_playwright() as pw:
 
     page.click("#tab1")
     assert state()["lineStyle"] == 1
+    for key in ("outerWidth", "innerWidth"):
+        row = page.locator(f"[data-key={key}]")
+        number = row.locator("input[type=number]")
+        slider = row.locator("input[type=range]")
+        assert number.get_attribute("min") == slider.get_attribute("min") == "1"
+        assert number.input_value() == slider.input_value() == "1"
+        number.fill("0.25")
+        number.press("Enter")
+        assert number.input_value() == slider.input_value() == "1"
+        change(lambda: number.fill("2.25"))
+        assert slider.input_value() == "2.25"
+        change(lambda: page.click("#undo"))
+        assert number.input_value() == slider.input_value() == "1"
+    print("1px floor, numeric entry, sliders and width undo OK", flush=True)
     observed = set()
     for mode in (0, 1, 2, 3, 4):
         select(panel if mode % 2 else "#pen", mode)
@@ -80,9 +94,16 @@ with sync_playwright() as pw:
     assert look["style"]["lineStyle"] == 2
     del look["style"]["lineStyle"]
     del look["style"]["cleanStrength"]
+    look["style"].update(outerWidth=0, innerWidth=0.72)
     data = {"name": "legacy.json", "mimeType": "application/json", "buffer": json.dumps(look).encode()}
     change(lambda: page.set_input_files("#lookInput", data))
     assert state()["lineStyle"] == 0
+    with page.expect_download() as event:
+        page.click("#savePreset")
+    migrated = json.loads(event.value.path().read_text())["style"]
+    assert migrated["outerWidth"] == migrated["innerWidth"] == 1
+    assert migrated["outerAlpha"] == 0 and migrated["innerAlpha"] == look["style"]["innerAlpha"]
+    assert get_export(2).getchannel("A").getextrema()[1] == 0
     change(lambda: page.click("#undo"))
     assert state()["lineStyle"] == 2
     print("preset migration and undo OK", flush=True)
@@ -92,10 +113,20 @@ with sync_playwright() as pw:
     x, y = box["x"] + 130, box["y"] + 140
     triangles = state()["triangles"]
     page.mouse.move(x, y)
+    start = state()["camera"]
     page.mouse.down()
     change(lambda: page.mouse.move(x+45, y+15))
     assert state()["preview"] and state()["triangles"] <= 110000 and state()["drawCalls"] == 2
+    assert state()["camera"]["target"] != start["target"] and state()["camera"]["yaw"] == start["yaw"]
     page.mouse.up()
+    page.wait_for_function("()=>!__hamjae.getState().preview")
+    assert state()["triangles"] == triangles
+    panned = state()["camera"]
+    page.mouse.down(button="middle")
+    change(lambda: page.mouse.move(x + 65, y + 10))
+    assert state()["preview"] and state()["camera"]["target"] == panned["target"]
+    assert abs(state()["camera"]["yaw"] - panned["yaw"] + .1) < .0001
+    page.mouse.up(button="middle")
     page.wait_for_function("()=>!__hamjae.getState().preview")
     assert state()["triangles"] == triangles
     page.mouse.wheel(0, -80)

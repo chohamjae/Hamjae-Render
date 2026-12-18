@@ -73,6 +73,8 @@ export const lineStyles = [
   ['외곽선만', 3],
   ['선 없음', 4],
 ]
+// Width is measured in final image pixels, before internal supersampling.
+export const inkWidth = { min: 1, max: 7, step: 0.05 }
 export const base = {
   lineStyle: 1,
   cleanStrength: 0.85,
@@ -103,8 +105,8 @@ export const base = {
   bloom: 0.22,
   spread: 3,
   flare: 0,
-  outerWidth: 1.25,
-  innerWidth: 0.72,
+  outerWidth: inkWidth.min,
+  innerWidth: inkWidth.min,
   outerAlpha: 0.66,
   innerAlpha: 0.65,
   ink: '#22243a',
@@ -441,7 +443,6 @@ const specs = {
     haze: 0.012,
     temperature: 0.12,
     outerWidth: 1.8,
-    innerWidth: 0.85,
     ink: '#372344',
     fineInk: '#604267',
     saturation: 1.18,
@@ -461,7 +462,6 @@ const specs = {
     temperature: 0.07,
     outerAlpha: 0.39,
     innerAlpha: 0.31,
-    innerWidth: 0.5,
     contrast: 1.09,
     saturation: 0.89,
   },

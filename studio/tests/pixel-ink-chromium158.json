@@ -1,0 +1,128 @@
+{
+  "errors": [],
+  "requests": [],
+  "chromium": "158.0.8127.0",
+  "models": {
+    "obj": "5 fps · 972 삼각형 · 10 드로우콜",
+    "gltf": "3 fps · 972 삼각형 · 10 드로우콜",
+    "glb": "3 fps · 972 삼각형 · 10 드로우콜",
+    "fbx": "3 fps · 972 삼각형 · 10 드로우콜",
+    "garden_studio_su2017": [
+      781393,
+      "99",
+      "2 fps · 2,632 삼각형 · 59 드로우콜",
+      "오프라인 · SKP {17.0.1}",
+      0.53
+    ],
+    "coedge_orientation_regression": [
+      5501514,
+      "274",
+      "294,099 삼각형 · 675 드로우콜",
+      "오프라인 · SKP {26.1.194}",
+      3.51
+    ]
+  },
+  "projection": [
+    -1442317743,
+    1964906026,
+    -1910134335,
+    467563011,
+    -2121332324,
+    1666219931,
+    -1310850288
+  ],
+  "editor": true,
+  "scene_submit_s": [
+    0.907,
+    1.291,
+    1.344,
+    0.754,
+    0.668,
+    0.549,
+    0.696,
+    0.966,
+    0.355
+  ],
+  "presets": 20,
+  "passes": 17,
+  "psd_layers": 17,
+  "skp": {
+    "classic_scenes_2018": [
+      1,
+      "루트 항목 누락 65개",
+      0.69
+    ],
+    "capilla_quiroz_v17": [
+      4,
+      "오프라인 · SKP {17.0.18899}",
+      0.64
+    ],
+    "gondola_v20": [
+      81,
+      "오프라인 · SKP {20.1.235}",
+      1.14
+    ],
+    "openskptestcube_1_2023": [
+      2,
+      "오프라인 · SKP {23.1.315}",
+      0.4
+    ],
+    "sdk_scene_instance_paint_2021": [
+      5,
+      "오프라인 · SKP {25.0.575}",
+      0.39
+    ],
+    "Untitled": [
+      43,
+      "오프라인 · SKP {25.0.575}",
+      1.21
+    ],
+    "instanced_hidden_vff": [
+      7,
+      "오프라인 · SKP {25.0.575}",
+      0.33
+    ],
+    "instance_textured_paint_2021": [
+      6,
+      "오프라인 · SKP {25.0.575}",
+      0.37
+    ]
+  },
+  "skp_project_png": [
+    "instance_textured_paint_2021.skp",
+    800,
+    1280,
+    "cde89e6644b34e26e7fe79b60ca9ea8678f5c6343c8a7a0de73fd36d0e14866b"
+  ],
+  "street": {
+    "size": [
+      1373,
+      745
+    ],
+    "previous": {
+      "2": {
+        "probes": 192,
+        "empty": 48,
+        "minimum_peak": 0
+      },
+      "1": {
+        "probes": 192,
+        "empty": 104,
+        "minimum_peak": 0
+      }
+    },
+    "current": {
+      "2": {
+        "probes": 192,
+        "empty": 0,
+        "minimum_peak": 82
+      },
+      "1": {
+        "probes": 192,
+        "empty": 0,
+        "minimum_peak": 75
+      },
+      "occlusion": true
+    }
+  }
+}

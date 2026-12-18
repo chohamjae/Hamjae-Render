@@ -26,5 +26,5 @@ void main(){
     bool same=id.x+id.y*256.==ownerId;
     if(dot(error,error)>81. || abs(dot(error,n))>(same?.32:.125))discard;
   }
-  outMask=vec4(1.);
+  outMask=vec4(1.,0.,0.,0.);
 }

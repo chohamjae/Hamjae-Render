@@ -1,6 +1,6 @@
 import { writePsd } from 'ag-psd'
 import { zipSync, unzipSync, strToU8, strFromU8 } from 'fflate'
-import { passNames, names, psdModes, base, defaultLayers } from './style.js'
+import { passNames, names, psdModes, base, defaultLayers, inkWidth } from './style.js'
 
 export function download(blob, name) {
   const url = URL.createObjectURL(blob),
@@ -136,6 +136,12 @@ export function validStyle(style) {
     )
       throw Error('설정 오류 · ' + k)
     result[k] = v
+  }
+  // Legacy projects sometimes used a zero width to switch off just one pen.
+  for (const pen of ['outer', 'inner']) {
+    const width = result[pen + 'Width']
+    if (width <= 0) result[pen + 'Alpha'] = 0
+    result[pen + 'Width'] = Math.max(inkWidth.min, Math.min(inkWidth.max, width))
   }
   if (![0, 1, 2, 3, 4].includes(result.lineStyle) || result.cleanStrength < 0 || result.cleanStrength > 1)
     throw Error('선 스타일 정보 오류')

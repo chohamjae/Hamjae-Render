@@ -1,5 +1,7 @@
 import edgeVS from './shaders/edge.vert.glsl'
 import edgeFS from './shaders/edge.frag.glsl'
+import strokeVS from './shaders/stroke.vert.glsl'
+import strokeFS from './shaders/stroke.frag.glsl'
 import { createContext, detectCapabilities, compileProgram } from '../../src/rendering/gl.js'
 import { planStudioTargets } from '../../src/rendering/renderTargetPlan.js'
 import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
@@ -146,7 +148,8 @@ function batches(gl, scene) {
     groups = new Map(),
     geometry = new Map(),
     edges = new Map(),
-    lines = []
+    lines = [],
+    axes = []
   function buffer(type, data) {
     const b = gl.createBuffer()
     buffers.push(b)
@@ -185,6 +188,7 @@ function batches(gl, scene) {
       if (o.billboard) group.dynamic = true
     }
     for (const p of o.parts) {
+      if (p.axis !== undefined) axes.push({ o, p })
       const { geo, mat } = p
       if (!textures.has(mat.image)) textures.set(mat.image, picture(gl, mat.image, mat.flip))
       const key = [geo.id, p.start || 0, p.count || 0, mat.image ? mat.id : 0].join('/')
@@ -239,6 +243,17 @@ function batches(gl, scene) {
       if (o.billboard) group.dynamic = true
     }
   }
+  const strokes = { n: 0 }
+  if (axes.length) {
+    strokes.vao = vao()
+    strokes.data = new Float32Array(axes.length * 6)
+    strokes.buffer = buffer(gl.ARRAY_BUFFER, strokes.data.byteLength)
+    for (let i = 0; i < 2; i++) {
+      gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, 12 * i)
+      gl.enableVertexAttribArray(i)
+      gl.vertexAttribDivisor(i, 1)
+    }
+  }
   gl.bindVertexArray(null)
   const temp = new Matrix4()
   const facing = scene.objects
@@ -282,6 +297,21 @@ function batches(gl, scene) {
       gl.bindBuffer(gl.ARRAY_BUFFER, group.instance)
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
     }
+    if (axes.length && !dynamicOnly) {
+      strokes.n = 0
+      for (const { o, p } of axes) {
+        if (!o.visible || !o.ink || p.mat.opacity < 0.999) continue
+        const m = temp.multiplyMatrices(o.matrix, p.local).elements
+        const k = strokes.n++ * 6
+        for (let i = 0; i < 3; i++) {
+          const half = m[p.axis * 4 + i] * 0.5
+          strokes.data[k + i] = m[12 + i] - half
+          strokes.data[k + 3 + i] = m[12 + i] + half
+        }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, strokes.buffer)
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, strokes.data)
+    }
     if (!shadowOnly)
       for (const group of lines) {
         if (dynamicOnly && !group.dynamic) continue
@@ -300,6 +330,7 @@ function batches(gl, scene) {
   return {
     groups,
     lines,
+    strokes,
     update,
     billboards: facing.length > 0,
     dispose() {
@@ -366,6 +397,7 @@ export class Renderer {
     }
     g.bindVertexArray(null)
     this.edge = shader(g, edgeVS, edgeFS)
+    this.stroke = shader(g, strokeVS, strokeFS)
     const header =
       '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n'
     this.warp = shader(g, screen, header + lensShader + reproject)
@@ -503,6 +535,7 @@ export class Renderer {
     edgeTarget.bind()
     if (tile) gl.viewport(...tile)
     gl.clear(gl.COLOR_BUFFER_BIT)
+    this.strokeKey = null
     if (rawEdges) {
       this.edge({
         vp: matrix,
@@ -522,6 +555,30 @@ export class Renderer {
       }
       gl.bindVertexArray(null)
     }
+  }
+  // Resolve the centre axes directly in output space. Even an empty cubemap
+  // texel can lie on a visible cable. Preserve the red source-edge channel.
+  drawStrokes(camera, matrix, lens, arc, width) {
+    const gl = this.gl, strokes = this.batch.strokes
+    if (!strokes.n || this.strokeKey === width) return
+    this.edgeMap.bind()
+    this.stroke({
+      vp: matrix, cameraView: camera.matrixWorldInverse, lens, arc,
+      size: [this.g.w, this.g.h], depth: this.g.depth,
+      nearZ: camera.near, farZ: camera.far, halfWidth: width * 0.5,
+    })
+    gl.colorMask(false, true, false, false)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.enable(gl.BLEND)
+    gl.blendEquation(gl.MAX)
+    gl.bindVertexArray(strokes.vao)
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, lens ? 24 : 6, strokes.n)
+    gl.bindVertexArray(null)
+    gl.blendEquation(gl.FUNC_ADD)
+    gl.disable(gl.BLEND)
+    gl.colorMask(true, true, true, true)
+    this.calls++
+    this.strokeKey = width
   }
   freeAtlas() {
     this.atlas?.dispose()
@@ -626,6 +683,7 @@ export class Renderer {
     if (((moved && !upload) || (refreshShadow && s.cast)) && this.batch.billboards)
       this.batch.update(camera, true)
     if (moved) {
+      this.strokeKey = null
       if (lens) this.drawLens(camera, c, w, h, lens, arc, rawEdges)
       else {
         this.freeAtlas()
@@ -640,10 +698,13 @@ export class Renderer {
       this.drawEdges(this.g, this.edgeMap, matrix, true)
       this.haveEdges = true
     }
+    const hasStrokes = this.batch.strokes.n > 0 && s.lineStyle !== 4
+    if (hasStrokes) this.drawStrokes(camera, matrix, lens, arc, s.outerWidth * this.ss)
     const [albedo, normals, ids, emit] = this.g.tex
     const p = new Vector4(sun.x, sun.y, sun.z, 0).applyMatrix4(matrix)
     const u = (this.u = {
       ...s,
+      hasStrokes,
       rawEdges,
       ss: this.ss,
       dotSpacing: s.dotSpacing * this.ss,

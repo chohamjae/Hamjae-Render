@@ -565,10 +565,15 @@ function orbit(c, distance = c.dist) {
   })
 }
 canvas.oncontextmenu = (e) => e.preventDefault()
+canvas.onauxclick = (e) => {
+  if (e.button === 1) e.preventDefault()
+}
 canvas.onpointerdown = (e) => {
-  if (busy) return
+  // Stop Chromium's middle-button autoscroll before it takes the drag.
+  if (e.button === 1) e.preventDefault()
+  if (busy || !e.isPrimary || e.button > 2) return
   const c = state.cam,
-    pan = e.button !== 0 || e.shiftKey
+    pan = e.pointerType === 'mouse' ? e.button !== 1 : e.button !== 0 || e.shiftKey
   let moved = false
   drag(
     e,
@@ -577,6 +582,8 @@ canvas.onpointerdown = (e) => {
       if (!moved) {
         remember()
         moved = true
+        dx = tx
+        dy = ty
       }
       if (pan) {
         const scale =
@@ -597,7 +604,7 @@ canvas.onpointerdown = (e) => {
         clearTimeout(settleTimer)
         settleTimer = setTimeout(settle, 120)
       }
-      if (!moved && !pan) selectItem(x, y)
+      if (!moved && e.button === 0 && !e.shiftKey) selectItem(x, y)
     },
   )
 }
@@ -887,10 +894,10 @@ function bind() {
     shortcuts: () =>
       info(
         '조작 방법',
-        `왼쪽 드래그      중심을 기준으로 회전
-오른쪽 드래그   카메라 평행 이동
-휠                   확대 / 축소
-클릭                면과 재질 선택
+        `왼쪽 드래그      카메라 평행 이동 (오른쪽 드래그도 가능)
+휠 누르고 드래그   중심을 기준으로 회전
+휠 굴리기          확대 / 축소
+왼쪽 클릭          면과 재질 선택
 W A S D           앞 / 왼쪽 / 뒤 / 오른쪽
 Q E                  아래 / 위
 Home              구도 초기화
