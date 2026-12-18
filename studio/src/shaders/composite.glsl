@@ -2,7 +2,7 @@ uniform vec3 sunColor, sky, horizon, fogColor, tint, ink, fineInk, ambientColor;
 uniform float power, ambient, bounce, darkness, haze, mist, fogStart, glowPower, bloom, flare, steps;
 uniform float outerWidth, innerWidth, outerAlpha, innerAlpha;
 uniform float ev, contrast, saturation, brightness, gamma, temperature, tone, dotSpacing;
-uniform bool paper, transparent, solid, compare, monochrome;
+uniform bool paper, transparent, solid, compare, monochrome, hasStrokes;
 uniform int view, lampCount, lineStyle, ss;
 uniform vec4 layer[16],lampPos[8],lampRgb[8],lampAxis[8];
 uniform vec2 sunUV;
@@ -28,8 +28,9 @@ vec4 over(vec4 b,vec4 a,int mode){
 }
 vec2 lines(vec2 seed){
   if(lineStyle==4)return vec2(0.);
-  vec2 w=vec2(outerWidth,lineStyle==3?0.:innerWidth)*float(ss);
-  vec2 edge=seed*min(w,vec2(1.));
+  vec2 w=max(vec2(outerWidth,innerWidth),vec2(1.))*float(ss);
+  if(lineStyle==3)w.y=0.;
+  vec2 edge=lineStyle==3?vec2(seed.x,0.):seed;
   for(int i=1;i<=7;i++){
     if(max(w.x,w.y)<=float(2*i-1))break;
     for(int j=-i;j<=i;j++){
@@ -39,6 +40,7 @@ vec2 lines(vec2 seed){
       edge=max(edge,max(a,b)*clamp(w*.5+.5-length(d),0.,1.));
     }
   }
+  if(hasStrokes)edge.x=max(edge.x,texture(sourceInk,uv).g);
   return edge;
 }
 vec3 grade(vec3 c){

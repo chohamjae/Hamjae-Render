@@ -109,7 +109,16 @@ export function demo(index = 0) {
     group = (name, ink = true) => (object = scene.object(name, new Matrix4(), { ink }))
   function piece(geo, m, x, y, z, w, h, d, rz = 0, rx = 0, ry = 0) {
     const q = new Quaternion().setFromEuler(new Euler(rx, ry, rz, 'YXZ'))
-    object.parts.push({ geo, mat: m, local: new Matrix4().compose(V(x, y, z), q, V(w, h, d)) })
+    const part = { geo, mat: m, local: new Matrix4().compose(V(x, y, z), q, V(w, h, d)) }
+    // Only solid rods and narrow rails have a known, unobstructed centre axis.
+    // Do not infer one from the bounds of an arbitrary imported mesh.
+    if (geo === pole && h > 8 * w) part.axis = 1
+    if (geo === box) {
+      const dims = [w, h, d]
+      const [lo, mid, hi] = [...dims].sort((a, b) => a - b)
+      if (hi > 8 * mid && lo > 0.5 * mid) part.axis = dims.indexOf(hi)
+    }
+    object.parts.push(part)
   }
   const b = (...p) => piece(box, ...p),
     tube = (...p) => piece(pole, ...p)
@@ -117,6 +126,7 @@ export function demo(index = 0) {
     const delta = c.clone().sub(a)
     object.parts.push({
       geo: pole,
+      axis: 1,
       mat: m,
       local: new Matrix4().compose(
         a.clone().lerp(c, 0.5),
