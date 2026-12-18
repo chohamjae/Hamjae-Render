@@ -1,0 +1,3089 @@
+[
+{
+"file": "SU_File.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 32,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 22
+}
+},
+{
+"file": "Untitled.skp",
+"precheck": {
+"placements": 46,
+"meshPlacements": 43,
+"placedFaces": 1588,
+"cycle": false,
+"parseMs": 242,
+"budgetMs": 0.24
+},
+"scene": {
+"nodes": 46,
+"meshNodes": 43,
+"sceneMs": 349
+}
+},
+{
+"file": "annotation_colors_2018.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "annotation_colors_2027.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.22
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 21
+}
+},
+{
+"file": "annotation_layers_legacy.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "annotation_layers_vff.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "arcs_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "arcs_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 21
+}
+},
+{
+"file": "arcs_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 17,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "capilla_quiroz_v17.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 4,
+"placedFaces": 192,
+"cycle": false,
+"parseMs": 26,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 4,
+"sceneMs": 34
+}
+},
+{
+"file": "classic_face_text_anchors_2017.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 4,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 4,
+"sceneMs": 14
+}
+},
+{
+"file": "classic_narrow_scan_pages_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "classic_scenes_2018.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 72,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 52
+}
+},
+{
+"file": "classic_text_anchors_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "color_by_tag_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 8,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "color_by_tag_2019.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "color_by_tag_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "color_by_tag_2020_off.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "color_by_tag_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "color_by_tag_2021_off.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "color_by_tag_2021_style.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 14
+}
+},
+{
+"file": "color_by_tag_v4.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 7,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "color_by_tag_v5.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 7,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "color_by_tag_v6.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "face_colors_2016.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "face_colors_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "face_colors_2018.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "face_colors_2019.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "face_colors_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 8,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "face_colors_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "face_colors_v4.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 5,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 8
+}
+},
+{
+"file": "face_colors_v5.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 7,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "face_colors_v6.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 8,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "gondola_v20.skp",
+"precheck": {
+"placements": 98,
+"meshPlacements": 81,
+"placedFaces": 39352,
+"cycle": false,
+"parseMs": 141,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 98,
+"meshNodes": 81,
+"sceneMs": 177
+}
+},
+{
+"file": "instance_scale_term_2021.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 12,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 19
+}
+},
+{
+"file": "instance_scale_term_v6.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 12,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 11
+}
+},
+{
+"file": "instance_textured_paint_2020.skp",
+"precheck": {
+"placements": 7,
+"meshPlacements": 6,
+"placedFaces": 9,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 7,
+"meshNodes": 6,
+"sceneMs": 16
+}
+},
+{
+"file": "instance_textured_paint_2021.skp",
+"precheck": {
+"placements": 7,
+"meshPlacements": 6,
+"placedFaces": 9,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 7,
+"meshNodes": 6,
+"sceneMs": 26
+}
+},
+{
+"file": "instanced_hidden_classic.skp",
+"precheck": {
+"placements": 8,
+"meshPlacements": 7,
+"placedFaces": 7,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.22
+},
+"scene": {
+"nodes": 8,
+"meshNodes": 7,
+"sceneMs": 20
+}
+},
+{
+"file": "instanced_hidden_vff.skp",
+"precheck": {
+"placements": 8,
+"meshPlacements": 7,
+"placedFaces": 7,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.24
+},
+"scene": {
+"nodes": 8,
+"meshNodes": 7,
+"sceneMs": 18
+}
+},
+{
+"file": "legacy_annotations.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "legacy_dimension_inline_vertex.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 9
+}
+},
+{
+"file": "legacy_empty_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 11
+}
+},
+{
+"file": "legacy_text_arrows_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 21
+}
+},
+{
+"file": "legacy_textured_colorize_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 15
+}
+},
+{
+"file": "legacy_v2014_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 19
+}
+},
+{
+"file": "legacy_v2019_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.21
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 23
+}
+},
+{
+"file": "legacy_v2020_textured.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 14
+}
+},
+{
+"file": "legacy_v3_curves_and_text.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 14
+}
+},
+{
+"file": "legacy_v3_def_thumbnail.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 7,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 11
+}
+},
+{
+"file": "legacy_v3_no_materials.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 5,
+"budgetMs": 1.25
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 9
+}
+},
+{
+"file": "legacy_v3_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 14
+}
+},
+{
+"file": "legacy_v3_textured.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 7,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "legacy_v4_def_thumbnail.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 7,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 12
+}
+},
+{
+"file": "legacy_v4_image.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 14
+}
+},
+{
+"file": "legacy_v4_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 13
+}
+},
+{
+"file": "legacy_v4_textured.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.17
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "legacy_v5_def_thumbnail.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 7,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 11
+}
+},
+{
+"file": "legacy_v5_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 14
+}
+},
+{
+"file": "legacy_v5_textured.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.19
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "legacy_v6_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 20
+}
+},
+{
+"file": "legacy_v7_synthetic.skp",
+"precheck": {
+"placements": 13,
+"meshPlacements": 13,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 18,
+"budgetMs": 0.17
+},
+"scene": {
+"nodes": 13,
+"meshNodes": 13,
+"sceneMs": 19
+}
+},
+{
+"file": "legacy_v8_image.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 16
+}
+},
+{
+"file": "nesting_2013.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 19
+}
+},
+{
+"file": "nesting_2017.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 18,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 16
+}
+},
+{
+"file": "nesting_2020.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.17
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 22
+}
+},
+{
+"file": "nesting_2021.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 17,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 19
+}
+},
+{
+"file": "nesting_v6.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 21
+}
+},
+{
+"file": "openskptestcube_1_2020.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 24,
+"cycle": false,
+"parseMs": 25,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 30
+}
+},
+{
+"file": "openskptestcube_1_2023.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 24,
+"cycle": false,
+"parseMs": 17,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 22
+}
+},
+{
+"file": "scene_without_camera_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 18,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 23
+}
+},
+{
+"file": "sdk_colorized_textures_2018.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 27
+}
+},
+{
+"file": "sdk_colorized_textures_2021.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 22,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 27
+}
+},
+{
+"file": "sdk_saved_2019.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "sdk_saved_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "sdk_saved_layer_named_material_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 17,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 17
+}
+},
+{
+"file": "sdk_saved_leaderless_text_edges_2020.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 18,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 22
+}
+},
+{
+"file": "sdk_saved_sections_2019.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "sdk_saved_sections_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "sdk_saved_tag_line_styles_2019.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 21
+}
+},
+{
+"file": "sdk_saved_tag_line_styles_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 22,
+"budgetMs": 0.2
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 19
+}
+},
+{
+"file": "sdk_saved_tag_line_styles_2025.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 8,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 23
+}
+},
+{
+"file": "sdk_saved_tag_line_styles_materials_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "sdk_scene_hidden_back_uv_2017.skp",
+"precheck": {
+"placements": 9,
+"meshPlacements": 8,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.23
+},
+"scene": {
+"nodes": 9,
+"meshNodes": 8,
+"sceneMs": 22
+}
+},
+{
+"file": "sdk_scene_hidden_back_uv_2020.skp",
+"precheck": {
+"placements": 9,
+"meshPlacements": 8,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 9,
+"meshNodes": 8,
+"sceneMs": 16
+}
+},
+{
+"file": "sdk_scene_hidden_back_uv_2021.skp",
+"precheck": {
+"placements": 9,
+"meshPlacements": 8,
+"placedFaces": 13,
+"cycle": false,
+"parseMs": 26,
+"budgetMs": 0.31
+},
+"scene": {
+"nodes": 9,
+"meshNodes": 8,
+"sceneMs": 32
+}
+},
+{
+"file": "sdk_scene_instance_paint_2017.skp",
+"precheck": {
+"placements": 6,
+"meshPlacements": 5,
+"placedFaces": 10,
+"cycle": false,
+"parseMs": 17,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 6,
+"meshNodes": 5,
+"sceneMs": 21
+}
+},
+{
+"file": "sdk_scene_instance_paint_2020.skp",
+"precheck": {
+"placements": 6,
+"meshPlacements": 5,
+"placedFaces": 10,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.18
+},
+"scene": {
+"nodes": 6,
+"meshNodes": 5,
+"sceneMs": 20
+}
+},
+{
+"file": "sdk_scene_instance_paint_2021.skp",
+"precheck": {
+"placements": 6,
+"meshPlacements": 5,
+"placedFaces": 10,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.2
+},
+"scene": {
+"nodes": 6,
+"meshNodes": 5,
+"sceneMs": 18
+}
+},
+{
+"file": "sdk_text_leaders_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "sdk_text_leaders_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 19
+}
+},
+{
+"file": "single_material_v17.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 7,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 9
+}
+},
+{
+"file": "style_transparency_off_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 17,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "style_transparency_off_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.2
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "style_transparency_off_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 20
+}
+},
+{
+"file": "style_transparency_on_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "style_transparency_on_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "style_transparency_on_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "text_labels_2018.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "text_labels_2027.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "texture_bmp_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "texture_gif_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "texture_tga_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "texture_tiff_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 8,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 10
+}
+},
+{
+"file": "texture_tiff_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 14
+}
+},
+{
+"file": "texture_tiff_and_png_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "vff_doubling_chain.skp",
+"precheck": {
+"placements": 8388606,
+"meshPlacements": 4194304,
+"placedFaces": 4194304,
+"cycle": false,
+"parseMs": 18,
+"budgetMs": 0.11
+},
+"scene": {
+"status": "budget_exceeded",
+"exit": 134
+}
+},
+{
+"file": "vff_dynamic_properties_2021.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 14
+}
+},
+{
+"file": "vff_face_text_anchors_2025.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 4,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 4,
+"sceneMs": 23
+}
+},
+{
+"file": "writer_colorized_avgcolor_2021.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 8,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 20
+}
+},
+{
+"file": "writer_pbr_shared_image_2025.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "zero_material_custom_layer_v18.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 19
+}
+},
+{
+"file": "cpp/behavior_mask_2017.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 0,
+"sceneMs": 11
+}
+},
+{
+"file": "cpp/behavior_mask_2021.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 0,
+"sceneMs": 13
+}
+},
+{
+"file": "cpp/coedge_orientation_regression.skp",
+"precheck": {
+"placements": 372,
+"meshPlacements": 274,
+"placedFaces": 127444,
+"cycle": false,
+"parseMs": 2156,
+"budgetMs": 0.38
+},
+"scene": {
+"nodes": 372,
+"meshNodes": 274,
+"sceneMs": 3027
+}
+},
+{
+"file": "cpp/colorized_and_plain_texture.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "cpp/garden_studio_su2017.skp",
+"precheck": {
+"placements": 99,
+"meshPlacements": 99,
+"placedFaces": 1296,
+"cycle": false,
+"parseMs": 30,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 99,
+"meshNodes": 99,
+"sceneMs": 48
+}
+},
+{
+"file": "cpp/root_behavior_mask_2013.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 0,
+"sceneMs": 13
+}
+},
+{
+"file": "cpp/root_behavior_mask_2017.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 0,
+"sceneMs": 11
+}
+},
+{
+"file": "cpp/root_behavior_mask_2021.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 0,
+"sceneMs": 20
+}
+},
+{
+"file": "cpp/scene_capture_flags_2015.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 15
+}
+},
+{
+"file": "cpp/scene_capture_flags_2016.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 16
+}
+},
+{
+"file": "cpp/scene_capture_flags_2017.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.15
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 23
+}
+},
+{
+"file": "cpp/scene_capture_flags_2018.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 24
+}
+},
+{
+"file": "cpp/scene_capture_flags_2019.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.23
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 23
+}
+},
+{
+"file": "cpp/scene_capture_flags_2020.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 22
+}
+},
+{
+"file": "cpp/scene_hidden_entities_2017.skp",
+"precheck": {
+"placements": 4,
+"meshPlacements": 5,
+"placedFaces": 30,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.2
+},
+"scene": {
+"nodes": 4,
+"meshNodes": 5,
+"sceneMs": 25
+}
+},
+{
+"file": "cpp/scene_hidden_entities_2019.skp",
+"precheck": {
+"placements": 4,
+"meshPlacements": 5,
+"placedFaces": 30,
+"cycle": false,
+"parseMs": 23,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 4,
+"meshNodes": 5,
+"sceneMs": 27
+}
+},
+{
+"file": "cpp/scene_hidden_entities_2020.skp",
+"precheck": {
+"placements": 4,
+"meshPlacements": 5,
+"placedFaces": 30,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.18
+},
+"scene": {
+"nodes": 4,
+"meshNodes": 5,
+"sceneMs": 25
+}
+},
+{
+"file": "cpp/scene_hidden_entities_2024.skp",
+"precheck": {
+"placements": 4,
+"meshPlacements": 5,
+"placedFaces": 30,
+"cycle": false,
+"parseMs": 24,
+"budgetMs": 0.17
+},
+"scene": {
+"nodes": 4,
+"meshNodes": 5,
+"sceneMs": 29
+}
+},
+{
+"file": "cpp/sdk_saved_tag_line_styles_over32k_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 277,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 257
+}
+},
+{
+"file": "cpp/sdk_saved_textured_tag_line_styles_2019.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "cpp/sdk_saved_textured_tag_line_styles_2020.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.18
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "cpp/style_watermark.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 32,
+"cycle": false,
+"parseMs": 32,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 34
+}
+},
+{
+"file": "dart/arc.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.2
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 12
+}
+},
+{
+"file": "dart/attributes.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.17
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "dart/auto_triangulate.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "dart/circle.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "dart/holes.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "dart/materials_and_layers.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "dart/multi_face_shared_edge.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 10
+}
+},
+{
+"file": "dart/polyline.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.07
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 8
+}
+},
+{
+"file": "dart/single_face.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 10
+}
+},
+{
+"file": "dart/slot_boundary.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 3200,
+"cycle": false,
+"parseMs": 135,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 166
+}
+},
+{
+"file": "python/attribute_bool_time_2025.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 18
+}
+},
+{
+"file": "python/attribute_string_whitespace_2017.skp",
+"precheck": {
+"placements": 5,
+"meshPlacements": 5,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 5,
+"meshNodes": 5,
+"sceneMs": 15
+}
+},
+{
+"file": "python/attribute_string_whitespace_2021.skp",
+"precheck": {
+"placements": 5,
+"meshPlacements": 5,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 5,
+"meshNodes": 5,
+"sceneMs": 16
+}
+},
+{
+"file": "python/attribute_string_whitespace_raw_vff.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "python/definition_attribute_dictionaries_2026.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 14
+}
+},
+{
+"file": "python/face_attribute_dictionaries_vff.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 17
+}
+},
+{
+"file": "python/legacy_attribute_dictionaries_2017.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 56,
+"budgetMs": 0.14
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 56
+}
+},
+{
+"file": "python/legacy_attribute_dictionaries_2018.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 61,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 56
+}
+},
+{
+"file": "python/material_color_alpha_without_opacity_flag.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 4,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.21
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "python/provenance_classifications_2017.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 10
+}
+},
+{
+"file": "python/provenance_classifications_style_2021.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 18
+}
+},
+{
+"file": "python/provenance_traces_2017.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 14
+}
+},
+{
+"file": "python/provenance_traces_2021.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 2,
+"sceneMs": 16
+}
+},
+{
+"file": "python/genuine_annotations_2025.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 25
+}
+},
+{
+"file": "python/genuine_count_0.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 11
+}
+},
+{
+"file": "python/genuine_count_2.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 22
+}
+},
+{
+"file": "python/genuine_count_4.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 4,
+"cycle": false,
+"parseMs": 18,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 22
+}
+},
+{
+"file": "python/genuine_count_6.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 6,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 20
+}
+},
+{
+"file": "python/genuine_count_8.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 8,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 22
+}
+},
+{
+"file": "python/genuine_scenes_2025.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 12,
+"cycle": false,
+"parseMs": 20,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 21
+}
+},
+{
+"file": "python/material_folder_names_2025.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 20,
+"cycle": false,
+"parseMs": 30,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 28
+}
+},
+{
+"file": "python/written_spike.skp",
+"precheck": {
+"placements": 2,
+"meshPlacements": 3,
+"placedFaces": 18,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 2,
+"meshNodes": 3,
+"sceneMs": 17
+}
+},
+{
+"file": "rust/annotations.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 19
+}
+},
+{
+"file": "rust/arc.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.2
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 15
+}
+},
+{
+"file": "rust/attributes.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.16
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 15
+}
+},
+{
+"file": "rust/auto_triangulate.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 12,
+"budgetMs": 0.21
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 17
+}
+},
+{
+"file": "rust/circle.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 19
+}
+},
+{
+"file": "rust/components.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 4,
+"placedFaces": 7,
+"cycle": false,
+"parseMs": 13,
+"budgetMs": 0.1
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 4,
+"sceneMs": 14
+}
+},
+{
+"file": "rust/dimension_vectors.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 19
+}
+},
+{
+"file": "rust/document_options.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 15,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 14
+}
+},
+{
+"file": "rust/edge_flags.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 4,
+"cycle": false,
+"parseMs": 16,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 16
+}
+},
+{
+"file": "rust/group_in_definition_flag.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 19,
+"budgetMs": 0.19
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 13
+}
+},
+{
+"file": "rust/groups.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 13
+}
+},
+{
+"file": "rust/groups_only.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "rust/guide_options.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.13
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 13
+}
+},
+{
+"file": "rust/holes.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "rust/image.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 2,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 2,
+"sceneMs": 12
+}
+},
+{
+"file": "rust/image_jpeg_with_material.skp",
+"precheck": {
+"placements": 1,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 1,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "rust/large_triangulate.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 4,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "rust/layers_extra.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "rust/many_slots_materials.skp",
+"precheck": {
+"placements": 5,
+"meshPlacements": 5,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 5,
+"meshNodes": 5,
+"sceneMs": 14
+}
+},
+{
+"file": "rust/materials_and_layers.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 9,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "rust/multi_face_shared_edge.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 2,
+"cycle": false,
+"parseMs": 11,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 12
+}
+},
+{
+"file": "rust/nested.skp",
+"precheck": {
+"placements": 3,
+"meshPlacements": 3,
+"placedFaces": 4,
+"cycle": false,
+"parseMs": 14,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 3,
+"meshNodes": 3,
+"sceneMs": 17
+}
+},
+{
+"file": "rust/polyline.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 0,
+"placedFaces": 0,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.11
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 0,
+"sceneMs": 10
+}
+},
+{
+"file": "rust/single_face.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 1,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.12
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+},
+{
+"file": "rust/slot_boundary.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 3200,
+"cycle": false,
+"parseMs": 147,
+"budgetMs": 0.17
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 191
+}
+},
+{
+"file": "rust/textures.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 3,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.08
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 11
+}
+},
+{
+"file": "rust/uv_positioning.skp",
+"precheck": {
+"placements": 0,
+"meshPlacements": 1,
+"placedFaces": 5,
+"cycle": false,
+"parseMs": 10,
+"budgetMs": 0.09
+},
+"scene": {
+"nodes": 0,
+"meshNodes": 1,
+"sceneMs": 13
+}
+}
+]

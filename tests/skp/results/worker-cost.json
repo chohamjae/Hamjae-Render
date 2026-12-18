@@ -1,0 +1,1116 @@
+[
+ {
+  "file": "capilla_quiroz_v17.skp",
+  "bytes": 217563,
+  "order": "current",
+  "meshResources": 3,
+  "uniqueTriangles": 905,
+  "placements": 4,
+  "meshMB": 0,
+  "edgeKB": 11,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.4,
+    "peakRssMB": 47.3
+   },
+   {
+    "label": "instanced",
+    "ms": 34,
+    "heapMB": 6.5,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 56.5
+   },
+   {
+    "label": "parse",
+    "ms": 23,
+    "heapMB": 6.9,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 61.3
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 6.9,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 61.3
+   }
+  ],
+  "peakRssMB": 61.3
+ },
+ {
+  "file": "capilla_quiroz_v17.skp",
+  "bytes": 217563,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 3,
+  "uniqueTriangles": 905,
+  "placements": 4,
+  "meshMB": 0,
+  "edgeKB": 11,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 0,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.4,
+    "peakRssMB": 47.3
+   },
+   {
+    "label": "parse",
+    "ms": 25,
+    "heapMB": 6.6,
+    "arrayBuffersMB": 0.4,
+    "peakRssMB": 55.7
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 6.6,
+    "arrayBuffersMB": 0.4,
+    "peakRssMB": 55.7
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 35,
+    "heapMB": 6.7,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 61.4
+   }
+  ],
+  "peakRssMB": 61.4
+ },
+ {
+  "file": "garden_studio_su2017.skp",
+  "bytes": 781393,
+  "order": "current",
+  "meshResources": 13,
+  "uniqueTriangles": 616,
+  "placements": 99,
+  "meshMB": 0,
+  "edgeKB": 13,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 86,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 48.7
+   },
+   {
+    "label": "instanced",
+    "ms": 36,
+    "heapMB": 7,
+    "arrayBuffersMB": 1.2,
+    "peakRssMB": 57.1
+   },
+   {
+    "label": "parse",
+    "ms": 17,
+    "heapMB": 7.7,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 61.2
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 7.2,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 61.2
+   }
+  ],
+  "peakRssMB": 61.2
+ },
+ {
+  "file": "garden_studio_su2017.skp",
+  "bytes": 781393,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 13,
+  "uniqueTriangles": 616,
+  "placements": 99,
+  "meshMB": 0,
+  "edgeKB": 13,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 48.6
+   },
+   {
+    "label": "parse",
+    "ms": 27,
+    "heapMB": 6.8,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 56.3
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 6.8,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 56.3
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 36,
+    "heapMB": 7.6,
+    "arrayBuffersMB": 1.2,
+    "peakRssMB": 62.4
+   }
+  ],
+  "peakRssMB": 62.4
+ },
+ {
+  "file": "classic_scenes_2018.skp",
+  "bytes": 261665,
+  "order": "current",
+  "meshResources": 1,
+  "uniqueTriangles": 24,
+  "placements": 1,
+  "meshMB": 0,
+  "edgeKB": 0,
+  "unreadRootEntities": 65,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 47.6
+   },
+   {
+    "label": "instanced",
+    "ms": 48,
+    "heapMB": 6.3,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 64.3
+   },
+   {
+    "label": "parse",
+    "ms": 31,
+    "heapMB": 7.9,
+    "arrayBuffersMB": 0.7,
+    "peakRssMB": 73.7
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 7.9,
+    "arrayBuffersMB": 0.7,
+    "peakRssMB": 73.7
+   }
+  ],
+  "peakRssMB": 77.5
+ },
+ {
+  "file": "classic_scenes_2018.skp",
+  "bytes": 261665,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 1,
+  "uniqueTriangles": 24,
+  "placements": 1,
+  "meshMB": 0,
+  "edgeKB": 0,
+  "unreadRootEntities": 65,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 0,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 47.6
+   },
+   {
+    "label": "parse",
+    "ms": 55,
+    "heapMB": 7.7,
+    "arrayBuffersMB": 0.7,
+    "peakRssMB": 65
+   },
+   {
+    "label": "edges",
+    "ms": 1,
+    "heapMB": 7.8,
+    "arrayBuffersMB": 0.7,
+    "peakRssMB": 65
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 56,
+    "heapMB": 7.6,
+    "arrayBuffersMB": 0.5,
+    "peakRssMB": 76.7
+   }
+  ],
+  "peakRssMB": 76.7
+ },
+ {
+  "file": "gondola_v20.skp",
+  "bytes": 773396,
+  "order": "current",
+  "meshResources": 12,
+  "uniqueTriangles": 3663,
+  "placements": 81,
+  "meshMB": 0.3,
+  "edgeKB": 40,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 48.8
+   },
+   {
+    "label": "instanced",
+    "ms": 208,
+    "heapMB": 9.3,
+    "arrayBuffersMB": 2,
+    "peakRssMB": 105.2
+   },
+   {
+    "label": "parse",
+    "ms": 129,
+    "heapMB": 10.8,
+    "arrayBuffersMB": 1.3,
+    "peakRssMB": 110.4
+   },
+   {
+    "label": "edges",
+    "ms": 2,
+    "heapMB": 10.5,
+    "arrayBuffersMB": 1.2,
+    "peakRssMB": 110.4
+   }
+  ],
+  "peakRssMB": 110.4
+ },
+ {
+  "file": "gondola_v20.skp",
+  "bytes": 773396,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 12,
+  "uniqueTriangles": 3663,
+  "placements": 81,
+  "meshMB": 0.3,
+  "edgeKB": 40,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 48.5
+   },
+   {
+    "label": "parse",
+    "ms": 195,
+    "heapMB": 9.9,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 89.7
+   },
+   {
+    "label": "edges",
+    "ms": 3,
+    "heapMB": 10,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 89.7
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 209,
+    "heapMB": 13.2,
+    "arrayBuffersMB": 2.1,
+    "peakRssMB": 113.5
+   }
+  ],
+  "peakRssMB": 113.5
+ },
+ {
+  "file": "Untitled.skp",
+  "bytes": 415694,
+  "order": "current",
+  "meshResources": 43,
+  "uniqueTriangles": 37272,
+  "placements": 43,
+  "meshMB": 1.3,
+  "edgeKB": 299,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 47.5
+   },
+   {
+    "label": "instanced",
+    "ms": 326,
+    "heapMB": 10.5,
+    "arrayBuffersMB": 4.9,
+    "peakRssMB": 123.4
+   },
+   {
+    "label": "parse",
+    "ms": 221,
+    "heapMB": 12.6,
+    "arrayBuffersMB": 2.1,
+    "peakRssMB": 136.3
+   },
+   {
+    "label": "edges",
+    "ms": 5,
+    "heapMB": 12.6,
+    "arrayBuffersMB": 2.3,
+    "peakRssMB": 136.3
+   }
+  ],
+  "peakRssMB": 136.3
+ },
+ {
+  "file": "Untitled.skp",
+  "bytes": 415694,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 43,
+  "uniqueTriangles": 37272,
+  "placements": 43,
+  "meshMB": 1.3,
+  "edgeKB": 299,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 0,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 47.5
+   },
+   {
+    "label": "parse",
+    "ms": 310,
+    "heapMB": 11.6,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 129.9
+   },
+   {
+    "label": "edges",
+    "ms": 8,
+    "heapMB": 11.6,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 129.9
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 408,
+    "heapMB": 15.7,
+    "arrayBuffersMB": 5.2,
+    "peakRssMB": 146.5
+   }
+  ],
+  "peakRssMB": 146.5
+ },
+ {
+  "file": "sdk_saved_tag_line_styles_over32k_2020.skp",
+  "bytes": 887169,
+  "order": "current",
+  "meshResources": 1,
+  "uniqueTriangles": 20,
+  "placements": 1,
+  "meshMB": 0,
+  "edgeKB": 0,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 2,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 49.1
+   },
+   {
+    "label": "instanced",
+    "ms": 192,
+    "heapMB": 6.3,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 118.6
+   },
+   {
+    "label": "parse",
+    "ms": 244,
+    "heapMB": 14.4,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 134.9
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 14.4,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 134.9
+   }
+  ],
+  "peakRssMB": 134.9
+ },
+ {
+  "file": "sdk_saved_tag_line_styles_over32k_2020.skp",
+  "bytes": 887169,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 1,
+  "uniqueTriangles": 20,
+  "placements": 1,
+  "meshMB": 0,
+  "edgeKB": 0,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 49.4
+   },
+   {
+    "label": "parse",
+    "ms": 275,
+    "heapMB": 14.3,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 119.1
+   },
+   {
+    "label": "edges",
+    "ms": 0,
+    "heapMB": 14.3,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 119.1
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 228,
+    "heapMB": 6.4,
+    "arrayBuffersMB": 1.1,
+    "peakRssMB": 142.5
+   }
+  ],
+  "peakRssMB": 142.5
+ },
+ {
+  "file": "slot_boundary.skp",
+  "bytes": 813817,
+  "order": "current",
+  "meshResources": 1,
+  "uniqueTriangles": 6400,
+  "placements": 1,
+  "meshMB": 0.7,
+  "edgeKB": 225,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 76,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 49.1
+   },
+   {
+    "label": "instanced",
+    "ms": 228,
+    "heapMB": 6.4,
+    "arrayBuffersMB": 1.7,
+    "peakRssMB": 109
+   },
+   {
+    "label": "parse",
+    "ms": 139,
+    "heapMB": 12.7,
+    "arrayBuffersMB": 2.6,
+    "peakRssMB": 110.3
+   },
+   {
+    "label": "edges",
+    "ms": 9,
+    "heapMB": 11.2,
+    "arrayBuffersMB": 1.9,
+    "peakRssMB": 110.3
+   }
+  ],
+  "peakRssMB": 110.3
+ },
+ {
+  "file": "slot_boundary.skp",
+  "bytes": 813817,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 1,
+  "uniqueTriangles": 6400,
+  "placements": 1,
+  "meshMB": 0.7,
+  "edgeKB": 225,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 48.9
+   },
+   {
+    "label": "parse",
+    "ms": 164,
+    "heapMB": 12.4,
+    "arrayBuffersMB": 1.9,
+    "peakRssMB": 101.3
+   },
+   {
+    "label": "edges",
+    "ms": 9,
+    "heapMB": 10.9,
+    "arrayBuffersMB": 1.2,
+    "peakRssMB": 101.3
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 217,
+    "heapMB": 10,
+    "arrayBuffersMB": 2.8,
+    "peakRssMB": 122.3
+   }
+  ],
+  "peakRssMB": 122.3
+ },
+ {
+  "file": "coedge_orientation_regression.skp",
+  "bytes": 5501514,
+  "order": "current",
+  "meshResources": 104,
+  "uniqueTriangles": 109002,
+  "placements": 274,
+  "meshMB": 8.9,
+  "edgeKB": 664,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 264,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 5.5,
+    "peakRssMB": 57.8
+   },
+   {
+    "label": "instanced",
+    "ms": 2662,
+    "heapMB": 41,
+    "arrayBuffersMB": 35.9,
+    "peakRssMB": 463.7
+   },
+   {
+    "label": "parse",
+    "ms": 1471,
+    "heapMB": 56.1,
+    "arrayBuffersMB": 16.7,
+    "peakRssMB": 473.5
+   },
+   {
+    "label": "edges",
+    "ms": 21,
+    "heapMB": 56.2,
+    "arrayBuffersMB": 17.4,
+    "peakRssMB": 473.5
+   }
+  ],
+  "peakRssMB": 473.5
+ },
+ {
+  "file": "coedge_orientation_regression.skp",
+  "bytes": 5501514,
+  "order": "edgesFirst",
+  "kept": true,
+  "meshResources": 104,
+  "uniqueTriangles": 109002,
+  "placements": 274,
+  "meshMB": 8.9,
+  "edgeKB": 664,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 5,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 5.5,
+    "peakRssMB": 57.7
+   },
+   {
+    "label": "parse",
+    "ms": 1887,
+    "heapMB": 55.4,
+    "arrayBuffersMB": 6.6,
+    "peakRssMB": 383.3
+   },
+   {
+    "label": "edges",
+    "ms": 20,
+    "heapMB": 55.5,
+    "arrayBuffersMB": 7.2,
+    "peakRssMB": 383.3
+   },
+   {
+    "label": "instanced(model released)",
+    "ms": 2756,
+    "heapMB": 56.9,
+    "arrayBuffersMB": 16.2,
+    "peakRssMB": 564.8
+   }
+  ],
+  "peakRssMB": 564.8
+ },
+ {
+  "file": "coedge_orientation_regression.skp",
+  "bytes": 5501514,
+  "order": "precheck",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 274,
+   "placements": 372
+  },
+  "meshResources": 104,
+  "uniqueTriangles": 109002,
+  "placements": 274,
+  "meshMB": 8.9,
+  "edgeKB": 664,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 10,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 5.5,
+    "peakRssMB": 57.1
+   },
+   {
+    "label": "parse",
+    "ms": 1734,
+    "heapMB": 55.4,
+    "arrayBuffersMB": 6.6,
+    "peakRssMB": 372.4
+   },
+   {
+    "label": "precheck",
+    "ms": 1,
+    "heapMB": 55.5,
+    "arrayBuffersMB": 6.6,
+    "peakRssMB": 372.4
+   },
+   {
+    "label": "instanced",
+    "ms": 2663,
+    "heapMB": 57,
+    "arrayBuffersMB": 16.7,
+    "peakRssMB": 564.1
+   },
+   {
+    "label": "edges",
+    "ms": 17,
+    "heapMB": 57,
+    "arrayBuffersMB": 17.4,
+    "peakRssMB": 564.1
+   }
+  ],
+  "peakRssMB": 564.1
+ },
+ {
+  "file": "Untitled.skp",
+  "bytes": 415694,
+  "order": "precheck",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 43,
+   "placements": 46
+  },
+  "meshResources": 43,
+  "uniqueTriangles": 37272,
+  "placements": 43,
+  "meshMB": 1.3,
+  "edgeKB": 299,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 47.8
+   },
+   {
+    "label": "parse",
+    "ms": 265,
+    "heapMB": 11.6,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 130.2
+   },
+   {
+    "label": "precheck",
+    "ms": 0,
+    "heapMB": 11.6,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 130.2
+   },
+   {
+    "label": "instanced",
+    "ms": 308,
+    "heapMB": 12.6,
+    "arrayBuffersMB": 2,
+    "peakRssMB": 145.4
+   },
+   {
+    "label": "edges",
+    "ms": 5,
+    "heapMB": 12.6,
+    "arrayBuffersMB": 2.3,
+    "peakRssMB": 145.4
+   }
+  ],
+  "peakRssMB": 145.4
+ },
+ {
+  "file": "gondola_v20.skp",
+  "bytes": 773396,
+  "order": "precheck",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 81,
+   "placements": 98
+  },
+  "meshResources": 12,
+  "uniqueTriangles": 3663,
+  "placements": 81,
+  "meshMB": 0.3,
+  "edgeKB": 40,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 2,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 48.6
+   },
+   {
+    "label": "parse",
+    "ms": 120,
+    "heapMB": 9.9,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 90
+   },
+   {
+    "label": "precheck",
+    "ms": 0,
+    "heapMB": 10,
+    "arrayBuffersMB": 0.9,
+    "peakRssMB": 90
+   },
+   {
+    "label": "instanced",
+    "ms": 155,
+    "heapMB": 13.5,
+    "arrayBuffersMB": 2,
+    "peakRssMB": 110.8
+   },
+   {
+    "label": "edges",
+    "ms": 2,
+    "heapMB": 13.1,
+    "arrayBuffersMB": 2,
+    "peakRssMB": 110.8
+   }
+  ],
+  "peakRssMB": 110.8
+ },
+ {
+  "file": "slot_boundary.skp",
+  "bytes": 813817,
+  "order": "precheck",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 1,
+   "placements": 0
+  },
+  "meshResources": 1,
+  "uniqueTriangles": 6400,
+  "placements": 1,
+  "meshMB": 0.7,
+  "edgeKB": 225,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 3,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 48.6
+   },
+   {
+    "label": "parse",
+    "ms": 119,
+    "heapMB": 12.5,
+    "arrayBuffersMB": 1.9,
+    "peakRssMB": 102.3
+   },
+   {
+    "label": "precheck",
+    "ms": 0,
+    "heapMB": 12.5,
+    "arrayBuffersMB": 1.9,
+    "peakRssMB": 102.3
+   },
+   {
+    "label": "instanced",
+    "ms": 152,
+    "heapMB": 14.7,
+    "arrayBuffersMB": 2.6,
+    "peakRssMB": 122.4
+   },
+   {
+    "label": "edges",
+    "ms": 6,
+    "heapMB": 14.7,
+    "arrayBuffersMB": 2.8,
+    "peakRssMB": 122.4
+   }
+  ],
+  "peakRssMB": 122.4
+ },
+ {
+  "file": "vff_doubling_chain.skp",
+  "bytes": 7388,
+  "order": "precheck",
+  "precheck": {
+   "ok": false,
+   "meshPlacements": 4194304,
+   "placements": 8388606
+  },
+  "error": "precheck: 물체가 65,535개를 초과합니다.",
+  "stages": [
+   {
+    "label": "read",
+    "ms": 0,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.2,
+    "peakRssMB": 47.7
+   },
+   {
+    "label": "parse",
+    "ms": 14,
+    "heapMB": 6.2,
+    "arrayBuffersMB": 0.2,
+    "peakRssMB": 52.4
+   },
+   {
+    "label": "precheck",
+    "ms": 0,
+    "heapMB": 6.2,
+    "arrayBuffersMB": 0.2,
+    "peakRssMB": 52.5
+   }
+  ],
+  "peakRssMB": 52.5
+ },
+ {
+  "file": "coedge_orientation_regression.skp",
+  "bytes": 5501514,
+  "order": "precheckRelease",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 274,
+   "placements": 372
+  },
+  "meshResources": 104,
+  "uniqueTriangles": 109002,
+  "placements": 274,
+  "meshMB": 8.9,
+  "edgeKB": 664,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 6,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 5.5,
+    "peakRssMB": 58.1
+   },
+   {
+    "label": "parse",
+    "ms": 1873,
+    "heapMB": 55.4,
+    "arrayBuffersMB": 6.6,
+    "peakRssMB": 374.2
+   },
+   {
+    "label": "precheck",
+    "ms": 1,
+    "heapMB": 55.5,
+    "arrayBuffersMB": 6.6,
+    "peakRssMB": 374.2
+   },
+   {
+    "label": "instanced",
+    "ms": 3173,
+    "heapMB": 41.3,
+    "arrayBuffersMB": 35.9,
+    "peakRssMB": 510.7
+   },
+   {
+    "label": "parse2",
+    "ms": 1672,
+    "heapMB": 56.2,
+    "arrayBuffersMB": 16.7,
+    "peakRssMB": 510.7
+   },
+   {
+    "label": "edges",
+    "ms": 29,
+    "heapMB": 56.2,
+    "arrayBuffersMB": 17.4,
+    "peakRssMB": 510.7
+   }
+  ],
+  "peakRssMB": 510.7
+ },
+ {
+  "file": "Untitled.skp",
+  "bytes": 415694,
+  "order": "precheckRelease",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 43,
+   "placements": 46
+  },
+  "meshResources": 43,
+  "uniqueTriangles": 37272,
+  "placements": 43,
+  "meshMB": 1.3,
+  "edgeKB": 299,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 47.8
+   },
+   {
+    "label": "parse",
+    "ms": 367,
+    "heapMB": 11.6,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 117.2
+   },
+   {
+    "label": "precheck",
+    "ms": 1,
+    "heapMB": 11.6,
+    "arrayBuffersMB": 0.6,
+    "peakRssMB": 117.2
+   },
+   {
+    "label": "instanced",
+    "ms": 465,
+    "heapMB": 7.4,
+    "arrayBuffersMB": 2,
+    "peakRssMB": 140.1
+   },
+   {
+    "label": "parse2",
+    "ms": 297,
+    "heapMB": 12.6,
+    "arrayBuffersMB": 2,
+    "peakRssMB": 144.7
+   },
+   {
+    "label": "edges",
+    "ms": 7,
+    "heapMB": 12.7,
+    "arrayBuffersMB": 2.3,
+    "peakRssMB": 144.7
+   }
+  ],
+  "peakRssMB": 144.7
+ },
+ {
+  "file": "slot_boundary.skp",
+  "bytes": 813817,
+  "order": "precheckRelease",
+  "precheck": {
+   "ok": true,
+   "meshPlacements": 1,
+   "placements": 0
+  },
+  "meshResources": 1,
+  "uniqueTriangles": 6400,
+  "placements": 1,
+  "meshMB": 0.7,
+  "edgeKB": 225,
+  "unreadRootEntities": 0,
+  "stages": [
+   {
+    "label": "read",
+    "ms": 1,
+    "heapMB": 5.7,
+    "arrayBuffersMB": 1,
+    "peakRssMB": 48.8
+   },
+   {
+    "label": "parse",
+    "ms": 143,
+    "heapMB": 12.4,
+    "arrayBuffersMB": 1.9,
+    "peakRssMB": 101.9
+   },
+   {
+    "label": "precheck",
+    "ms": 0,
+    "heapMB": 12.5,
+    "arrayBuffersMB": 1.9,
+    "peakRssMB": 101.9
+   },
+   {
+    "label": "instanced",
+    "ms": 214,
+    "heapMB": 10,
+    "arrayBuffersMB": 2.6,
+    "peakRssMB": 123.6
+   },
+   {
+    "label": "parse2",
+    "ms": 118,
+    "heapMB": 12.8,
+    "arrayBuffersMB": 2.6,
+    "peakRssMB": 125.5
+   },
+   {
+    "label": "edges",
+    "ms": 8,
+    "heapMB": 12.8,
+    "arrayBuffersMB": 2.8,
+    "peakRssMB": 125.5
+   }
+  ],
+  "peakRssMB": 125.5
+ }
+]

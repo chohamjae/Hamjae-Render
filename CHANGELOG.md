@@ -22,6 +22,12 @@
 - SKP 직접 읽기, 다섯 모델 형식, 원고 오버레이, 9개 장면, 20종 프리셋, 17개 패스, 프로젝트와 레이어 PSD 출력을 포함했다.
 - 손상된 SKP 처리와 SKP 프로젝트 재열기 후 세로 PNG 비교를 추가했다. 확인한 제약은 COMPATIBILITY.md에 기록했다.
 
+### 변경 (claude/skp-verification) · 검증과 제안만, 편집기 코드 변경 없음
+- `tests/skp/`: OpenSKP 1.9.0을 Node와 오프라인 Chrome에서 비교하는 하네스, 배치 수 사전 검사(`budget.js`), 워커 단계별 비용 측정, `onProgress` 중단 시험. 고유 SKP 193개 결과.
+- `tests/navigation/`: 이동 미리보기 실내 소품 누락 재현(합성 장면, 배포 HTML 사본 비교)과 카메라 반영 선택 제안(`view_budget.js`).
+- `tests/psd/`, `tests/ids/`: 레이어 PSD 규격 검사, ID 패스 색 충돌 계산.
+- REVIEW.md R-005·R-006, COMPATIBILITY.md, TEST_RESULTS.md, CLAUDE_TASKS.md 갱신.
+
 ### 변경 (claude/phase1-webgl2-skeleton)
 - 단일 파일 `index.html`을 `src/` 모듈 구조로 분리하고, `tools/build.mjs`로 `dist/index.html` 단일 HTML을 생성.
 - 셰이더를 `src/shaders/basic.js`로 분리 (R-002).

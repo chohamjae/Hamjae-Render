@@ -1,0 +1,96 @@
+{
+ "separate": {
+  "rows": [
+   {
+    "ids": 255,
+    "distinct_colors": 255,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 1000,
+    "distinct_colors": 1000,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 5000,
+    "distinct_colors": 5000,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 10000,
+    "distinct_colors": 10000,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 23280,
+    "distinct_colors": 23280,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 1340
+   },
+   {
+    "ids": 32767,
+    "distinct_colors": 32767,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 3167
+   },
+   {
+    "ids": 65535,
+    "distinct_colors": 65535,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 10913
+   }
+  ],
+  "first_collision": null
+ },
+ "fma": {
+  "rows": [
+   {
+    "ids": 255,
+    "distinct_colors": 255,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 1000,
+    "distinct_colors": 1000,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 5000,
+    "distinct_colors": 5000,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 10000,
+    "distinct_colors": 10000,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 0
+   },
+   {
+    "ids": 23280,
+    "distinct_colors": 23280,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 1340
+   },
+   {
+    "ids": 32767,
+    "distinct_colors": 32767,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 3167
+   },
+   {
+    "ids": 65535,
+    "distinct_colors": 65535,
+    "ids_sharing_a_color": 0,
+    "pairs_within_2_levels": 10913
+   }
+  ],
+  "first_collision": null
+ }
+}
