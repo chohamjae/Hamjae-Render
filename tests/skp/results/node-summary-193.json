@@ -1,0 +1,1932 @@
+{
+ "SU_File.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 32,
+  "edges": 84,
+  "ms": 22,
+  "meshes": 1,
+  "triangles": 104
+ },
+ "Untitled.skp": {
+  "version": "{25.0.575}",
+  "defs": 46,
+  "materials": 1,
+  "faces": 1588,
+  "edges": 12762,
+  "ms": 381,
+  "meshes": 43,
+  "triangles": 18636
+ },
+ "annotation_colors_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 0,
+  "materials": 3,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "annotation_colors_2027.skp": {
+  "version": "{27.0.267}",
+  "defs": 0,
+  "materials": 3,
+  "faces": 1,
+  "edges": 4,
+  "ms": 17,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "annotation_layers_legacy.skp": {
+  "version": "{19.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "annotation_layers_vff.skp": {
+  "version": "{26.1.188}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 15,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "arcs_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 49,
+  "ms": 19,
+  "meshes": 1,
+  "triangles": 33
+ },
+ "arcs_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 49,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 33
+ },
+ "arcs_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 49,
+  "ms": 17,
+  "meshes": 1,
+  "triangles": 33
+ },
+ "capilla_quiroz_v17.skp": {
+  "version": "{17.0.18899}",
+  "defs": 2,
+  "materials": 16,
+  "faces": 181,
+  "edges": 515,
+  "ms": 43,
+  "meshes": 21,
+  "triangles": 939
+ },
+ "classic_face_text_anchors_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 3,
+  "materials": 1,
+  "faces": 5,
+  "edges": 22,
+  "ms": 18,
+  "meshes": 6,
+  "triangles": 14
+ },
+ "classic_narrow_scan_pages_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "classic_scenes_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 1,
+  "materials": 24,
+  "faces": 176,
+  "edges": 3117,
+  "ms": 61,
+  "meshes": 1,
+  "triangles": 12
+ },
+ "classic_text_anchors_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 10,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 12,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2020_off.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 12,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 15,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2021_off.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_2021_style.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 15,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_v4.skp": {
+  "version": "{4.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 8,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_v5.skp": {
+  "version": "{5.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 10,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "color_by_tag_v6.skp": {
+  "version": "{6.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 19,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "cpp__behavior_mask_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 16,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "cpp__behavior_mask_2021.skp": {
+  "version": "{26.1.188}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 19,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "cpp__coedge_orientation_regression.skp": {
+  "version": "{26.1.194}",
+  "defs": 133,
+  "materials": 41,
+  "faces": 43623,
+  "edges": 86836,
+  "ms": 5441,
+  "meshes": 556,
+  "triangles": 292812
+ },
+ "cpp__colorized_and_plain_texture.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 2,
+  "faces": 2,
+  "edges": 8,
+  "ms": 16,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__garden_studio_su2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 13,
+  "materials": 42,
+  "faces": 270,
+  "edges": 574,
+  "ms": 67,
+  "meshes": 114,
+  "triangles": 2632
+ },
+ "cpp__root_behavior_mask_2013.skp": {
+  "version": "{13.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 8,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "cpp__root_behavior_mask_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 8,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "cpp__root_behavior_mask_2021.skp": {
+  "version": "{26.1.188}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 11,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "cpp__scene_capture_flags_2015.skp": {
+  "version": "{15.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 16,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__scene_capture_flags_2016.skp": {
+  "version": "{16.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 11,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__scene_capture_flags_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 12,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__scene_capture_flags_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 12,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__scene_capture_flags_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 14,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__scene_capture_flags_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 15,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "cpp__scene_hidden_entities_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 2,
+  "materials": 0,
+  "faces": 18,
+  "edges": 36,
+  "ms": 19,
+  "meshes": 5,
+  "triangles": 60
+ },
+ "cpp__scene_hidden_entities_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 2,
+  "materials": 0,
+  "faces": 18,
+  "edges": 36,
+  "ms": 22,
+  "meshes": 5,
+  "triangles": 60
+ },
+ "cpp__scene_hidden_entities_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 2,
+  "materials": 0,
+  "faces": 18,
+  "edges": 36,
+  "ms": 22,
+  "meshes": 5,
+  "triangles": 60
+ },
+ "cpp__scene_hidden_entities_2024.skp": {
+  "version": "{24.0.598}",
+  "defs": 2,
+  "materials": 0,
+  "faces": 18,
+  "edges": 36,
+  "ms": 33,
+  "meshes": 5,
+  "triangles": 60
+ },
+ "cpp__sdk_saved_tag_line_styles_over32k_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 5,
+  "edges": 20,
+  "ms": 387,
+  "meshes": 1,
+  "triangles": 10
+ },
+ "cpp__sdk_saved_textured_tag_line_styles_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 5,
+  "edges": 20,
+  "ms": 20,
+  "meshes": 1,
+  "triangles": 10
+ },
+ "cpp__sdk_saved_textured_tag_line_styles_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 5,
+  "edges": 20,
+  "ms": 21,
+  "meshes": 1,
+  "triangles": 10
+ },
+ "cpp__style_watermark.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 32,
+  "edges": 84,
+  "ms": 36,
+  "meshes": 1,
+  "triangles": 104
+ },
+ "dart__arc.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 8,
+  "ms": 12,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "dart__attributes.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "dart__auto_triangulate.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 5,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "dart__circle.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 12,
+  "ms": 12,
+  "meshes": 1,
+  "triangles": 10
+ },
+ "dart__holes.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 8,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 8
+ },
+ "dart__materials_and_layers.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 2,
+  "faces": 2,
+  "edges": 8,
+  "ms": 20,
+  "meshes": 3,
+  "triangles": 8
+ },
+ "dart__multi_face_shared_edge.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 7,
+  "ms": 19,
+  "meshes": 1,
+  "triangles": 4
+ },
+ "dart__polyline.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "dart__single_face.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 15,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "dart__slot_boundary.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 3200,
+  "edges": 9600,
+  "ms": 234,
+  "meshes": 1,
+  "triangles": 3200
+ },
+ "face_colors_2016.skp": {
+  "version": "{16.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 16,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 22,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 15,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 22,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 17,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 18,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_v4.skp": {
+  "version": "{4.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_v5.skp": {
+  "version": "{5.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "face_colors_v6.skp": {
+  "version": "{6.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "gondola_v20.skp": {
+  "version": "{20.1.235}",
+  "defs": 20,
+  "materials": 24,
+  "faces": 1887,
+  "edges": 9186,
+  "ms": 724,
+  "meshes": 201,
+  "triangles": 57505
+ },
+ "instance_scale_term_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 6,
+  "edges": 24,
+  "ms": 15,
+  "meshes": 2,
+  "triangles": 24
+ },
+ "instance_scale_term_v6.skp": {
+  "version": "{6.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 6,
+  "edges": 24,
+  "ms": 14,
+  "meshes": 2,
+  "triangles": 24
+ },
+ "instance_textured_paint_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 4,
+  "materials": 3,
+  "faces": 4,
+  "edges": 16,
+  "ms": 18,
+  "meshes": 9,
+  "triangles": 18
+ },
+ "instance_textured_paint_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 4,
+  "materials": 3,
+  "faces": 4,
+  "edges": 16,
+  "ms": 22,
+  "meshes": 9,
+  "triangles": 18
+ },
+ "instanced_hidden_classic.skp": {
+  "version": "{17.0.1}",
+  "defs": 5,
+  "materials": 0,
+  "faces": 4,
+  "edges": 16,
+  "ms": 19,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "instanced_hidden_vff.skp": {
+  "version": "{25.0.575}",
+  "defs": 5,
+  "materials": 0,
+  "faces": 4,
+  "edges": 16,
+  "ms": 17,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "legacy_annotations.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 12,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "legacy_dimension_inline_vertex.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 9,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "legacy_empty_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 8,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "legacy_text_arrows_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "legacy_textured_colorize_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 4,
+  "faces": 0,
+  "edges": 0,
+  "ms": 10,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "legacy_v2014_synthetic.skp": {
+  "version": "{14.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 24,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v2019_synthetic.skp": {
+  "version": "{19.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 17,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v2020_textured.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 12,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "legacy_v3_curves_and_text.skp": {
+  "version": "{3.0.1}",
+  "defs": 2,
+  "materials": 2,
+  "faces": 2,
+  "edges": 23,
+  "ms": 12,
+  "meshes": 4,
+  "triangles": 20
+ },
+ "legacy_v3_def_thumbnail.skp": {
+  "version": "{3.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 7,
+  "edges": 28,
+  "ms": 13,
+  "meshes": 2,
+  "triangles": 14
+ },
+ "legacy_v3_no_materials.skp": {
+  "version": "{3.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 8,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "legacy_v3_synthetic.skp": {
+  "version": "{3.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 12,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v3_textured.skp": {
+  "version": "{3.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 8,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "legacy_v4_def_thumbnail.skp": {
+  "version": "{4.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 7,
+  "edges": 28,
+  "ms": 25,
+  "meshes": 2,
+  "triangles": 14
+ },
+ "legacy_v4_image.skp": {
+  "version": "{4.0.1}",
+  "defs": 2,
+  "materials": 1,
+  "faces": 3,
+  "edges": 12,
+  "ms": 12,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "legacy_v4_synthetic.skp": {
+  "version": "{4.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 14,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v4_textured.skp": {
+  "version": "{4.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "legacy_v5_def_thumbnail.skp": {
+  "version": "{5.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 7,
+  "edges": 28,
+  "ms": 13,
+  "meshes": 2,
+  "triangles": 14
+ },
+ "legacy_v5_synthetic.skp": {
+  "version": "{5.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 13,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v5_textured.skp": {
+  "version": "{5.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 7,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "legacy_v6_synthetic.skp": {
+  "version": "{6.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 14,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v7_synthetic.skp": {
+  "version": "{7.0.1}",
+  "defs": 4,
+  "materials": 24,
+  "faces": 4,
+  "edges": 16,
+  "ms": 14,
+  "meshes": 17,
+  "triangles": 34
+ },
+ "legacy_v8_image.skp": {
+  "version": "{8.0.1}",
+  "defs": 2,
+  "materials": 1,
+  "faces": 3,
+  "edges": 12,
+  "ms": 14,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "nesting_2013.skp": {
+  "version": "{13.0.1}",
+  "defs": 3,
+  "materials": 0,
+  "faces": 3,
+  "edges": 12,
+  "ms": 12,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "nesting_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 3,
+  "materials": 0,
+  "faces": 3,
+  "edges": 12,
+  "ms": 23,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "nesting_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 3,
+  "materials": 0,
+  "faces": 3,
+  "edges": 12,
+  "ms": 18,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "nesting_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 3,
+  "materials": 0,
+  "faces": 3,
+  "edges": 12,
+  "ms": 22,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "nesting_v6.skp": {
+  "version": "{6.0.1}",
+  "defs": 3,
+  "materials": 0,
+  "faces": 3,
+  "edges": 12,
+  "ms": 15,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "openskptestcube_1_2020.skp": {
+  "version": "{20.0.373}",
+  "defs": 2,
+  "materials": 4,
+  "faces": 24,
+  "edges": 36,
+  "ms": 31,
+  "meshes": 2,
+  "triangles": 24
+ },
+ "openskptestcube_1_2023.skp": {
+  "version": "{23.1.315}",
+  "defs": 2,
+  "materials": 4,
+  "faces": 24,
+  "edges": 36,
+  "ms": 18,
+  "meshes": 2,
+  "triangles": 24
+ },
+ "python__attribute_bool_time_2025.skp": {
+  "version": "{25.0.571}",
+  "defs": 2,
+  "materials": 0,
+  "faces": 3,
+  "edges": 12,
+  "ms": 20,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "python__attribute_string_whitespace_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 5,
+  "materials": 4,
+  "faces": 5,
+  "edges": 15,
+  "ms": 21,
+  "meshes": 5,
+  "triangles": 5
+ },
+ "python__attribute_string_whitespace_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 5,
+  "materials": 4,
+  "faces": 5,
+  "edges": 15,
+  "ms": 18,
+  "meshes": 5,
+  "triangles": 5
+ },
+ "python__attribute_string_whitespace_raw_vff.skp": {
+  "version": "{25.0.575}",
+  "defs": 1,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "python__definition_attribute_dictionaries_2026.skp": {
+  "version": "{26.2.243}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 6,
+  "edges": 12,
+  "ms": 16,
+  "meshes": 1,
+  "triangles": 12
+ },
+ "python__face_attribute_dictionaries_vff.skp": {
+  "version": "{25.0.571}",
+  "defs": 1,
+  "materials": 1,
+  "faces": 3,
+  "edges": 12,
+  "ms": 15,
+  "meshes": 4,
+  "triangles": 8
+ },
+ "python__genuine_annotations_2025.skp": {
+  "version": "{25.0.571}",
+  "defs": 1,
+  "materials": 1,
+  "faces": 2,
+  "edges": 8,
+  "ms": 18,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "python__genuine_count_0.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 15,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "python__genuine_count_2.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 2,
+  "faces": 2,
+  "edges": 8,
+  "ms": 21,
+  "meshes": 3,
+  "triangles": 8
+ },
+ "python__genuine_count_4.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 4,
+  "faces": 4,
+  "edges": 16,
+  "ms": 18,
+  "meshes": 5,
+  "triangles": 16
+ },
+ "python__genuine_count_6.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 6,
+  "faces": 6,
+  "edges": 24,
+  "ms": 17,
+  "meshes": 7,
+  "triangles": 24
+ },
+ "python__genuine_count_8.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 8,
+  "faces": 8,
+  "edges": 32,
+  "ms": 24,
+  "meshes": 9,
+  "triangles": 32
+ },
+ "python__genuine_scenes_2025.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 12,
+  "edges": 24,
+  "ms": 24,
+  "meshes": 1,
+  "triangles": 24
+ },
+ "python__legacy_attribute_dictionaries_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 2,
+  "materials": 21,
+  "faces": 116,
+  "edges": 1790,
+  "ms": 65,
+  "meshes": 1,
+  "triangles": 12
+ },
+ "python__legacy_attribute_dictionaries_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 2,
+  "materials": 21,
+  "faces": 116,
+  "edges": 1790,
+  "ms": 69,
+  "meshes": 1,
+  "triangles": 12
+ },
+ "python__material_color_alpha_without_opacity_flag.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 4,
+  "faces": 4,
+  "edges": 16,
+  "ms": 17,
+  "meshes": 5,
+  "triangles": 16
+ },
+ "python__material_folder_names_2025.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 10,
+  "faces": 20,
+  "edges": 80,
+  "ms": 36,
+  "meshes": 11,
+  "triangles": 60
+ },
+ "python__provenance_classifications_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 20,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "python__provenance_classifications_style_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 21,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "python__provenance_traces_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 2,
+  "materials": 4,
+  "faces": 2,
+  "edges": 7,
+  "ms": 22,
+  "meshes": 2,
+  "triangles": 3
+ },
+ "python__provenance_traces_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 2,
+  "materials": 4,
+  "faces": 2,
+  "edges": 7,
+  "ms": 29,
+  "meshes": 2,
+  "triangles": 3
+ },
+ "python__written_spike.skp": {
+  "version": "{25.0.571}",
+  "defs": 1,
+  "materials": 1,
+  "faces": 12,
+  "edges": 24,
+  "ms": 30,
+  "meshes": 9,
+  "triangles": 52
+ },
+ "rust__annotations.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 24,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__arc.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 8,
+  "ms": 14,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "rust__attributes.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__auto_triangulate.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 5,
+  "ms": 19,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__circle.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 12,
+  "ms": 18,
+  "meshes": 1,
+  "triangles": 10
+ },
+ "rust__components.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 1,
+  "faces": 3,
+  "edges": 11,
+  "ms": 23,
+  "meshes": 7,
+  "triangles": 14
+ },
+ "rust__dimension_vectors.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 19,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "rust__document_options.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 16,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__edge_flags.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 4,
+  "edges": 24,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 3
+ },
+ "rust__group_in_definition_flag.skp": {
+  "version": "{17.0.1}",
+  "defs": 2,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 15,
+  "meshes": 3,
+  "triangles": 6
+ },
+ "rust__groups.skp": {
+  "version": "{17.0.1}",
+  "defs": 3,
+  "materials": 1,
+  "faces": 3,
+  "edges": 11,
+  "ms": 13,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "rust__groups_only.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__guide_options.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 2,
+  "edges": 8,
+  "ms": 17,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "rust__holes.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 8,
+  "ms": 22,
+  "meshes": 1,
+  "triangles": 8
+ },
+ "rust__image.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 1,
+  "faces": 2,
+  "edges": 8,
+  "ms": 10,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__image_jpeg_with_material.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 2,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "rust__large_triangulate.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 4,
+  "edges": 9,
+  "ms": 17,
+  "meshes": 1,
+  "triangles": 4
+ },
+ "rust__layers_extra.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 3,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__many_slots_materials.skp": {
+  "version": "{17.0.1}",
+  "defs": 1,
+  "materials": 40,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 5,
+  "triangles": 10
+ },
+ "rust__materials_and_layers.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 2,
+  "faces": 2,
+  "edges": 8,
+  "ms": 12,
+  "meshes": 3,
+  "triangles": 8
+ },
+ "rust__multi_face_shared_edge.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 2,
+  "edges": 7,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 4
+ },
+ "rust__nested.skp": {
+  "version": "{17.0.1}",
+  "defs": 3,
+  "materials": 0,
+  "faces": 4,
+  "edges": 62,
+  "ms": 17,
+  "meshes": 3,
+  "triangles": 28
+ },
+ "rust__polyline.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 4,
+  "ms": 10,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "rust__single_face.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 9,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "rust__slot_boundary.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 3200,
+  "edges": 9600,
+  "ms": 185,
+  "meshes": 1,
+  "triangles": 3200
+ },
+ "rust__textures.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 5,
+  "faces": 3,
+  "edges": 12,
+  "ms": 11,
+  "meshes": 6,
+  "triangles": 12
+ },
+ "rust__uv_positioning.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 3,
+  "faces": 5,
+  "edges": 19,
+  "ms": 13,
+  "meshes": 4,
+  "triangles": 20
+ },
+ "scene_without_camera_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_colorized_textures_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 1,
+  "materials": 4,
+  "faces": 5,
+  "edges": 20,
+  "ms": 16,
+  "meshes": 7,
+  "triangles": 20
+ },
+ "sdk_colorized_textures_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 1,
+  "materials": 4,
+  "faces": 5,
+  "edges": 20,
+  "ms": 20,
+  "meshes": 7,
+  "triangles": 20
+ },
+ "sdk_saved_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_saved_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_saved_layer_named_material_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 0,
+  "edges": 0,
+  "ms": 10,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "sdk_saved_leaderless_text_edges_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 1,
+  "edges": 7,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_saved_sections_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_saved_sections_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 10,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_saved_tag_line_styles_2019.skp": {
+  "version": "{19.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 6,
+  "edges": 18,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 6
+ },
+ "sdk_saved_tag_line_styles_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 6,
+  "edges": 18,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 6
+ },
+ "sdk_saved_tag_line_styles_2025.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 8,
+  "edges": 32,
+  "ms": 15,
+  "meshes": 1,
+  "triangles": 16
+ },
+ "sdk_saved_tag_line_styles_materials_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 3,
+  "faces": 5,
+  "edges": 15,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 5
+ },
+ "sdk_scene_hidden_back_uv_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 7,
+  "materials": 1,
+  "faces": 10,
+  "edges": 40,
+  "ms": 15,
+  "meshes": 6,
+  "triangles": 16
+ },
+ "sdk_scene_hidden_back_uv_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 7,
+  "materials": 1,
+  "faces": 10,
+  "edges": 40,
+  "ms": 23,
+  "meshes": 6,
+  "triangles": 16
+ },
+ "sdk_scene_hidden_back_uv_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 7,
+  "materials": 1,
+  "faces": 10,
+  "edges": 40,
+  "ms": 25,
+  "meshes": 6,
+  "triangles": 16
+ },
+ "sdk_scene_instance_paint_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 4,
+  "materials": 3,
+  "faces": 6,
+  "edges": 24,
+  "ms": 14,
+  "meshes": 10,
+  "triangles": 20
+ },
+ "sdk_scene_instance_paint_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 4,
+  "materials": 3,
+  "faces": 6,
+  "edges": 24,
+  "ms": 15,
+  "meshes": 10,
+  "triangles": 20
+ },
+ "sdk_scene_instance_paint_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 4,
+  "materials": 3,
+  "faces": 6,
+  "edges": 24,
+  "ms": 18,
+  "meshes": 10,
+  "triangles": 20
+ },
+ "sdk_text_leaders_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "sdk_text_leaders_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "single_material_v17.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 0,
+  "edges": 0,
+  "ms": 6,
+  "meshes": 0,
+  "triangles": 0
+ },
+ "style_transparency_off_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 12,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "style_transparency_off_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "style_transparency_off_2021.skp": {
+  "version": "{27.0.267}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "style_transparency_on_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 13,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "style_transparency_on_2020.skp": {
+  "version": "{20.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 11,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "style_transparency_on_2021.skp": {
+  "version": "{27.0.267}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 3,
+  "ms": 12,
+  "meshes": 1,
+  "triangles": 1
+ },
+ "text_labels_2018.skp": {
+  "version": "{18.0.1}",
+  "defs": 2,
+  "materials": 25,
+  "faces": 1,
+  "edges": 5,
+  "ms": 14,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "text_labels_2027.skp": {
+  "version": "{27.0.267}",
+  "defs": 2,
+  "materials": 25,
+  "faces": 1,
+  "edges": 5,
+  "ms": 17,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "texture_bmp_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 13,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "texture_gif_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 14,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "texture_tga_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 19,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "texture_tiff_2017.skp": {
+  "version": "{17.0.1}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 15,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "texture_tiff_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 1,
+  "faces": 1,
+  "edges": 4,
+  "ms": 18,
+  "meshes": 2,
+  "triangles": 4
+ },
+ "texture_tiff_and_png_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 0,
+  "materials": 2,
+  "faces": 3,
+  "edges": 12,
+  "ms": 15,
+  "meshes": 3,
+  "triangles": 12
+ },
+ "vff_doubling_chain.skp": {
+  "version": "{25.0.575}",
+  "defs": 22,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 17,
+  "status": "budget_exceeded",
+  "reason": "heap_or_crash_exit_134"
+ },
+ "vff_dynamic_properties_2021.skp": {
+  "version": "{25.0.575}",
+  "defs": 1,
+  "materials": 0,
+  "faces": 1,
+  "edges": 4,
+  "ms": 19,
+  "meshes": 1,
+  "triangles": 2
+ },
+ "vff_face_text_anchors_2025.skp": {
+  "version": "{25.0.575}",
+  "defs": 3,
+  "materials": 1,
+  "faces": 5,
+  "edges": 22,
+  "ms": 20,
+  "meshes": 6,
+  "triangles": 14
+ },
+ "writer_colorized_avgcolor_2021.skp": {
+  "version": "{25.0.571}",
+  "defs": 1,
+  "materials": 4,
+  "faces": 8,
+  "edges": 32,
+  "ms": 23,
+  "meshes": 10,
+  "triangles": 32
+ },
+ "writer_pbr_shared_image_2025.skp": {
+  "version": "{25.0.571}",
+  "defs": 0,
+  "materials": 2,
+  "faces": 2,
+  "edges": 8,
+  "ms": 19,
+  "meshes": 3,
+  "triangles": 8
+ },
+ "zero_material_custom_layer_v18.skp": {
+  "version": "{18.0.16975}",
+  "defs": 0,
+  "materials": 0,
+  "faces": 0,
+  "edges": 0,
+  "ms": 16,
+  "meshes": 0,
+  "triangles": 0
+ }
+}

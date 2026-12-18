@@ -1,0 +1,294 @@
+{
+ "W": 480,
+ "H": 270,
+ "cameras": {
+  "C1_room_table": {
+   "eye": [
+    2.6,
+    1.55,
+    2
+   ],
+   "target": [
+    -0.6,
+    0.6,
+    -1.2
+   ],
+   "near": 0.05
+  },
+  "C2_room_corner": {
+   "eye": [
+    -2.8,
+    1.6,
+    1.8
+   ],
+   "target": [
+    2.4,
+    0.9,
+    -1.6
+   ],
+   "near": 0.05
+  },
+  "C3_street": {
+   "eye": [
+    16,
+    1.7,
+    70
+   ],
+   "target": [
+    16,
+    6,
+    -40
+   ],
+   "near": 0.05
+  },
+  "C4_aerial": {
+   "eye": [
+    520,
+    420,
+    760
+   ],
+   "target": [
+    0,
+    10,
+    0
+   ],
+   "near": 0.3
+  }
+ },
+ "results": [
+  {
+   "variant": "V1_separate_props",
+   "camera": "C1_room_table",
+   "current": {
+    "triangles": 110000,
+    "ms": 84.2,
+    "pixelMatch": 0.6738,
+    "propPixelsKept": 0,
+    "visibleProps": 15,
+    "missingProps": [
+     "pictures(3372px)",
+     "lamp(318px)",
+     "tv_stand(5114px)",
+     "sofa(4391px)",
+     "chair#1(895px)",
+     "chair#2(2728px)",
+     "bottle#1(106px)",
+     "chair#3(2130px)",
+     "table(6217px)",
+     "cup#1(73px)",
+     "bottle#2(249px)",
+     "cup#3(102px)",
+     "cup#2(101px)",
+     "chair#4(5540px)",
+     "rug(10940px)"
+    ]
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 77.3,
+    "pixelMatch": 0.9886,
+    "propPixelsKept": 0.965,
+    "visibleProps": 15,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 414
+  },
+  {
+   "variant": "V1_separate_props",
+   "camera": "C2_room_corner",
+   "current": {
+    "triangles": 110000,
+    "ms": 63.3,
+    "pixelMatch": 0.6662,
+    "propPixelsKept": 0,
+    "visibleProps": 16,
+    "missingProps": [
+     "pictures(2889px)",
+     "shelf(1557px)",
+     "books(2799px)",
+     "plant_leaves(991px)",
+     "sofa(14207px)",
+     "chair#2(869px)",
+     "bottle#2(112px)",
+     "chair#1(2436px)",
+     "bottle#1(111px)",
+     "plant_pot(235px)",
+     "chair#4(1352px)",
+     "table(4616px)",
+     "cup#2(70px)",
+     "cup#1(78px)",
+     "chair#3(3189px)",
+     "rug(7716px)"
+    ]
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 72.2,
+    "pixelMatch": 0.9716,
+    "propPixelsKept": 0.9149,
+    "visibleProps": 16,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 414
+  },
+  {
+   "variant": "V1_separate_props",
+   "camera": "C3_street",
+   "current": {
+    "triangles": 110000,
+    "ms": 59.7,
+    "pixelMatch": 0.9271,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 34.4,
+    "pixelMatch": 0.9992,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 414
+  },
+  {
+   "variant": "V1_separate_props",
+   "camera": "C4_aerial",
+   "current": {
+    "triangles": 110000,
+    "ms": 58.9,
+    "pixelMatch": 0.9354,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 45.7,
+    "pixelMatch": 0.9481,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 414
+  },
+  {
+   "variant": "V2_merged_room",
+   "camera": "C1_room_table",
+   "current": {
+    "triangles": 110000,
+    "ms": 51.6,
+    "pixelMatch": 0.6738,
+    "propPixelsKept": 0,
+    "visibleProps": 15,
+    "missingProps": [
+     "pictures(3372px)",
+     "lamp(318px)",
+     "tv_stand(5114px)",
+     "sofa(4391px)",
+     "chair#1(895px)",
+     "chair#2(2728px)",
+     "bottle#1(106px)",
+     "chair#3(2130px)",
+     "table(6217px)",
+     "cup#1(73px)",
+     "bottle#2(249px)",
+     "cup#3(102px)",
+     "cup#2(101px)",
+     "chair#4(5540px)",
+     "rug(10940px)"
+    ]
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 49.1,
+    "pixelMatch": 0.9875,
+    "propPixelsKept": 0.9616,
+    "visibleProps": 15,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 319
+  },
+  {
+   "variant": "V2_merged_room",
+   "camera": "C2_room_corner",
+   "current": {
+    "triangles": 110000,
+    "ms": 52.2,
+    "pixelMatch": 0.6662,
+    "propPixelsKept": 0,
+    "visibleProps": 16,
+    "missingProps": [
+     "pictures(2889px)",
+     "shelf(1557px)",
+     "books(2799px)",
+     "plant_leaves(991px)",
+     "sofa(14207px)",
+     "chair#2(869px)",
+     "bottle#2(112px)",
+     "chair#1(2436px)",
+     "bottle#1(111px)",
+     "plant_pot(235px)",
+     "chair#4(1352px)",
+     "table(4616px)",
+     "cup#2(70px)",
+     "cup#1(78px)",
+     "chair#3(3189px)",
+     "rug(7716px)"
+    ]
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 33.9,
+    "pixelMatch": 0.9752,
+    "propPixelsKept": 0.9258,
+    "visibleProps": 16,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 319
+  },
+  {
+   "variant": "V2_merged_room",
+   "camera": "C3_street",
+   "current": {
+    "triangles": 110000,
+    "ms": 42.6,
+    "pixelMatch": 0.9271,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 24.1,
+    "pixelMatch": 0.9992,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 319
+  },
+  {
+   "variant": "V2_merged_room",
+   "camera": "C4_aerial",
+   "current": {
+    "triangles": 110000,
+    "ms": 43.2,
+    "pixelMatch": 0.9354,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposed": {
+    "triangles": 110000,
+    "ms": 38.8,
+    "pixelMatch": 0.9481,
+    "propPixelsKept": null,
+    "visibleProps": 0,
+    "missingProps": []
+   },
+   "proposedPrepareMs": 319
+  }
+ ]
+}

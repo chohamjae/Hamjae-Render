@@ -1,0 +1,131 @@
+{
+ "html_sha256_source": "f8b9ec379653d7829a253765361b24152f453f2eaa037582ee7c6d6d948b7f14",
+ "runs": [
+  {
+   "scene": "V1",
+   "camera": "C1_room_table",
+   "current": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.4269,
+    "selectionMs": [
+     189.1
+    ]
+   },
+   "proposed": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0042,
+    "selectionMs": [
+     328.3
+    ]
+   },
+   "referenceTriangles": 727030
+  },
+  {
+   "scene": "V1",
+   "camera": "C2_room_corner",
+   "current": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.4012,
+    "selectionMs": [
+     251.8
+    ]
+   },
+   "proposed": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0158,
+    "selectionMs": [
+     308.6
+    ]
+   },
+   "referenceTriangles": 727030
+  },
+  {
+   "scene": "V1",
+   "camera": "C3_street",
+   "current": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0663,
+    "selectionMs": [
+     213.7
+    ]
+   },
+   "proposed": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0003,
+    "selectionMs": [
+     291.3
+    ]
+   },
+   "referenceTriangles": 727030
+  },
+  {
+   "scene": "V2",
+   "camera": "C1_room_table",
+   "current": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.081,
+    "selectionMs": [
+     172.7
+    ]
+   },
+   "proposed": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0004,
+    "selectionMs": [
+     332.6
+    ]
+   },
+   "referenceTriangles": 727030
+  },
+  {
+   "scene": "V2",
+   "camera": "C2_room_corner",
+   "current": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0022,
+    "selectionMs": [
+     162.6
+    ]
+   },
+   "proposed": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0002,
+    "selectionMs": [
+     314.1
+    ]
+   },
+   "referenceTriangles": 727030
+  },
+  {
+   "scene": "V2",
+   "camera": "C3_street",
+   "current": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0663,
+    "selectionMs": [
+     151.3
+    ]
+   },
+   "proposed": {
+    "previewTriangles": 110000,
+    "drawCalls": 2,
+    "pixelsDifferentFromAllTriangles": 0.0003,
+    "selectionMs": [
+     395.6
+    ]
+   },
+   "referenceTriangles": 727030
+  }
+ ]
+}

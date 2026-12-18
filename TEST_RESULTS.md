@@ -77,3 +77,21 @@ python3 tests/verify_offline.py dist/index.html docs/screenshots/phase1-skeleton
 
 ### 이전 기록
 - 2026-12-14 PR #1 초기 골격: 단일 파일 `index.html`에서 검증. 이번 결과로 대체됨. 당시 캔버스 픽셀 샘플은 WebGL 버퍼 특성상 신뢰할 수 없어서 제거했습니다.
+
+## 2026-12-18 · Claude 검증 (REVIEW.md R-006)
+
+대상: `main`의 `dist/index.html`(SHA-256 `f8b9ec379653d7829a253765361b24152f453f2eaa037582ee7c6d6d948b7f14`, 2026-12-15 기록과 같음)과 OpenSKP HEAD `992df76`. 실행 환경: Node 22.23.5, Google Chrome 헤드리스(SwiftShader), CPU 2코어. `studio/`와 `dist/`는 수정하지 않았다.
+
+| 항목 | 명령 | 결과 |
+|---|---|---|
+| SKP 193개 Node·Chrome 비교 | `FIXTURES=... sh tests/skp/run.sh` | 파싱 193/193, 장면 192/193, Chrome 일치 192/192, 외부 요청 0, 페이지 오류 0 |
+| 배치 수 사전 검사 | `sh tests/skp/budget_run.sh` | 192/192 실제 노드 수와 일치, doubling chain 8,388,606 |
+| 워커 단계별 비용 | `node --expose-gc .build/worker_cost.mjs` | 5.5MB: 장면 2.66초·RSS 464MB, 두 번째 parse +1.47초 |
+| 큰 배치 차단 | `node .build/progress_abort.mjs` | 한도 262,144에서 2.5초·247MB 중단, 일반 파일 변화 없음 |
+| 배포 HTML에서 doubling chain | Playwright | 약 72초 뒤 페이지 종료, 오류 문구 없음 |
+| 이동 미리보기 소품 | `node tests/navigation/simulate.mjs`, `python3 tests/navigation/run_app.py` | 실내 소품 15~16개 전부 누락 재현, 제안 방식 0개 |
+| PSD 구조 | `python3 tests/psd/check_psd.py` | 75/75 통과 |
+| ID 색 충돌 | `python3 tests/ids/swatch_collisions.py` | 1~65,535 충돌 0 |
+| 단위 테스트 | `npm run test:unit` | 20/20 통과 |
+
+실패 및 미확인: 실제 GPU, Edge, 클립스튜디오, SketchUp 원본 대조, 실제 대형 SKP에서의 이동 미리보기.

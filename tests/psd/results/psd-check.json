@@ -1,0 +1,548 @@
+{
+ "html": "dist/index.html",
+ "bytes": 1760919,
+ "size": [
+  320,
+  240
+ ],
+ "layers": [
+  {
+   "name": "Background · 배경",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Albedo · 기본 채색",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Indirect Lighting · 간접광",
+   "blend": "mul ",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Direct Lighting · 직접광",
+   "blend": "lddg",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Shadow · 그림자",
+   "blend": "mul ",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Ambient Occlusion · 환경광 차폐",
+   "blend": "mul ",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Specular · 하이라이트",
+   "blend": "scrn",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Emission · 발광",
+   "blend": "lddg",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Fog · 안개",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Bloom · 빛 번짐",
+   "blend": "scrn",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Internal Line · 내부선",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Outline · 외곽선",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": false
+  },
+  {
+   "name": "Z-Depth · 깊이",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": true
+  },
+  {
+   "name": "Normal · 노멀",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": true
+  },
+  {
+   "name": "Object ID · 물체 ID",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": true
+  },
+  {
+   "name": "Material ID · 재질 ID",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": true
+  },
+  {
+   "name": "Beauty · 보정 결과 (숨기면 개별 패스)",
+   "blend": "norm",
+   "opacity": 255,
+   "hidden": false
+  }
+ ],
+ "objectIdColors": 36,
+ "objectCount": 55,
+ "idExactness": {
+  "cleanPen": {
+   "14": {
+    "opaque": 72538,
+    "nonSwatch": 0,
+    "ids": 36,
+    "partialAlpha": 0
+   },
+   "15": {
+    "opaque": 72538,
+    "nonSwatch": 0,
+    "ids": 60,
+    "partialAlpha": 0
+   }
+  },
+  "precisionPen4xAA": {
+   "14": {
+    "opaque": 72651,
+    "nonSwatch": 0,
+    "ids": 36,
+    "partialAlpha": 0
+   },
+   "15": {
+    "opaque": 72651,
+    "nonSwatch": 0,
+    "ids": 56,
+    "partialAlpha": 0
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "header 8BPS v1 RGB 8bit",
+   "ok": true,
+   "detail": {
+    "version": 1,
+    "channels": 3,
+    "height": 240,
+    "width": 320,
+    "depth": 8,
+    "mode": 3
+   }
+  },
+  {
+   "check": "17 layers (16 passes + Beauty on top)",
+   "ok": true,
+   "detail": "count field 17"
+  },
+  {
+   "check": "layer 0 name",
+   "ok": true,
+   "detail": "Background · 배경"
+  },
+  {
+   "check": "layer 0 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 0 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 0 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 1 name",
+   "ok": true,
+   "detail": "Albedo · 기본 채색"
+  },
+  {
+   "check": "layer 1 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 1 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 1 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 2 name",
+   "ok": true,
+   "detail": "Indirect Lighting · 간접광"
+  },
+  {
+   "check": "layer 2 blend",
+   "ok": true,
+   "detail": "mul "
+  },
+  {
+   "check": "layer 2 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 2 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 3 name",
+   "ok": true,
+   "detail": "Direct Lighting · 직접광"
+  },
+  {
+   "check": "layer 3 blend",
+   "ok": true,
+   "detail": "lddg"
+  },
+  {
+   "check": "layer 3 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 3 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 4 name",
+   "ok": true,
+   "detail": "Shadow · 그림자"
+  },
+  {
+   "check": "layer 4 blend",
+   "ok": true,
+   "detail": "mul "
+  },
+  {
+   "check": "layer 4 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 4 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 5 name",
+   "ok": true,
+   "detail": "Ambient Occlusion · 환경광 차폐"
+  },
+  {
+   "check": "layer 5 blend",
+   "ok": true,
+   "detail": "mul "
+  },
+  {
+   "check": "layer 5 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 5 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 6 name",
+   "ok": true,
+   "detail": "Specular · 하이라이트"
+  },
+  {
+   "check": "layer 6 blend",
+   "ok": true,
+   "detail": "scrn"
+  },
+  {
+   "check": "layer 6 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 6 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 7 name",
+   "ok": true,
+   "detail": "Emission · 발광"
+  },
+  {
+   "check": "layer 7 blend",
+   "ok": true,
+   "detail": "lddg"
+  },
+  {
+   "check": "layer 7 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 7 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 8 name",
+   "ok": true,
+   "detail": "Fog · 안개"
+  },
+  {
+   "check": "layer 8 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 8 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 8 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 9 name",
+   "ok": true,
+   "detail": "Bloom · 빛 번짐"
+  },
+  {
+   "check": "layer 9 blend",
+   "ok": true,
+   "detail": "scrn"
+  },
+  {
+   "check": "layer 9 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 9 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 10 name",
+   "ok": true,
+   "detail": "Internal Line · 내부선"
+  },
+  {
+   "check": "layer 10 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 10 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 10 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 11 name",
+   "ok": true,
+   "detail": "Outline · 외곽선"
+  },
+  {
+   "check": "layer 11 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 11 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 11 hidden flag",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "check": "layer 12 name",
+   "ok": true,
+   "detail": "Z-Depth · 깊이"
+  },
+  {
+   "check": "layer 12 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 12 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 12 hidden flag",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "check": "layer 13 name",
+   "ok": true,
+   "detail": "Normal · 노멀"
+  },
+  {
+   "check": "layer 13 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 13 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 13 hidden flag",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "check": "layer 14 name",
+   "ok": true,
+   "detail": "Object ID · 물체 ID"
+  },
+  {
+   "check": "layer 14 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 14 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 14 hidden flag",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "check": "layer 15 name",
+   "ok": true,
+   "detail": "Material ID · 재질 ID"
+  },
+  {
+   "check": "layer 15 blend",
+   "ok": true,
+   "detail": "norm"
+  },
+  {
+   "check": "layer 15 opacity 255",
+   "ok": true,
+   "detail": 255
+  },
+  {
+   "check": "layer 15 hidden flag",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "check": "top layer is Beauty and visible",
+   "ok": true,
+   "detail": "Beauty · 보정 결과 (숨기면 개별 패스)"
+  },
+  {
+   "check": "merged image equals Beauty layer RGB",
+   "ok": true,
+   "detail": "max diff 0"
+  },
+  {
+   "check": "Object ID layer has opaque pixels with flat colors",
+   "ok": true,
+   "detail": "36 colors, objects 55"
+  },
+  {
+   "check": "compression known (raw/RLE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cleanPen pass 14 pixels are exact ID colors",
+   "ok": true,
+   "detail": {
+    "opaque": 72538,
+    "nonSwatch": 0,
+    "ids": 36,
+    "partialAlpha": 0
+   }
+  },
+  {
+   "check": "cleanPen pass 15 pixels are exact ID colors",
+   "ok": true,
+   "detail": {
+    "opaque": 72538,
+    "nonSwatch": 0,
+    "ids": 60,
+    "partialAlpha": 0
+   }
+  },
+  {
+   "check": "precisionPen4xAA pass 14 pixels are exact ID colors",
+   "ok": true,
+   "detail": {
+    "opaque": 72651,
+    "nonSwatch": 0,
+    "ids": 36,
+    "partialAlpha": 0
+   }
+  },
+  {
+   "check": "precisionPen4xAA pass 15 pixels are exact ID colors",
+   "ok": true,
+   "detail": {
+    "opaque": 72651,
+    "nonSwatch": 0,
+    "ids": 56,
+    "partialAlpha": 0
+   }
+  },
+  {
+   "check": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

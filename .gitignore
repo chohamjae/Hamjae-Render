@@ -5,3 +5,7 @@ dist/
 .env
 tests/skp/.build/
 tests/skp/.deps/
+tests/skp/.deps-debug/
+tests/navigation/.build/
+tests/psd/.build/
+__pycache__/
