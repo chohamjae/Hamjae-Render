@@ -1,5 +1,9 @@
 # HANDOFF (작업 인수인계)
 
+## 2026-12-15 선화와 이동 최적화
+
+ChatGPT가 `c73cb35`에서 5개 스타일과 별도 이동 미리보기를 구현하고 `658b4fd`에서 단일 HTML을 빌드했다. `npm test`, `python3 studio/tests/lines.py`와 [전체 검사](TEST_RESULTS.md)를 통과했다. 다음 검토 항목은 곡선 투시 이동과 원본 복원 지연이다. 아래 통합 시험판은 이전 이력이다.
+
 ## 2026-12-15 통합 시험판
 
 [PR #1](https://github.com/chohamjae/Hamjae-Render/pull/1)의 `70f6a37`을 [PR #2](https://github.com/chohamjae/Hamjae-Render/pull/2)에 반영했다. 통합 소스 `29c1719`, 배포 파일 `d4b1032`를 기준으로 검증했다.

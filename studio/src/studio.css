@@ -457,6 +457,26 @@ nav button {
   padding: 4px 6px;
   color: #c0c7d3;
 }
+#pen {
+  color: var(--accent, #85e4d6);
+  font-weight: 600;
+}
+nav {
+  min-width: 0;
+}
+@media (max-width: 1250px) {
+  nav {
+    overflow-x: auto;
+  }
+  nav select {
+    padding-inline: 3px;
+    font-size: 11px;
+    max-width: 98px;
+  }
+  #motion {
+    max-width: 90px;
+  }
+}
 nav select {
   background: #262b33;
   flex: 0 1 auto;

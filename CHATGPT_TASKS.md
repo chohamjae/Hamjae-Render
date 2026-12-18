@@ -19,4 +19,6 @@
 | G-005 | SKP·내보내기 연동 | studio/src/model.js, skp-worker.js, io.js | SKP 10개 표시, PSD 판독 | 일부 항목 누락, 클립스튜디오 실기 검증 |
 | G-006 | 기반 엔진과 통합 | src/, tools/build-editor.mjs, studio/src/ | 단위 20개, 장면 9개, CI 빌드 일치 | 실제 GPU·Edge 검증 |
 
+G-007 선화 및 이동 경량화 완료. `studio/src/navigation.js`, `studio/src/render.js`, `studio/src/shaders/`와 `studio/tests/lines.py`. 5종 전환 및 오프라인 검사 통과. 원본 복원 시간과 가까운 실내의 간이 형상은 후속 개선 대상이다.
+
 [테스트 상세와 실행 방법](studio/STATUS.md) · [Claude 검토 요청](REVIEW.md)

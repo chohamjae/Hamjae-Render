@@ -66,7 +66,16 @@ export function defaultLayers() {
     mode: { 4: 1, 5: 6, 6: 1, 7: 1, 8: 2, 9: 6, 10: 2 }[id] || 0,
   }))
 }
+export const lineStyles = [
+  ['스케치 · 기존', 0],
+  ['클린 펜', 1],
+  ['정밀 제도', 2],
+  ['외곽선만', 3],
+  ['선 없음', 4],
+]
 export const base = {
+  lineStyle: 1,
+  cleanStrength: 0.85,
   paper: false,
   azimuth: -53,
   elevation: 37,

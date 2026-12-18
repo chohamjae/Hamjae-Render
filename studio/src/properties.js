@@ -1,4 +1,5 @@
 import { $, button, option, el, controls } from './ui.js'
+import { lineStyles } from './style.js'
 import { lamp } from './scenes.js'
 export const tabs = [
   ['조명', 'sun'],
@@ -107,6 +108,20 @@ export function inspector(app) {
         }),
       )
     })
+    group(1, '선 스타일', s, (a) => {
+      a('스타일', 'lineStyle', lineStyles)
+      if ([1, 2, 3].includes(s.lineStyle)) a('잔선 정리', 'cleanStrength', 0, 1)
+      note(
+        [
+          '기존 선화의 거친 질감과 세부선을 유지합니다.',
+          '끊어진 점과 겹친 선을 줄이고 창틀과 지붕선을 정리합니다.',
+          '픽셀당 4개 표본으로 대각선을 매끄럽게 그립니다. 해상도 한도를 넘으면 클린 펜을 사용합니다.',
+          '외곽선과 물체 경계만 표시합니다. 내부선과 원본 선은 숨깁니다.',
+          '외곽선과 내부선을 숨깁니다. 설정한 굵기와 색은 유지됩니다.',
+        ][s.lineStyle],
+      )
+    })
+    if (s.lineStyle === 4 && tab === 1 && !$('search').value) return
     group(1, '외곽선', s, (a) => {
       a('선 색상', 'ink')
       a('두께 px', 'outerWidth', 0, 7, 0.05)
@@ -114,21 +129,22 @@ export function inspector(app) {
       a('물체 경계', 'objectLines')
       note('선 굵기는 화면과 출력의 픽셀 기준이며 거리에 따라 변하지 않습니다.')
     })
-    group(1, '내부선', s, (a) => {
-      a('선 색상', 'fineInk')
-      a('두께 px', 'innerWidth', 0, 7, 0.05)
-      a('불투명도', 'innerAlpha', 0, 1)
-      a('최소 면각 °', 'angle', 1, 150, 1)
-      a('재질 경계', 'materialLines')
-      if (scene.version) a('SKP 원본 선', 'rawEdges')
-      a('경계 부드럽게', 'aa')
-      row(
-        button('외곽선 보기', () => app.view(2)),
-        button('내부선 보기', () => app.view(3)),
-        button('합성', () => app.view(0)),
-      )
-      row(button('흰 종이에 선화만', () => app.lineArt()))
-    })
+    if (s.lineStyle < 3)
+      group(1, '내부선', s, (a) => {
+        a('선 색상', 'fineInk')
+        a('두께 px', 'innerWidth', 0, 7, 0.05)
+        a('불투명도', 'innerAlpha', 0, 1)
+        a('최소 면각 °', 'angle', 1, 150, 1)
+        a('재질 경계', 'materialLines')
+        if (scene.version) a('SKP 원본 선', 'rawEdges')
+        a('경계 부드럽게', 'aa')
+        row(
+          button('외곽선 보기', () => app.view(2)),
+          button('내부선 보기', () => app.view(3)),
+          button('합성', () => app.view(0)),
+        )
+        row(button('흰 종이에 선화만', () => app.lineArt()))
+      })
     const obj = scene.objects[app.selected]
     if (obj)
       group(1, '선택 물체', obj, (a) => {

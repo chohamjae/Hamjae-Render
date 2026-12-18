@@ -1,14 +1,18 @@
+import edgeVS from './shaders/edge.vert.glsl'
+import edgeFS from './shaders/edge.frag.glsl'
 import { createContext, detectCapabilities, compileProgram } from '../../src/rendering/gl.js'
 import { planStudioTargets } from '../../src/rendering/renderTargetPlan.js'
 import { createOrbitCamera } from '../../src/camera/orbitCamera.js'
 import { Vector3, Vector4, Matrix4, PerspectiveCamera, OrthographicCamera, MathUtils } from 'three'
 import { rgb, identity } from './model.js'
+import { navigationMesh, previewVS, previewFS, previewBlit } from './navigation.js'
 import meshVS from './shaders/mesh.vert.glsl'
 import meshFS from './shaders/mesh.frag.glsl'
 import lensShader from './shaders/lens.glsl'
 import reproject from './shaders/reproject.glsl'
 import screen from './shaders/screen.vert.glsl'
 import common from './shaders/common.glsl'
+import clean from './shaders/clean.glsl'
 import masks from './shaders/masks.glsl'
 import blur from './shaders/blur.glsl'
 import composite from './shaders/composite.glsl'
@@ -65,14 +69,6 @@ function shader(gl, vertex, fragment) {
     }
   }
 }
-const edgeVS = `#version 300 es
-layout(location=0) in vec3 pos;
-uniform mat4 vp;
-void main(){gl_Position=vp*vec4(pos,1.);gl_Position.z-=0.000004*gl_Position.w;}`
-const edgeFS = `#version 300 es
-precision highp float;
-out vec4 outMask;
-void main(){outMask=vec4(1.);}`
 function target(gl, w, h, count, depth = false, linear = false) {
   const fb = gl.createFramebuffer(),
     tex = []
@@ -171,9 +167,22 @@ function batches(gl, scene) {
         buffer(gl.ARRAY_BUFFER, o.edges)
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0)
         gl.enableVertexAttribArray(0)
-        edges.set(o.edges, v)
+        const instance = buffer(gl.ARRAY_BUFFER, 68)
+        for (let i = 0; i < 4; i++) {
+          gl.vertexAttribPointer(i + 1, 4, gl.FLOAT, false, 68, i * 16)
+          gl.enableVertexAttribArray(i + 1)
+          gl.vertexAttribDivisor(i + 1, 1)
+        }
+        gl.vertexAttribPointer(5, 1, gl.FLOAT, false, 68, 64)
+        gl.enableVertexAttribArray(5)
+        gl.vertexAttribDivisor(5, 1)
+        const group = { vao: v, instance, count: o.edges.length / 3, items: [], dynamic: false }
+        edges.set(o.edges, group)
+        lines.push(group)
       }
-      lines.push({ o, vao: edges.get(o.edges) })
+      const group = edges.get(o.edges)
+      group.items.push(o)
+      if (o.billboard) group.dynamic = true
     }
     for (const p of o.parts) {
       const { geo, mat } = p
@@ -193,7 +202,12 @@ function batches(gl, scene) {
                   )
             return buffer(gl.ARRAY_BUFFER, arr)
           })
-          const idx = geo.index ? buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(geo.index.array)) : null
+          const idx = geo.index
+            ? buffer(
+                gl.ELEMENT_ARRAY_BUFFER,
+                geo.index.array instanceof Uint32Array ? geo.index.array : new Uint32Array(geo.index.array),
+              )
+            : null
           geometry.set(geo, { attrs, idx })
         }
         const { attrs, idx } = geometry.get(geo)
@@ -220,28 +234,36 @@ function batches(gl, scene) {
           count: p.count ?? geo.index?.count ?? geo.attributes.position.count,
         })
       }
-      groups.get(key).items.push({ o, p })
+      const group = groups.get(key)
+      group.items.push({ o, p })
+      if (o.billboard) group.dynamic = true
     }
   }
   gl.bindVertexArray(null)
   const temp = new Matrix4()
-  function matrix(o, camera) {
-    if (!o.billboard) return o.matrix
-    const pos = new Vector3().setFromMatrixPosition(o.matrix)
-    const scale = new Vector3().setFromMatrixScale(o.matrix)
-    return new Matrix4()
-      .makeRotationY(Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z))
-      .scale(scale)
-      .setPosition(pos)
-  }
-  function update(cam) {
+  const facing = scene.objects
+    .filter((o) => o.billboard)
+    .map((o) => ({
+      o,
+      pos: new Vector3().setFromMatrixPosition(o.matrix),
+      scale: new Vector3().setFromMatrixScale(o.matrix),
+    }))
+  function update(cam, dynamicOnly = false, shadowOnly = false) {
     let triangles = 0
+    for (const { o, pos, scale } of facing) {
+      const matrix = (o.facingMatrix ??= new Matrix4())
+      matrix
+        .makeRotationY(Math.atan2(cam.position.x - pos.x, cam.position.z - pos.z))
+        .scale(scale)
+        .setPosition(pos)
+    }
     for (const group of groups.values()) {
+      if (dynamicOnly && !group.dynamic) continue
       const data = (group.data ??= new Float32Array(group.items.length * 32))
       let k = 0
       for (const { o, p } of group.items) {
         if (!o.visible || p.mat.opacity <= 0) continue
-        temp.multiplyMatrices(matrix(o, cam), p.local || identity)
+        temp.multiplyMatrices(o.facingMatrix || o.matrix, p.local || identity)
         const det = temp.determinant()
         if (!det) continue
         const m = p.mat
@@ -260,14 +282,26 @@ function batches(gl, scene) {
       gl.bindBuffer(gl.ARRAY_BUFFER, group.instance)
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
     }
-    for (const l of lines) l.model = matrix(l.o, cam)
+    if (!shadowOnly)
+      for (const group of lines) {
+        if (dynamicOnly && !group.dynamic) continue
+        const data = (group.data ??= new Float32Array(group.items.length * 17))
+        group.n = 0
+        for (const o of group.items) {
+          if (!o.visible || !o.ink) continue
+          data.set((o.facingMatrix || o.matrix).elements, 17 * group.n)
+          data[17 * group.n++ + 16] = o.id
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, group.instance)
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
+      }
     return triangles
   }
   return {
     groups,
     lines,
     update,
-    billboards: scene.objects.some((o) => o.billboard),
+    billboards: facing.length > 0,
     dispose() {
       buffers.forEach((b) => gl.deleteBuffer(b))
       vaos.forEach((v) => gl.deleteVertexArray(v))
@@ -293,6 +327,19 @@ export function makeCamera(c, aspect) {
   camera.updateMatrixWorld()
   return camera
 }
+// Allocate depth precision to the scene, preserving the user clipping plane.
+// Only advance through empty space outside the full bounding sphere.
+function fitDepth(camera, scene) {
+  if (camera.isOrthographicCamera) return
+  const front = vec(scene.center).sub(camera.position).dot(camera.getWorldDirection(new Vector3()))
+  const safe = Math.min(camera.far * 0.9, (front - scene.clipRadius) * 0.95)
+  if (safe > camera.near) {
+    const offset = camera.projectionMatrix.elements[9]
+    camera.near = safe
+    camera.updateProjectionMatrix()
+    camera.projectionMatrix.elements[9] = offset
+  }
+}
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas
@@ -307,12 +354,23 @@ export class Renderer {
     this.capabilities = detectCapabilities(g)
     this.plan = planStudioTargets(this.capabilities)
     this.mesh = shader(g, meshVS, meshFS)
+    this.previewProgram = shader(g, previewVS, previewFS)
+    this.blit = shader(g, screen, previewBlit)
+    this.previewVao = g.createVertexArray()
+    this.previewBuffer = g.createBuffer()
+    g.bindVertexArray(this.previewVao)
+    g.bindBuffer(g.ARRAY_BUFFER, this.previewBuffer)
+    for (let i = 0; i < 3; i++) {
+      g.enableVertexAttribArray(i)
+      g.vertexAttribPointer(i, 3, g.FLOAT, false, 36, i * 12)
+    }
+    g.bindVertexArray(null)
     this.edge = shader(g, edgeVS, edgeFS)
     const header =
       '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n'
     this.warp = shader(g, screen, header + lensShader + reproject)
     const lib = common.replace('in vec2 uv;', lensShader + '\nin vec2 uv;')
-    for (const [name, text] of Object.entries({ masks, blur, composite, finish }))
+    for (const [name, text] of Object.entries({ masks, clean, blur, composite, finish }))
       this[name] = shader(g, screen, lib + text)
     g.clearColor(0, 0, 0, 0)
     g.disable(g.DITHER)
@@ -325,24 +383,73 @@ export class Renderer {
     this.invalidate()
   }
   invalidate() {
+    this.previewDirty = true
     this.changed = true
     this.geometryKey = null
     this.lightKey = null
   }
+  warmPreview() {
+    if (!this.previewDirty || !this.scene) return
+    const data = navigationMesh(this.scene)
+    const g = this.gl
+    g.bindBuffer(g.ARRAY_BUFFER, this.previewBuffer)
+    g.bufferData(g.ARRAY_BUFFER, data, g.STATIC_DRAW)
+    this.previewCount = data.length / 9
+    this.previewDirty = false
+  }
+  // Separate target keeps the full-resolution G-buffer and sun map alive while navigating.
+  navigate({ cam: c, style: s }, w, h) {
+    const g = this.gl
+    this.warmPreview()
+    if (!this.previewCount) return false
+    const ratio = Math.min(1, Math.sqrt(370000 / (w * h)))
+    const x = Math.max(1, Math.round(w * ratio)),
+      y = Math.max(1, Math.round(h * ratio))
+    if (this.preview?.w !== x || this.preview?.h !== y) {
+      this.preview?.dispose()
+      this.preview = target(g, x, y, 1, true, true)
+    }
+    const cam = (this.camera = makeCamera(c, w / h))
+    fitDepth(cam, this.scene)
+    this.preview.bind()
+    g.enable(g.DEPTH_TEST)
+    g.depthMask(true)
+    g.depthFunc(g.LESS)
+    g.clear(g.DEPTH_BUFFER_BIT | g.COLOR_BUFFER_BIT)
+    this.previewProgram({
+      vp: vp(cam),
+      sunDir: direction(rad(s.azimuth), rad(s.elevation)).toArray(),
+      sunColor: rgb(s.sunColor),
+      ambientColor: rgb(s.ambientColor),
+      ambient: s.ambient,
+      power: s.power,
+    })
+    g.bindVertexArray(this.previewVao)
+    g.drawArrays(g.TRIANGLES, 0, this.previewCount)
+    g.bindVertexArray(null)
+    g.disable(g.DEPTH_TEST)
+    this.calls = 1
+    this.drawScreen(null, this.blit, {
+      photo: this.preview.tex[0],
+      transparent: s.transparent,
+      sky: rgb(s.sky),
+      horizon: rgb(s.horizon),
+    })
+    return true
+  }
   resize(w, h, size) {
     const gl = this.gl
-    if (
-      w > this.capabilities.maxTextureSize ||
-      h > this.capabilities.maxTextureSize ||
-      w * h > 9400000
-    )
+    if (w > this.capabilities.maxTextureSize || h > this.capabilities.maxTextureSize || w * h > 9400000)
       throw Error('출력 크기가 그래픽 메모리 한도를 넘습니다.')
+    if (this.canvas.width !== w / this.ss || this.canvas.height !== h / this.ss) {
+      this.canvas.width = w / this.ss
+      this.canvas.height = h / this.ss
+    }
     if (this.g?.w !== w || this.g?.h !== h) {
-      for (const key of ['g', 'edgeMap', 'fx', 'color', 'ping', 'pong']) this[key]?.dispose()
-      this.canvas.width = w
-      this.canvas.height = h
+      for (const key of ['g', 'edgeMap', 'fx', 'color', 'ping', 'pong', 'inkMap']) this[key]?.dispose()
+      this.inkMap = null
       this.g = target(gl, w, h, this.plan.groups[0].length, true)
-      this.edgeMap = target(gl, w, h, 1, this.g.depth)
+      this.edgeMap = target(gl, w, h, 1)
       this.fx = target(gl, w, h, 1)
       this.color = target(gl, w, h, 1, false, true)
       const half = () => target(gl, Math.ceil(w / 3), Math.ceil(h / 3), 1, false, true)
@@ -389,23 +496,31 @@ export class Renderer {
   drawView(g, edgeTarget, matrix, rawEdges, tile) {
     const gl = this.gl
     this.drawGeometry(g, matrix, false, tile)
+    this.drawEdges(g, edgeTarget, matrix, rawEdges, tile)
+  }
+  drawEdges(g, edgeTarget, matrix, rawEdges, tile) {
+    const gl = this.gl
     edgeTarget.bind()
     if (tile) gl.viewport(...tile)
     gl.clear(gl.COLOR_BUFFER_BIT)
     if (rawEdges) {
-      gl.enable(gl.DEPTH_TEST)
-      gl.depthFunc(gl.LEQUAL)
-      gl.depthMask(false)
+      this.edge({
+        vp: matrix,
+        invVP: matrix.clone().invert(),
+        ids: g.tex[2],
+        normals: g.tex[1],
+        depth: g.depth,
+        checkOwner: this.cleanEdges,
+        viewport: tile || [0, 0, g.w, g.h],
+        pixelScale: tile ? 2 / tile[3] : this.pixelScale,
+      })
       for (const l of this.batch.lines) {
-        if (!l.o.visible || !l.o.ink) continue
-        this.edge({ vp: new Matrix4().multiplyMatrices(matrix, l.model) })
+        if (!l.n) continue
         gl.bindVertexArray(l.vao)
-        gl.drawArrays(gl.LINES, 0, l.o.edges.length / 3)
+        gl.drawArraysInstanced(gl.LINES, 0, l.count, l.n)
         this.calls++
       }
       gl.bindVertexArray(null)
-      gl.depthMask(true)
-      gl.disable(gl.DEPTH_TEST)
     }
   }
   freeAtlas() {
@@ -422,7 +537,7 @@ export class Renderer {
     if (this.atlas?.w !== size * 3) {
       this.freeAtlas()
       this.atlas = target(gl, size * 3, size * 2, this.plan.groups[0].length, true)
-      this.atlasInk = target(gl, size * 3, size * 2, 1, this.atlas.depth)
+      this.atlasInk = target(gl, size * 3, size * 2, 1)
     }
     const face = new PerspectiveCamera(90, 1, c.near * 0.56, c.far)
     face.position.copy(camera.position)
@@ -470,10 +585,19 @@ export class Renderer {
     const gl = this.gl,
       scene = this.scene,
       radius = scene.radius
+    const direct = !['cylinder', 'five', 'fish'].includes(c.proj)
+    this.ss =
+      s.lineStyle === 2 && w * h <= 2350000 && Math.max(w, h) * 2 <= this.capabilities.maxTextureSize ? 2 : 1
+    w *= this.ss
+    h *= this.ss
     this.resize(w, h, s.shadowSize)
     const camera = (this.camera = makeCamera(c, w / h))
     const lens = { cylinder: 1, five: 2, fish: 3 }[c.proj] || 0
     const arc = rad(lens === 1 ? (c.panorama ?? 360) : (c.fishAngle ?? 187))
+    this.cleanEdges = s.lineStyle !== 0
+    const rawEdges = s.lineStyle < 3 && s.rawEdges
+    if (this.cleanEdges && direct) fitDepth(camera, scene)
+    this.pixelScale = (camera.isOrthographicCamera ? c.height : 2 * Math.tan(rad(c.fov * 0.5))) / h
     const matrix = vp(camera),
       sun = direction(rad(s.azimuth), rad(s.elevation))
     const sunCam = new OrthographicCamera(-radius, radius, radius, -radius, 0.01, 4 * radius + 0.1)
@@ -481,33 +605,48 @@ export class Renderer {
     sunCam.lookAt(vec(scene.center))
     sunCam.updateMatrixWorld()
     const sunVP = vp(sunCam)
-    const key = JSON.stringify([c, w, h, s.rawEdges]),
+    const key = JSON.stringify([c, w, h, lens && rawEdges, this.cleanEdges]),
       lightKey = JSON.stringify([s.cast, s.azimuth, s.elevation, s.shadowSize])
     const moved = key !== this.geometryKey
-    if (this.changed || (this.batch.billboards && moved)) {
-      this.triangles = this.batch.update(camera)
+    const refreshShadow = this.lightKey !== lightKey,
+      upload = this.changed
+    // Face Me objects cast in the sun basis. Orbiting only changes their visible instances.
+    if (this.changed) {
+      this.triangles = this.batch.update(s.cast && refreshShadow ? sunCam : camera)
       this.changed = false
-      this.lightKey = null
     }
-    if (this.lightKey !== lightKey) {
-      if (s.cast) this.drawGeometry(this.light, sunVP, true)
+    if (refreshShadow) {
+      if (s.cast) {
+        if (this.batch.billboards && !upload) this.batch.update(sunCam, true, true)
+        this.drawGeometry(this.light, sunVP, true)
+      }
       this.lightKey = lightKey
       this.maskKey = null
     }
+    if (((moved && !upload) || (refreshShadow && s.cast)) && this.batch.billboards)
+      this.batch.update(camera, true)
     if (moved) {
-      if (lens) this.drawLens(camera, c, w, h, lens, arc, s.rawEdges)
+      if (lens) this.drawLens(camera, c, w, h, lens, arc, rawEdges)
       else {
         this.freeAtlas()
-        this.drawView(this.g, this.edgeMap, matrix, s.rawEdges)
+        this.drawView(this.g, this.edgeMap, matrix, rawEdges)
       }
+      this.haveEdges = rawEdges
       this.geometryKey = key
       this.maskKey = null
       this.bloomKey = null
+    }
+    if (direct && rawEdges && !this.haveEdges) {
+      this.drawEdges(this.g, this.edgeMap, matrix, true)
+      this.haveEdges = true
     }
     const [albedo, normals, ids, emit] = this.g.tex
     const p = new Vector4(sun.x, sun.y, sun.z, 0).applyMatrix4(matrix)
     const u = (this.u = {
       ...s,
+      rawEdges,
+      ss: this.ss,
+      dotSpacing: s.dotSpacing * this.ss,
       shadowsOn: s.cast,
       lens,
       arc,
@@ -532,7 +671,7 @@ export class Renderer {
       shadowPixel: [1 / s.shadowSize, 1 / s.shadowSize],
       px: [1 / w, 1 / h],
       radius,
-      nearZ: c.near,
+      nearZ: camera.near,
       farZ: c.far,
       ortho: c.proj === 'ortho',
       threshold: Math.cos(rad(s.angle)),
@@ -554,20 +693,43 @@ export class Renderer {
         i * 4,
       )
     })
-    const mk = JSON.stringify([s.ao, s.contact, s.angle, s.softness, s.objectLines, s.materialLines])
+    const mk = JSON.stringify([
+      s.ao,
+      s.contact,
+      s.angle,
+      s.softness,
+      s.objectLines,
+      s.materialLines,
+      s.lineStyle,
+      rawEdges,
+    ])
     if (this.maskKey !== mk) {
       this.drawScreen(this.fx, this.masks, u)
       this.maskKey = mk
+      this.inkKey = null
     }
-    const bk = JSON.stringify([s.bloom, s.glowPower, s.spread])
+    if (s.lineStyle > 0 && s.lineStyle < 4 && s.cleanStrength > 0) {
+      const ik = JSON.stringify([s.cleanStrength, s.aa])
+      if (ik !== this.inkKey) {
+        this.inkMap ??= target(gl, w, h, 1)
+        this.drawScreen(this.inkMap, this.clean, u)
+        this.inkKey = ik
+      }
+      u.masks = this.inkMap.tex[0]
+    }
+    const bk = JSON.stringify([s.bloom, s.glowPower, s.spread, this.ss])
     if (this.bloomKey !== bk) {
       if (s.bloom * s.glowPower > 0) {
         this.drawScreen(this.ping, this.blur, {
-          axis: [s.spread / w, 0],
+          axis: [(s.spread * this.ss) / w, 0],
           blurTex: emit,
           gain: s.glowPower * 4,
         })
-        this.drawScreen(this.pong, this.blur, { axis: [0, s.spread / h], blurTex: this.ping.tex[0], gain: 1 })
+        this.drawScreen(this.pong, this.blur, {
+          axis: [0, (s.spread * this.ss) / h],
+          blurTex: this.ping.tex[0],
+          gain: 1,
+        })
       } else {
         this.pong.bind()
         gl.clear(gl.COLOR_BUFFER_BIT)
@@ -587,7 +749,15 @@ export class Renderer {
       v = new Uint8Array(4)
     this.g.bind()
     g.readBuffer(g.COLOR_ATTACHMENT2)
-    g.readPixels(x, this.g.h - 1 - y, 1, 1, g.RGBA, g.UNSIGNED_BYTE, v)
+    g.readPixels(
+      Math.floor((x + 0.5) * this.ss),
+      this.g.h - 1 - Math.floor((y + 0.5) * this.ss),
+      1,
+      1,
+      g.RGBA,
+      g.UNSIGNED_BYTE,
+      v,
+    )
     g.readBuffer(g.COLOR_ATTACHMENT0)
     g.bindFramebuffer(g.FRAMEBUFFER, null)
     return [v[0] + v[1] * 256, v[2] + (v[3] & 127) * 256]
