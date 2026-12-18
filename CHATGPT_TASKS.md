@@ -21,4 +21,6 @@
 
 G-007 선화 및 이동 경량화 완료. `studio/src/navigation.js`, `studio/src/render.js`, `studio/src/shaders/`와 `studio/tests/lines.py`. 5종 전환 및 오프라인 검사 통과. 원본 복원 시간과 가까운 실내의 간이 형상은 후속 개선 대상이다.
 
+G-008 완료 · 2026-12-18. `studio/src/app.js`와 `studio/src/studio.html`의 조작 변경, `style.js`·`io.js`의 최소 굵기와 `shaders/stroke.*.glsl`의 전선 보정을 반영했다. `tests/verify_offline.py`, `studio/tests/lines.py`, `studio/tests/strokes.py` 통과. 외부 모델의 곡선 경로 보존이 다음 검토 사항이다.
+
 [테스트 상세와 실행 방법](studio/STATUS.md) · [Claude 검토 요청](REVIEW.md)
